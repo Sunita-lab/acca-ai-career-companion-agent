@@ -1,0 +1,1099 @@
+{
+  "P1_ml|JOB-022": {
+    "pid": "P1_ml",
+    "job_id": "JOB-022",
+    "status": "ok",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": [],
+    "baseline": {
+      "job_id": "JOB-022",
+      "title": "Deep Learning Research Intern",
+      "matched_required": [
+        "Python",
+        "PyTorch",
+        "Deep Learning"
+      ],
+      "missing_required": [
+        "Linear Algebra"
+      ],
+      "matched_preferred": [],
+      "missing_preferred": [
+        "CUDA",
+        "Docker",
+        "Hugging Face"
+      ],
+      "required_coverage": 0.75,
+      "preferred_coverage": 0.0
+    },
+    "analysis": {
+      "job_id": "JOB-022",
+      "gaps": [
+        {
+          "skill": "Linear Algebra",
+          "importance": "required",
+          "priority": 1,
+          "why_it_matters": "It is listed as a required skill for the role.",
+          "learning_steps": [
+            "Study matrix operations and vector spaces.",
+            "Learn eigenvalues and eigenvectors.",
+            "Apply linear algebra concepts to neural network transformations."
+          ],
+          "project_idea": "Build on the Image Classifier project by implementing custom matrix operations and transformations using NumPy instead of relying on high-level abstractions."
+        },
+        {
+          "skill": "CUDA",
+          "importance": "preferred",
+          "priority": 2,
+          "why_it_matters": "It is listed as a preferred skill for the role.",
+          "learning_steps": [
+            "Learn GPU architecture fundamentals.",
+            "Write basic CUDA kernels in C/C++.",
+            "Integrate custom kernels with Python."
+          ],
+          "project_idea": "Build a small standalone project implementing a basic matrix multiplication kernel in CUDA to speed up computations for deep learning."
+        },
+        {
+          "skill": "Docker",
+          "importance": "preferred",
+          "priority": 3,
+          "why_it_matters": "It is listed as a preferred skill for the role.",
+          "learning_steps": [
+            "Learn Docker basics and write Dockerfiles.",
+            "Manage container lifecycles.",
+            "Containerize Python applications."
+          ],
+          "project_idea": "Build on the Sentiment Classifier project by containerizing the application using Docker to ensure reproducibility across cloud environments."
+        },
+        {
+          "skill": "Hugging Face",
+          "importance": "preferred",
+          "priority": 4,
+          "why_it_matters": "It is listed as a preferred skill for the role.",
+          "learning_steps": [
+            "Explore the Hugging Face transformers library.",
+            "Load pre-trained models and tokenizers.",
+            "Fine-tune transformer models on custom datasets."
+          ],
+          "project_idea": "Build on the Sentiment Classifier project by replacing the custom PyTorch NLP architecture with a pre-trained model from Hugging Face."
+        }
+      ],
+      "summary": "The student has a strong foundation in core required areas like Python, PyTorch, and Deep Learning, as demonstrated by their Sentiment Classifier and Image Classifier projects. To fully qualify for the Deep Learning Research Intern role, the student must acquire the missing required skill in Linear Algebra and familiarize themselves with the preferred tools such as CUDA, Docker, and Hugging Face."
+    }
+  },
+  "P1_ml|JOB-006": {
+    "pid": "P1_ml",
+    "job_id": "JOB-006",
+    "status": "ok",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": [],
+    "baseline": {
+      "job_id": "JOB-006",
+      "title": "Deep Learning Research Intern",
+      "matched_required": [
+        "Python",
+        "PyTorch",
+        "Deep Learning"
+      ],
+      "missing_required": [
+        "Linear Algebra"
+      ],
+      "matched_preferred": [],
+      "missing_preferred": [
+        "CUDA",
+        "Hugging Face Transformers",
+        "Weights & Biases"
+      ],
+      "required_coverage": 0.75,
+      "preferred_coverage": 0.0
+    },
+    "analysis": {
+      "job_id": "JOB-006",
+      "gaps": [
+        {
+          "skill": "Linear Algebra",
+          "importance": "required",
+          "priority": 1,
+          "why_it_matters": "This skill is listed as a required skill for the role.",
+          "learning_steps": [
+            "Study matrix operations, vectors, and eigenvalues using online linear algebra resources.",
+            "Practice applying linear algebra concepts to neural network weight transformations in Python."
+          ],
+          "project_idea": "Build a small standalone NumPy project that implements matrix factorization and basic neural network layer forward passes from scratch using linear algebra principles."
+        },
+        {
+          "skill": "CUDA",
+          "importance": "preferred",
+          "priority": 2,
+          "why_it_matters": "This skill is listed as a preferred skill for the role.",
+          "learning_steps": [
+            "Learn the basics of GPU architecture and parallel computing concepts.",
+            "Write simple custom CUDA kernels and integrate them with Python."
+          ],
+          "project_idea": "Build a small standalone project implementing a basic vector addition or matrix multiplication kernel to understand GPU acceleration."
+        },
+        {
+          "skill": "Hugging Face Transformers",
+          "importance": "preferred",
+          "priority": 3,
+          "why_it_matters": "The role involves conducting literature reviews on state-of-the-art transformer architectures.",
+          "learning_steps": [
+            "Explore the Hugging Face documentation and tutorial guides.",
+            "Load pre-trained transformer models and tokenizers for NLP tasks using PyTorch."
+          ],
+          "project_idea": "Build on the Sentiment Classifier project by replacing custom PyTorch text layers with a pre-trained model from Hugging Face Transformers for improved text classification."
+        },
+        {
+          "skill": "Weights & Biases",
+          "importance": "preferred",
+          "priority": 4,
+          "why_it_matters": "The role requires documenting experimental results and presenting findings to the engineering team.",
+          "learning_steps": [
+            "Set up a Weights & Biases account and install the Python SDK.",
+            "Integrate experiment tracking, hyperparameter logging, and metric visualization into a training script."
+          ],
+          "project_idea": "Build on the Image Classifier project by integrating Weights & Biases to track training loss, validation accuracy, and hyperparameters across different PyTorch model runs."
+        }
+      ],
+      "summary": "The student has a strong foundation with Python, PyTorch, and Deep Learning, which aligns directly with the core requirements of designing and training custom deep learning models. However, they are missing the required Linear Algebra skill as well as preferred tools like CUDA, Hugging Face Transformers, and Weights & Biases. Bridging these gaps through targeted study and project integrations will make them a competitive candidate for the Deep Learning Research Intern position."
+    }
+  },
+  "P1_ml|JOB-010": {
+    "pid": "P1_ml",
+    "job_id": "JOB-010",
+    "status": "ok",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": [],
+    "baseline": {
+      "job_id": "JOB-010",
+      "title": "Recommendation Systems Intern",
+      "matched_required": [
+        "Python",
+        "Scikit-Learn"
+      ],
+      "missing_required": [
+        "Pandas",
+        "SQL"
+      ],
+      "matched_preferred": [
+        "PyTorch Geometric"
+      ],
+      "missing_preferred": [
+        "Apache Spark",
+        "Neo4j"
+      ],
+      "required_coverage": 0.5,
+      "preferred_coverage": 0.33
+    },
+    "analysis": {
+      "job_id": "JOB-010",
+      "gaps": [
+        {
+          "skill": "Pandas",
+          "importance": "required",
+          "priority": 1,
+          "why_it_matters": "Pandas is required to analyze large user-item interaction logs as stated in the internship responsibilities.",
+          "learning_steps": [
+            "Learn DataFrames and Series fundamentals in Pandas.",
+            "Practice data manipulation, cleaning, and aggregation.",
+            "Apply Pandas to handle user interaction datasets."
+          ],
+          "project_idea": "Build on the Sentiment Classifier project by using Pandas to load, clean, and preprocess the text interaction dataset before classification."
+        },
+        {
+          "skill": "SQL",
+          "importance": "required",
+          "priority": 2,
+          "why_it_matters": "SQL is listed as a required skill for the Recommendation Systems Intern role.",
+          "learning_steps": [
+            "Learn basic SQL queries, filtering, and sorting.",
+            "Master joins, subqueries, and aggregations.",
+            "Practice writing complex queries to extract user data."
+          ],
+          "project_idea": "Create a small standalone database and write SQL queries to extract user interaction logs for an e-commerce context."
+        },
+        {
+          "skill": "Apache Spark",
+          "importance": "preferred",
+          "priority": 3,
+          "why_it_matters": "Apache Spark is preferred for analyzing large user-item interaction logs using PySpark alongside Pandas.",
+          "learning_steps": [
+            "Understand the core concepts of Apache Spark and RDDs.",
+            "Learn Spark DataFrame API operations.",
+            "Practice using PySpark for large-scale data processing."
+          ],
+          "project_idea": "Create a standalone PySpark script to process a large simulated user interaction log dataset."
+        },
+        {
+          "skill": "Neo4j",
+          "importance": "preferred",
+          "priority": 4,
+          "why_it_matters": "Neo4j is listed as a preferred skill for the role.",
+          "learning_steps": [
+            "Learn graph database fundamentals and property graph models.",
+            "Learn Cypher query language in Neo4j.",
+            "Practice building and querying graph relationships."
+          ],
+          "project_idea": "Build a standalone Neo4j database to represent user-item interactions for a recommendation use case."
+        }
+      ],
+      "summary": "The student has a strong foundation in Python, PyTorch, and scikit-learn with relevant project experience in sentiment and image classification. However, they are missing required skills such as Pandas and SQL, as well as preferred skills like Apache Spark and Neo4j, which are necessary to handle user interaction logs and recommendation models for this e-commerce role."
+    }
+  },
+  "P3_data_analytics|JOB-031": {
+    "pid": "P3_data_analytics",
+    "job_id": "JOB-031",
+    "status": "ok",
+    "attempts": 0,
+    "first_attempt_failed": false,
+    "first_attempt_problems": [],
+    "baseline": {
+      "job_id": "JOB-031",
+      "title": "Junior Data Analyst Intern",
+      "matched_required": [
+        "SQL",
+        "Tableau",
+        "Excel",
+        "Python"
+      ],
+      "missing_required": [],
+      "matched_preferred": [
+        "Pandas",
+        "Basic Statistics"
+      ],
+      "missing_preferred": [],
+      "required_coverage": 1.0,
+      "preferred_coverage": 1.0
+    },
+    "analysis": {
+      "job_id": "JOB-031",
+      "gaps": [],
+      "summary": "No skill gaps: the student already covers all required and preferred skills for this job."
+    }
+  },
+  "P3_data_analytics|JOB-041": {
+    "pid": "P3_data_analytics",
+    "job_id": "JOB-041",
+    "status": "ok",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": [],
+    "baseline": {
+      "job_id": "JOB-041",
+      "title": "Data Visualization Intern",
+      "matched_required": [
+        "Tableau",
+        "Power BI",
+        "SQL",
+        "Excel"
+      ],
+      "missing_required": [],
+      "matched_preferred": [
+        "Python"
+      ],
+      "missing_preferred": [
+        "Data Storytelling"
+      ],
+      "required_coverage": 1.0,
+      "preferred_coverage": 0.5
+    },
+    "analysis": {
+      "job_id": "JOB-041",
+      "gaps": [
+        {
+          "skill": "Data Storytelling",
+          "importance": "preferred",
+          "priority": 1,
+          "why_it_matters": "It is listed as a preferred skill for the role.",
+          "learning_steps": [
+            "Study principles of visual perception and narrative structure in data visualization.",
+            "Practice framing analytical findings into clear business narratives using your existing Power BI and Tableau skills.",
+            "Refine dashboard presentation techniques to effectively communicate insights to product management teams."
+          ],
+          "project_idea": "Build on the Sales Dashboard project by adding a guided executive summary and narrative annotations that walk stakeholders through the key findings."
+        }
+      ],
+      "summary": "The student is exceptionally well-prepared for the Data Visualization Intern position, possessing all of the required skills including Tableau, Power BI, SQL, and Excel, as well as the preferred Python skill. The only minor gap is Data Storytelling, which can be quickly addressed to enhance dashboard presentations for enterprise clients."
+    }
+  },
+  "P3_data_analytics|JOB-177": {
+    "pid": "P3_data_analytics",
+    "job_id": "JOB-177",
+    "status": "ok",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": [],
+    "baseline": {
+      "job_id": "JOB-177",
+      "title": "Business Intelligence Analyst Intern",
+      "matched_required": [
+        "SQL",
+        "Tableau",
+        "Python"
+      ],
+      "missing_required": [
+        "Data Visualization"
+      ],
+      "matched_preferred": [
+        "Statistics"
+      ],
+      "missing_preferred": [
+        "Snowflake",
+        "ETL Processes"
+      ],
+      "required_coverage": 0.75,
+      "preferred_coverage": 0.33
+    },
+    "analysis": {
+      "job_id": "JOB-177",
+      "gaps": [
+        {
+          "skill": "Data Visualization",
+          "importance": "required",
+          "priority": 1,
+          "why_it_matters": "The role requires designing and maintaining interactive dashboards.",
+          "learning_steps": [
+            "Study core design principles for dashboards and visual hierarchy.",
+            "Practice building visual reports using data visualization tools like Tableau.",
+            "Implement feedback loops to improve clarity and presentation of data insights."
+          ],
+          "project_idea": "Build on the Sales Dashboard project by applying advanced data visualization and dashboard design best practices."
+        },
+        {
+          "skill": "Snowflake",
+          "importance": "preferred",
+          "priority": 2,
+          "why_it_matters": "Snowflake is listed as a preferred skill for the role.",
+          "learning_steps": [
+            "Learn the fundamentals of cloud data warehousing concepts.",
+            "Set up a trial account and practice writing queries in Snowflake.",
+            "Connect external visualization tools to your Snowflake database."
+          ],
+          "project_idea": "Create a standalone project that connects Snowflake to a BI tool to query and analyze supply chain datasets."
+        },
+        {
+          "skill": "ETL Processes",
+          "importance": "preferred",
+          "priority": 3,
+          "why_it_matters": "ETL Processes is listed as a preferred skill for the role.",
+          "learning_steps": [
+            "Understand the extract, transform, and load pipeline lifecycle.",
+            "Practice data cleaning and transformation techniques using Python and SQL.",
+            "Automate a basic data pipeline workflow."
+          ],
+          "project_idea": "Build on the Customer Churn Analysis project by incorporating a basic ETL process to clean, transform, and load raw datasets."
+        }
+      ],
+      "summary": "The student is a strong candidate for this internship, possessing key required skills such as SQL, Tableau, and Python, along with relevant foundational experience in statistics and projects like the Sales Dashboard and Customer Churn Analysis. By bridging the gap in Data Visualization and familiarizing themselves with preferred tools like Snowflake and ETL Processes, the student will be fully prepared to build robust dashboards and deliver data-driven insights."
+    }
+  },
+  "P5_uiux|JOB-136": {
+    "pid": "P5_uiux",
+    "job_id": "JOB-136",
+    "status": "ok",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": [],
+    "baseline": {
+      "job_id": "JOB-136",
+      "title": "UI/UX Design Intern",
+      "matched_required": [
+        "Figma",
+        "Wireframing",
+        "Prototyping",
+        "User Research"
+      ],
+      "missing_required": [],
+      "matched_preferred": [],
+      "missing_preferred": [
+        "Adobe XD",
+        "Basic HTML/CSS",
+        "Illustration"
+      ],
+      "required_coverage": 1.0,
+      "preferred_coverage": 0.0
+    },
+    "analysis": {
+      "job_id": "JOB-136",
+      "gaps": [
+        {
+          "skill": "Adobe XD",
+          "importance": "preferred",
+          "priority": 1,
+          "why_it_matters": "Adobe XD is listed as a preferred skill for the UI/UX Design Intern role.",
+          "learning_steps": [
+            "Learn the interface and toolsets of Adobe XD.",
+            "Recreate an existing Figma prototype inside Adobe XD.",
+            "Practice using Adobe XD for wireframing and prototyping."
+          ],
+          "project_idea": "Build on the Food Delivery App Redesign project by porting the existing Figma prototypes into Adobe XD to practice cross-platform design tool proficiency."
+        },
+        {
+          "skill": "Basic HTML/CSS",
+          "importance": "preferred",
+          "priority": 2,
+          "why_it_matters": "Basic HTML/CSS is listed as a preferred skill for the UI/UX Design Intern role.",
+          "learning_steps": [
+            "Learn foundational HTML tags and CSS styling properties.",
+            "Practice styling simple web layouts and UI components.",
+            "Understand how design elements translate into code for implementation."
+          ],
+          "project_idea": "Build on the Food Delivery App Redesign project by creating a simple HTML/CSS landing page that showcases the final app design."
+        },
+        {
+          "skill": "Illustration",
+          "importance": "preferred",
+          "priority": 3,
+          "why_it_matters": "Illustration is listed as a preferred skill for the UI/UX Design Intern role.",
+          "learning_steps": [
+            "Study vector illustration basics and styling principles.",
+            "Create custom icons and graphic assets.",
+            "Incorporate illustrations into mobile and web interfaces."
+          ],
+          "project_idea": "Build on the Usability Study project by designing custom vector illustrations and icons to enhance the visual communication of the study results."
+        }
+      ],
+      "summary": "The student meets all the required skills for the UI/UX Design Intern position, including Figma, Wireframing, Prototyping, and User Research, and has relevant project experience in design and usability studies. Addressing the preferred skills like Adobe XD, Basic HTML/CSS, and Illustration will further strengthen their application for collaborating with developers and designing intuitive interfaces."
+    }
+  },
+  "P5_uiux|JOB-147": {
+    "pid": "P5_uiux",
+    "job_id": "JOB-147",
+    "status": "ok",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": [],
+    "baseline": {
+      "job_id": "JOB-147",
+      "title": "Product Design Intern",
+      "matched_required": [
+        "Figma",
+        "User Research",
+        "Interaction Design",
+        "Design Systems"
+      ],
+      "missing_required": [],
+      "matched_preferred": [
+        "Information Architecture"
+      ],
+      "missing_preferred": [
+        "Miro",
+        "Principle"
+      ],
+      "required_coverage": 1.0,
+      "preferred_coverage": 0.33
+    },
+    "analysis": {
+      "job_id": "JOB-147",
+      "gaps": [
+        {
+          "skill": "Miro",
+          "importance": "preferred",
+          "priority": 1,
+          "why_it_matters": "Miro is listed as a preferred skill for the role.",
+          "learning_steps": [
+            "Sign up for a Miro account and explore the basic interface and shape toolkits.",
+            "Practice creating collaborative brainstorming boards and user journey maps.",
+            "Build a digital whiteboard layout for conducting a remote user research session."
+          ],
+          "project_idea": "Build on the 'Usability Study' project by creating a Miro board to map out user research findings and collaborative brainstorming sessions using Miro."
+        },
+        {
+          "skill": "Principle",
+          "importance": "preferred",
+          "priority": 2,
+          "why_it_matters": "Principle is listed as a preferred skill for the role.",
+          "learning_steps": [
+            "Download Principle and learn how to import design artboards from Figma.",
+            "Practice animating basic UI transitions and micro-interactions.",
+            "Create a complex interactive prototype demonstrating a multi-step user flow."
+          ],
+          "project_idea": "Build on the 'Food Delivery App Redesign' project by using Principle to design advanced, animated micro-interactions for the food ordering flow."
+        }
+      ],
+      "summary": "The student is exceptionally well-prepared for the Product Design Intern role at Veridian Infotech, possessing all required skills including Figma, User Research, Interaction Design, and Design Systems. They also hold relevant foundational skills like Information Architecture and have completed related projects such as the Food Delivery App Redesign and Usability Study. By learning the preferred tools Miro and Principle, the student can further strengthen their application for the enterprise software suite."
+    }
+  },
+  "P5_uiux|JOB-140": {
+    "pid": "P5_uiux",
+    "job_id": "JOB-140",
+    "status": "ok",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": [],
+    "baseline": {
+      "job_id": "JOB-140",
+      "title": "Junior UX Engineer Intern",
+      "matched_required": [
+        "Figma"
+      ],
+      "missing_required": [
+        "HTML5/CSS3",
+        "JavaScript",
+        "Responsive Design"
+      ],
+      "matched_preferred": [],
+      "missing_preferred": [
+        "Tailwind CSS",
+        "React.js",
+        "Accessibility (WCAG)"
+      ],
+      "required_coverage": 0.25,
+      "preferred_coverage": 0.0
+    },
+    "analysis": {
+      "job_id": "JOB-140",
+      "gaps": [
+        {
+          "skill": "HTML5/CSS3",
+          "importance": "required",
+          "priority": 1,
+          "why_it_matters": "Convert high-fidelity Figma layouts into responsive web components.",
+          "learning_steps": [
+            "Learn semantic HTML5 tags and document structure.",
+            "Master CSS layouts including Flexbox and Grid.",
+            "Practice styling components from static designs."
+          ],
+          "project_idea": "Build a static frontend implementation of the Food Delivery App Redesign using HTML5 and CSS3."
+        },
+        {
+          "skill": "JavaScript",
+          "importance": "required",
+          "priority": 2,
+          "why_it_matters": "It is listed as a required skill for the role.",
+          "learning_steps": [
+            "Learn core JavaScript syntax, functions, and DOM manipulation.",
+            "Practice handling user events and interactivity.",
+            "Build small scripts to control UI micro-interactions."
+          ],
+          "project_idea": "Add interactive UI features and state handling with JavaScript to the Food Delivery App Redesign project."
+        },
+        {
+          "skill": "Responsive Design",
+          "importance": "required",
+          "priority": 3,
+          "why_it_matters": "Convert high-fidelity Figma layouts into responsive web components.",
+          "learning_steps": [
+            "Study mobile-first design principles.",
+            "Learn to use CSS media queries and relative units.",
+            "Test layouts across various screen sizes."
+          ],
+          "project_idea": "Update the Food Delivery App Redesign frontend to be fully responsive across mobile, tablet, and desktop screens."
+        },
+        {
+          "skill": "Tailwind CSS",
+          "importance": "preferred",
+          "priority": 4,
+          "why_it_matters": "It is listed as a preferred skill for the role.",
+          "learning_steps": [
+            "Understand utility-first CSS methodology.",
+            "Install and configure Tailwind CSS in a project.",
+            "Build web components using utility classes."
+          ],
+          "project_idea": "Refactor the Food Delivery App Redesign frontend code to use Tailwind CSS for styling."
+        },
+        {
+          "skill": "React.js",
+          "importance": "preferred",
+          "priority": 5,
+          "why_it_matters": "It is listed as a preferred skill for the role.",
+          "learning_steps": [
+            "Learn React components, props, and state management.",
+            "Build reusable component libraries.",
+            "Connect UI components to application logic."
+          ],
+          "project_idea": "Convert the Food Delivery App Redesign into a modular React.js application with reusable components."
+        },
+        {
+          "skill": "Accessibility (WCAG)",
+          "importance": "preferred",
+          "priority": 6,
+          "why_it_matters": "Audit existing applications for accessibility compliance.",
+          "learning_steps": [
+            "Study WCAG guidelines and accessibility standards.",
+            "Learn proper ARIA attributes and keyboard navigation.",
+            "Practice using accessibility auditing tools."
+          ],
+          "project_idea": "Perform an accessibility audit and fix compliance issues on the Food Delivery App Redesign frontend."
+        }
+      ],
+      "summary": "The student has a strong foundation in UI/UX design, user research, and Figma prototyping through their B.Des studies and projects like the Food Delivery App Redesign. However, they are missing the technical frontend development skills required to bridge the gap between design and code for this Junior UX Engineer Intern role. Bridging these skill gaps by learning HTML, CSS, JavaScript, and React will make them fully prepared for the position."
+    }
+  },
+  "P2_frontend|JOB-046": {
+    "pid": "P2_frontend",
+    "job_id": "JOB-046",
+    "status": "ok",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": [],
+    "baseline": {
+      "job_id": "JOB-046",
+      "title": "Junior React Developer Intern",
+      "matched_required": [
+        "React.js",
+        "JavaScript (ES6+)",
+        "HTML5",
+        "CSS3",
+        "Git"
+      ],
+      "missing_required": [],
+      "matched_preferred": [
+        "TypeScript",
+        "Tailwind CSS"
+      ],
+      "missing_preferred": [
+        "Redux Toolkit"
+      ],
+      "required_coverage": 1.0,
+      "preferred_coverage": 0.67
+    },
+    "analysis": {
+      "job_id": "JOB-046",
+      "gaps": [
+        {
+          "skill": "Redux Toolkit",
+          "importance": "preferred",
+          "priority": 1,
+          "why_it_matters": "It is listed as a preferred skill for the role.",
+          "learning_steps": [
+            "Learn the core concepts of Redux Toolkit including store setup, slices, and createAsyncThunk.",
+            "Integrate Redux Toolkit into a React application to manage global application state."
+          ],
+          "project_idea": "Build on the existing Weather App by integrating Redux Toolkit to manage global state for saved weather locations and API response data."
+        }
+      ],
+      "summary": "The student is exceptionally well-prepared for the Junior React Developer Intern role at PixelCraft Technologies, possessing all required skills including React.js, JavaScript, HTML5, CSS3, and Git, alongside preferred skills like TypeScript and Tailwind CSS. The only skill gap is Redux Toolkit, which is a preferred skill for the position. Addressing this minor gap will make the student a complete match for the internship."
+    }
+  },
+  "P2_frontend|JOB-055": {
+    "pid": "P2_frontend",
+    "job_id": "JOB-055",
+    "status": "ok",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": [],
+    "baseline": {
+      "job_id": "JOB-055",
+      "title": "Mobile-First Web Intern",
+      "matched_required": [
+        "HTML5",
+        "CSS3",
+        "JavaScript (ES6)"
+      ],
+      "missing_required": [
+        "Responsive Design",
+        "Webpack"
+      ],
+      "matched_preferred": [
+        "Tailwind CSS"
+      ],
+      "missing_preferred": [
+        "PWA concepts",
+        "Lighthouse auditing"
+      ],
+      "required_coverage": 0.6,
+      "preferred_coverage": 0.33
+    },
+    "analysis": {
+      "job_id": "JOB-055",
+      "gaps": [
+        {
+          "skill": "Responsive Design",
+          "importance": "required",
+          "priority": 1,
+          "why_it_matters": "The internship requires developing mobile-first web pages using modern HTML5 and CSS Grid.",
+          "learning_steps": [
+            "Learn the fundamentals of mobile-first design and media queries.",
+            "Practice layout building using CSS Grid and Flexbox.",
+            "Test layouts across various mobile and tablet viewports."
+          ],
+          "project_idea": "Update the existing Portfolio Website project using Responsive Design principles and CSS Grid to ensure optimal viewing on low-bandwidth mobile devices."
+        },
+        {
+          "skill": "Webpack",
+          "importance": "required",
+          "priority": 2,
+          "why_it_matters": "The internship involves learning modern build tools and optimizing web assets to improve page load speeds.",
+          "learning_steps": [
+            "Understand the core concepts of Webpack including entry, output, loaders, and plugins.",
+            "Configure Webpack for bundling JavaScript and CSS assets.",
+            "Implement optimization plugins for production builds."
+          ],
+          "project_idea": "Build a small standalone project using JavaScript and configure Webpack from scratch to bundle assets and optimize page load speeds."
+        },
+        {
+          "skill": "PWA concepts",
+          "importance": "preferred",
+          "priority": 3,
+          "why_it_matters": "The role focuses on helping build progressive web applications (PWAs) optimized for low-bandwidth mobile users.",
+          "learning_steps": [
+            "Learn the core components of progressive web applications such as the web manifest.",
+            "Understand how to implement service workers for offline functionality as stated in the responsibilities.",
+            "Test PWA capabilities in a browser environment."
+          ],
+          "project_idea": "Take the existing Weather App and integrate PWA concepts like a web manifest and service workers to enable offline functionality."
+        },
+        {
+          "skill": "Lighthouse auditing",
+          "importance": "preferred",
+          "priority": 4,
+          "why_it_matters": "It is listed as a preferred skill for the role to help optimize web assets and improve Core Web Vitals.",
+          "learning_steps": [
+            "Learn how to run Lighthouse audits in browser developer tools.",
+            "Analyze performance, accessibility, and PWA audit scores.",
+            "Apply remediation steps for common performance bottlenecks identified by Lighthouse."
+          ],
+          "project_idea": "Run Lighthouse audits on the existing Portfolio Website and apply performance optimizations to improve Core Web Vitals scores."
+        }
+      ],
+      "summary": "The student has a strong foundation in frontend technologies like HTML5, CSS3, JavaScript, React.js, and Tailwind CSS, which directly match the core requirements of the Mobile-First Web Intern role. However, to be fully prepared, the student needs to address key gaps in responsive design implementation, modern build tools like Webpack, and specialized PWA and auditing concepts mentioned in the posting."
+    }
+  },
+  "P2_frontend|JOB-048": {
+    "pid": "P2_frontend",
+    "job_id": "JOB-048",
+    "status": "ok",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": [],
+    "baseline": {
+      "job_id": "JOB-048",
+      "title": "UI Integration Intern",
+      "matched_required": [
+        "TypeScript",
+        "HTML5"
+      ],
+      "missing_required": [
+        "Angular",
+        "SCSS",
+        "Bootstrap"
+      ],
+      "matched_preferred": [],
+      "missing_preferred": [
+        "RxJS",
+        "Angular Material",
+        "Cypress"
+      ],
+      "required_coverage": 0.4,
+      "preferred_coverage": 0.0
+    },
+    "analysis": {
+      "job_id": "JOB-048",
+      "gaps": [
+        {
+          "skill": "Angular",
+          "importance": "required",
+          "priority": 1,
+          "why_it_matters": "The role requires converting Figma designs into pixel-perfect Angular components.",
+          "learning_steps": [
+            "Learn Angular architecture, modules, and component creation",
+            "Understand data binding, directives, and dependency injection",
+            "Practice building component-based UIs"
+          ],
+          "project_idea": "Build a standalone Dashboard App using Angular and TypeScript to practice component creation."
+        },
+        {
+          "skill": "SCSS",
+          "importance": "required",
+          "priority": 2,
+          "why_it_matters": "SCSS is listed as a required skill for the role.",
+          "learning_steps": [
+            "Learn SCSS syntax, variables, nesting, and mixins",
+            "Practice styling components using modular SCSS files"
+          ],
+          "project_idea": "Build on the existing Portfolio Website by rewriting the CSS styles using SCSS and variables."
+        },
+        {
+          "skill": "Bootstrap",
+          "importance": "required",
+          "priority": 3,
+          "why_it_matters": "Bootstrap is listed as a required skill for the role.",
+          "learning_steps": [
+            "Learn Bootstrap grid system and layout utilities",
+            "Understand pre-built Bootstrap components and customization"
+          ],
+          "project_idea": "Create a responsive Weather App UI using Bootstrap grid and utility classes."
+        },
+        {
+          "skill": "RxJS",
+          "importance": "preferred",
+          "priority": 4,
+          "why_it_matters": "RxJS is listed as a preferred skill for the role.",
+          "learning_steps": [
+            "Understand observables, observers, and subscriptions",
+            "Learn common RxJS operators like map, filter, and switchMap"
+          ],
+          "project_idea": "Build a standalone weather search application using Angular and RxJS to handle asynchronous API streams."
+        },
+        {
+          "skill": "Angular Material",
+          "importance": "preferred",
+          "priority": 5,
+          "why_it_matters": "Angular Material is listed as a preferred skill for the role.",
+          "learning_steps": [
+            "Explore Angular Material component library",
+            "Learn how to theme and customize Material components"
+          ],
+          "project_idea": "Integrate Angular Material UI components into a standalone enterprise dashboard project."
+        },
+        {
+          "skill": "Cypress",
+          "importance": "preferred",
+          "priority": 6,
+          "why_it_matters": "Cypress is listed as a preferred skill for the role.",
+          "learning_steps": [
+            "Learn end-to-end testing fundamentals with Cypress",
+            "Write and run integration tests for web interfaces"
+          ],
+          "project_idea": "Write Cypress end-to-end tests for a standalone web application to test user interactions."
+        }
+      ],
+      "summary": "The student has foundational web development skills including HTML5, JavaScript, TypeScript, and React.js, but lacks several key technologies specified for this Angular-focused role. To qualify for the UI Integration Intern position, the student must learn Angular, SCSS, and Bootstrap, while familiarizing themselves with preferred tools like RxJS, Angular Material, and Cypress."
+    }
+  },
+  "P4_cybersecurity|JOB-126": {
+    "pid": "P4_cybersecurity",
+    "job_id": "JOB-126",
+    "status": "ok",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": [],
+    "baseline": {
+      "job_id": "JOB-126",
+      "title": "Ethical Hacking & Pen Testing Intern",
+      "matched_required": [
+        "Burp Suite",
+        "OWASP Top 10",
+        "Nmap",
+        "Basic Python"
+      ],
+      "missing_required": [],
+      "matched_preferred": [],
+      "missing_preferred": [
+        "Metasploit",
+        "CEH Certification"
+      ],
+      "required_coverage": 1.0,
+      "preferred_coverage": 0.0
+    },
+    "analysis": {
+      "job_id": "JOB-126",
+      "gaps": [
+        {
+          "skill": "Metasploit",
+          "importance": "preferred",
+          "priority": 1,
+          "why_it_matters": "It is listed as a preferred skill for the role.",
+          "learning_steps": [
+            "Study the architecture of the Metasploit Framework including msfconsole, modules, and payloads.",
+            "Practice safely exploiting vulnerable lab machines using standard auxiliary and exploit modules."
+          ],
+          "project_idea": "Build on the Home Lab Pen Testing project by integrating Metasploit modules to simulate specific exploit vectors against a target virtual machine."
+        },
+        {
+          "skill": "CEH Certification",
+          "importance": "preferred",
+          "priority": 2,
+          "why_it_matters": "It is listed as a preferred skill for the role.",
+          "learning_steps": [
+            "Review foundational cybersecurity domains covered by the CEH body of knowledge.",
+            "Study ethical hacking tools, methodologies, and compliance frameworks."
+          ],
+          "project_idea": "Create a comprehensive security assessment report documenting vulnerabilities found in the Network Vulnerability Scanner project, formatted according to standard ethical hacking frameworks."
+        }
+      ],
+      "summary": "The student possesses all of the required skills for the Ethical Hacking & Pen Testing Intern position, including Burp Suite, OWASP Top 10, Nmap, and Basic Python, as well as relevant coursework and project experience. They have no missing required skills and only need to acquire the preferred skills, Metasploit and CEH Certification, to strengthen their profile further."
+    }
+  },
+  "P4_cybersecurity|JOB-123": {
+    "pid": "P4_cybersecurity",
+    "job_id": "JOB-123",
+    "status": "ok",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": [],
+    "baseline": {
+      "job_id": "JOB-123",
+      "title": "Application Security Intern",
+      "matched_required": [
+        "OWASP Top 10",
+        "Burp Suite",
+        "Java or Python"
+      ],
+      "missing_required": [
+        "Web Technologies"
+      ],
+      "matched_preferred": [],
+      "missing_preferred": [
+        "SAST/DAST Tools",
+        "Docker"
+      ],
+      "required_coverage": 0.75,
+      "preferred_coverage": 0.0
+    },
+    "analysis": {
+      "job_id": "JOB-123",
+      "gaps": [
+        {
+          "skill": "Web Technologies",
+          "importance": "required",
+          "priority": 1,
+          "why_it_matters": "Web Technologies is listed as a required skill for the role.",
+          "learning_steps": [
+            "Study HTTP requests, responses, and common web protocols.",
+            "Learn client-side and server-side fundamentals.",
+            "Practice identifying basic web architecture components."
+          ],
+          "project_idea": "Build on the Home Lab Pen Testing project by analyzing HTTP traffic and web app components using Wireshark and Python."
+        },
+        {
+          "skill": "SAST/DAST Tools",
+          "importance": "preferred",
+          "priority": 2,
+          "why_it_matters": "SAST/DAST Tools is listed as a preferred skill for the role.",
+          "learning_steps": [
+            "Research popular static and dynamic analysis tools.",
+            "Practice running basic automated security scans.",
+            "Learn how to interpret output reports from security testing tools."
+          ],
+          "project_idea": "Build on the Network Vulnerability Scanner project by integrating an open-source static or dynamic analysis tool using Python."
+        },
+        {
+          "skill": "Docker",
+          "importance": "preferred",
+          "priority": 3,
+          "why_it_matters": "Docker is listed as a preferred skill for the role.",
+          "learning_steps": [
+            "Learn containerization basics and Dockerfile syntax.",
+            "Practice building and running simple containers.",
+            "Understand container networking and deployment basics."
+          ],
+          "project_idea": "Containerize the Network Vulnerability Scanner project using Docker to ensure portable execution."
+        }
+      ],
+      "summary": "The student has a strong foundation with relevant skills such as OWASP Top 10, Burp Suite, and Python, which align well with the Application Security Intern posting. By closing the gap on Web Technologies, SAST/DAST Tools, and Docker, the student will be well-prepared to assist with application security testing and code reviews."
+    }
+  },
+  "P4_cybersecurity|JOB-132": {
+    "pid": "P4_cybersecurity",
+    "job_id": "JOB-132",
+    "status": "ok",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": [],
+    "baseline": {
+      "job_id": "JOB-132",
+      "title": "Malware Analysis Intern",
+      "matched_required": [
+        "Python"
+      ],
+      "missing_required": [
+        "Reverse Engineering",
+        "x86 Assembly",
+        "Ghidra",
+        "Static Analysis"
+      ],
+      "matched_preferred": [],
+      "missing_preferred": [
+        "Dynamic Analysis",
+        "C/C++",
+        "OllyDbg"
+      ],
+      "required_coverage": 0.2,
+      "preferred_coverage": 0.0
+    },
+    "analysis": {
+      "job_id": "JOB-132",
+      "gaps": [
+        {
+          "skill": "Static Analysis",
+          "importance": "required",
+          "priority": 1,
+          "why_it_matters": "The role requires performing static analysis to dive deep into the mechanics of malicious software.",
+          "learning_steps": [
+            "Learn the fundamentals of examining file headers, strings, and imports without executing the code.",
+            "Practice using basic tools to inspect binary file structures on Linux.",
+            "Apply static analysis techniques to identify suspicious characteristics in sample files."
+          ],
+          "project_idea": "Build on the student's Network Vulnerability Scanner project by adding a file inspection module that performs basic static analysis checks on downloaded files."
+        },
+        {
+          "skill": "Reverse Engineering",
+          "importance": "required",
+          "priority": 2,
+          "why_it_matters": "The role involves dissecting payloads and understanding the mechanics of malicious software.",
+          "learning_steps": [
+            "Study basic software compilation and disassembly concepts.",
+            "Practice reversing simple compiled binaries to understand control flow.",
+            "Learn how to identify core functions and logic in unknown code samples."
+          ],
+          "project_idea": "Create a standalone small project that analyzes a simple custom-compiled Python-to-executable binary to understand how high-level code translates to lower-level constructs."
+        },
+        {
+          "skill": "x86 Assembly",
+          "importance": "required",
+          "priority": 3,
+          "why_it_matters": "Listed as a required skill for the Malware Analysis Intern position.",
+          "learning_steps": [
+            "Learn x86 registers, instruction sets, and memory addressing modes.",
+            "Practice reading and tracing simple functions written in x86 assembly.",
+            "Understand stack operations and function calling conventions."
+          ],
+          "project_idea": "Write a small standalone script using Python to parse and analyze basic x86 assembly instruction patterns."
+        },
+        {
+          "skill": "Ghidra",
+          "importance": "required",
+          "priority": 4,
+          "why_it_matters": "Listed as a required skill for the Malware Analysis Intern position.",
+          "learning_steps": [
+            "Install Ghidra and become familiar with its user interface and project management features.",
+            "Import compiled binaries into Ghidra to view the decompiled C code and control flow graphs.",
+            "Practice renaming variables and commenting functions within Ghidra."
+          ],
+          "project_idea": "Build on the student's Home Lab Pen Testing project by using Ghidra to analyze a small compiled binary captured or created during testing."
+        },
+        {
+          "skill": "Dynamic Analysis",
+          "importance": "preferred",
+          "priority": 5,
+          "why_it_matters": "The role requires performing dynamic analysis in isolated sandbox environments.",
+          "learning_steps": [
+            "Learn how to set up isolated sandbox environments safely.",
+            "Practice monitoring file system, registry, and network activity during execution.",
+            "Analyze behavioral patterns of running applications."
+          ],
+          "project_idea": "Build on the student's Home Lab Pen Testing project by setting up a basic sandbox monitoring script in Python to observe process behavior."
+        },
+        {
+          "skill": "C/C++",
+          "importance": "preferred",
+          "priority": 6,
+          "why_it_matters": "Listed as a preferred skill for the Malware Analysis Intern position.",
+          "learning_steps": [
+            "Learn C/C++ syntax, pointers, memory management, and data structures.",
+            "Write simple command-line applications and compile them using standard tools.",
+            "Analyze how C/C++ constructs translate into assembly language."
+          ],
+          "project_idea": "Write a small standalone C/C++ program that interacts with the network or file system, complementing the student's existing Python experience."
+        },
+        {
+          "skill": "OllyDbg",
+          "importance": "preferred",
+          "priority": 7,
+          "why_it_matters": "Listed as a preferred skill for the Malware Analysis Intern position.",
+          "learning_steps": [
+            "Install OllyDbg and explore its debugging interface.",
+            "Learn how to set breakpoints, step through instructions, and inspect registers.",
+            "Practice debugging simple compiled binaries."
+          ],
+          "project_idea": "Create a standalone small project using OllyDbg to step through a simple executable file and observe register state changes."
+        }
+      ],
+      "summary": "The student has a solid foundational background in cybersecurity, networking, and Python, along with practical experience in network vulnerability scanning and home lab penetration testing. However, they are missing all the core required technical skills for this specific Malware Analysis Intern role, such as reverse engineering, x86 assembly, Ghidra, and static analysis. Bridging these critical skill gaps will be essential before taking on tasks like dissecting payloads and analyzing malicious software in sandbox environments."
+    }
+  }
+}
