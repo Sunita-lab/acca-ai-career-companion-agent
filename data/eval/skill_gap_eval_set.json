@@ -1,0 +1,27 @@
+{
+  "P1_ml": [
+    "JOB-022",
+    "JOB-006",
+    "JOB-010"
+  ],
+  "P3_data_analytics": [
+    "JOB-031",
+    "JOB-041",
+    "JOB-177"
+  ],
+  "P5_uiux": [
+    "JOB-136",
+    "JOB-147",
+    "JOB-140"
+  ],
+  "P2_frontend": [
+    "JOB-046",
+    "JOB-055",
+    "JOB-048"
+  ],
+  "P4_cybersecurity": [
+    "JOB-126",
+    "JOB-123",
+    "JOB-132"
+  ]
+}
