@@ -16,6 +16,7 @@ from src.resume_parser.extract_text import extract_text_from_pdf
 from src.db import get_profile
 from src.profile.schema import CandidateProfile
 from src.matching.agent import match_profile
+from app.skill_gap_ui import render_skill_gap
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 UPLOAD_DIR = PROJECT_ROOT / "data" / "uploads"
@@ -118,3 +119,5 @@ else:
                     f"{job['job_id']} | {job.get('duration', '')} | "
                     f"{job.get('stipend', '')} | retrieval score {item['job']['retrieval_score']}"
                 )
+st.divider()
+render_skill_gap(rows)
