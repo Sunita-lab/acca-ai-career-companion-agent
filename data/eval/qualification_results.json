@@ -1,0 +1,505 @@
+{
+  "P1_ml|JOB-022": {
+    "pid": "P1_ml",
+    "job_id": "JOB-022",
+    "status": "ok",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": [],
+    "result": {
+      "job_id": "JOB-022",
+      "checks": [
+        {
+          "requirement": "B.Tech/M.Tech CS or related",
+          "kind": "education",
+          "verdict": "met",
+          "evidence": "B.Tech CSE",
+          "note": "The student is pursuing a B.Tech CSE, which matches the required degree and field."
+        },
+        {
+          "requirement": "Enrolled in B.Tech/M.Tech in Computer Science or related specialization.",
+          "kind": "qualification",
+          "verdict": "met",
+          "evidence": "B.Tech CSE",
+          "note": "The education section shows enrollment in B.Tech CSE."
+        },
+        {
+          "requirement": "Prior academic or personal projects involving neural networks.",
+          "kind": "qualification",
+          "verdict": "met",
+          "evidence": "Image Classifier",
+          "note": "The student completed projects using Deep Learning and PyTorch, which involve neural networks."
+        }
+      ]
+    }
+  },
+  "P1_ml|JOB-006": {
+    "pid": "P1_ml",
+    "job_id": "JOB-006",
+    "status": "ok",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": [],
+    "result": {
+      "job_id": "JOB-006",
+      "checks": [
+        {
+          "requirement": "B.Tech/M.Tech in CS/IT or related",
+          "kind": "education",
+          "verdict": "met",
+          "evidence": "B.Tech CSE",
+          "note": "The student has a B.Tech degree in CSE, which matches the required education field."
+        },
+        {
+          "requirement": "Currently pursuing B.Tech/M.Tech in Computer Science or related field.",
+          "kind": "qualification",
+          "verdict": "met",
+          "evidence": "2027",
+          "note": "The graduation year of 2027 indicates the student is currently pursuing their B.Tech."
+        },
+        {
+          "requirement": "Strong academic background in mathematics and machine learning.",
+          "kind": "qualification",
+          "verdict": "partly_shown",
+          "evidence": "PyTorch",
+          "note": "The student shows machine learning skills like PyTorch and scikit-learn, but does not provide academic background details such as grades or specific coursework in mathematics."
+        }
+      ]
+    }
+  },
+  "P1_ml|JOB-010": {
+    "pid": "P1_ml",
+    "job_id": "JOB-010",
+    "status": "ok",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": [],
+    "result": {
+      "job_id": "JOB-010",
+      "checks": [
+        {
+          "requirement": "B.Tech CS/IT or related",
+          "kind": "education",
+          "verdict": "met",
+          "evidence": "B.Tech CSE",
+          "note": "The student has a B.Tech CSE degree, which matches the CS requirement."
+        },
+        {
+          "requirement": "Good grasp of statistical modeling and data structures.",
+          "kind": "qualification",
+          "verdict": "not_shown",
+          "evidence": null,
+          "note": "The profile does not mention statistical modeling or data structures."
+        },
+        {
+          "requirement": "Experience handling tabular datasets and relational databases.",
+          "kind": "qualification",
+          "verdict": "not_shown",
+          "evidence": null,
+          "note": "The profile does not contain any experience with tabular datasets or relational databases."
+        }
+      ]
+    }
+  },
+  "P3_data_analytics|JOB-031": {
+    "pid": "P3_data_analytics",
+    "job_id": "JOB-031",
+    "status": "ok",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": [],
+    "result": {
+      "job_id": "JOB-031",
+      "checks": [
+        {
+          "requirement": "B.Tech/B.Sc in CS, IT, Statistics or related",
+          "kind": "education",
+          "verdict": "partly_shown",
+          "evidence": "BCA",
+          "note": "The student has a BCA degree, which is a related computer science field, though not specifically a B.Tech or B.Sc."
+        },
+        {
+          "requirement": "Currently pursuing a degree in Computer Science, Statistics, or related field.",
+          "kind": "qualification",
+          "verdict": "met",
+          "evidence": "BCA",
+          "note": "The student is pursuing a BCA with an expected graduation year of 2026, indicating current enrollment."
+        },
+        {
+          "requirement": "Strong analytical and problem-solving mindset.",
+          "kind": "qualification",
+          "verdict": "met",
+          "evidence": "Statistics",
+          "note": "The student's technical skills include Statistics, demonstrating an analytical mindset."
+        }
+      ]
+    }
+  },
+  "P3_data_analytics|JOB-041": {
+    "pid": "P3_data_analytics",
+    "job_id": "JOB-041",
+    "status": "ok",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": [],
+    "result": {
+      "job_id": "JOB-041",
+      "checks": [
+        {
+          "requirement": "B.Sc/B.Tech in Statistics, Mathematics, or Computer Science",
+          "kind": "education",
+          "verdict": "partly_shown",
+          "evidence": "BCA",
+          "note": "The student has a BCA degree, which is in computer applications rather than specifically B.Sc or B.Tech in Computer Science, though it is a related field."
+        },
+        {
+          "requirement": "Currently pursuing a Bachelor's or Master's degree in a quantitative field.",
+          "kind": "qualification",
+          "verdict": "met",
+          "evidence": "BCA",
+          "note": "The student is pursuing a BCA degree with an expected graduation year of 2026, which is a Bachelor's degree in a quantitative/technical field."
+        },
+        {
+          "requirement": "Strong attention to detail and design aesthetics.",
+          "kind": "qualification",
+          "verdict": "not_shown",
+          "evidence": null,
+          "note": "The profile does not contain any information regarding attention to detail or design aesthetics."
+        }
+      ]
+    }
+  },
+  "P3_data_analytics|JOB-177": {
+    "pid": "P3_data_analytics",
+    "job_id": "JOB-177",
+    "status": "ok",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": [],
+    "result": {
+      "job_id": "JOB-177",
+      "checks": [
+        {
+          "requirement": "B.Sc/M.Sc in Statistics, Economics, or B.Tech",
+          "kind": "education",
+          "verdict": "partly_shown",
+          "evidence": "BCA",
+          "note": "The student has a BCA degree, which is a related computing degree but not B.Sc/M.Sc in Statistics, Economics, or B.Tech."
+        },
+        {
+          "requirement": "Familiarity with relational databases and data modeling.",
+          "kind": "qualification",
+          "verdict": "met",
+          "evidence": "SQL",
+          "note": "The student lists SQL in their technical skills, which demonstrates familiarity with relational databases."
+        },
+        {
+          "requirement": "Ability to handle large datasets efficiently.",
+          "kind": "qualification",
+          "verdict": "partly_shown",
+          "evidence": "Pandas",
+          "note": "The student lists Pandas and Python, which are tools used for handling data, but explicit handling of 'large' datasets is not mentioned."
+        }
+      ]
+    }
+  },
+  "P5_uiux|JOB-136": {
+    "pid": "P5_uiux",
+    "job_id": "JOB-136",
+    "status": "ok",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": [],
+    "result": {
+      "job_id": "JOB-136",
+      "checks": [
+        {
+          "requirement": "B.Des or related design degree",
+          "kind": "education",
+          "verdict": "met",
+          "evidence": "B.Des",
+          "note": "The student profile explicitly lists a B.Des degree."
+        },
+        {
+          "requirement": "Portfolio demonstrating strong UI/UX fundamentals.",
+          "kind": "qualification",
+          "verdict": "not_shown",
+          "evidence": null,
+          "note": "The profile lists UI/UX related skills and projects, but does not mention a portfolio."
+        },
+        {
+          "requirement": "Good understanding of design principles and typography.",
+          "kind": "qualification",
+          "verdict": "partly_shown",
+          "evidence": "Visual Design",
+          "note": "The profile lists visual design and related design skills, but does not explicitly mention design principles or typography."
+        }
+      ]
+    }
+  },
+  "P5_uiux|JOB-147": {
+    "pid": "P5_uiux",
+    "job_id": "JOB-147",
+    "status": "ok",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": [],
+    "result": {
+      "job_id": "JOB-147",
+      "checks": [
+        {
+          "requirement": "B.Tech / B.Des / M.Des",
+          "kind": "education",
+          "verdict": "met",
+          "evidence": "B.Des",
+          "note": "The student profile lists a B.Des degree which satisfies the education requirement."
+        },
+        {
+          "requirement": "Graduating student or recent graduate in Design or Computer Science.",
+          "kind": "qualification",
+          "verdict": "met",
+          "evidence": "B.Des",
+          "note": "The student is pursuing a B.Des with a graduation year of 2027."
+        },
+        {
+          "requirement": "Demonstrated understanding of user-centered design principles.",
+          "kind": "qualification",
+          "verdict": "met",
+          "evidence": "User Research",
+          "note": "The profile lists user research and related UX skills as technical competencies."
+        }
+      ]
+    }
+  },
+  "P5_uiux|JOB-140": {
+    "pid": "P5_uiux",
+    "job_id": "JOB-140",
+    "status": "ok",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": [],
+    "result": {
+      "job_id": "JOB-140",
+      "checks": [
+        {
+          "requirement": "B.Tech CS/IT or related",
+          "kind": "education",
+          "verdict": "partly_shown",
+          "evidence": "B.Des",
+          "note": "The student has a B.Des degree, which is related to design but is not a B.Tech CS/IT."
+        },
+        {
+          "requirement": "Understanding of both design principles and frontend coding standards.",
+          "kind": "qualification",
+          "verdict": "partly_shown",
+          "evidence": "Visual Design",
+          "note": "The student shows strong evidence of design principles through skills like Visual Design, but there is no evidence of frontend coding standards."
+        }
+      ]
+    }
+  },
+  "P2_frontend|JOB-046": {
+    "pid": "P2_frontend",
+    "job_id": "JOB-046",
+    "status": "ok",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": [],
+    "result": {
+      "job_id": "JOB-046",
+      "checks": [
+        {
+          "requirement": "B.Tech CS/IT or related",
+          "kind": "education",
+          "verdict": "met",
+          "evidence": "B.Tech IT",
+          "note": "The student profile lists a B.Tech IT degree."
+        },
+        {
+          "requirement": "Currently pursuing or recently graduated with a B.Tech degree",
+          "kind": "qualification",
+          "verdict": "met",
+          "evidence": "B.Tech IT",
+          "note": "The student profile shows enrollment in a B.Tech degree with an expected graduation year of 2027."
+        },
+        {
+          "requirement": "Strong understanding of modern web standards and responsive design",
+          "kind": "qualification",
+          "verdict": "met",
+          "evidence": "Tailwind CSS",
+          "note": "The student lists HTML5, CSS3, JavaScript, React.js, and Tailwind CSS, indicating a strong understanding of modern web standards and responsive design."
+        }
+      ]
+    }
+  },
+  "P2_frontend|JOB-055": {
+    "pid": "P2_frontend",
+    "job_id": "JOB-055",
+    "status": "ok",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": [],
+    "result": {
+      "job_id": "JOB-055",
+      "checks": [
+        {
+          "requirement": "B.Tech CS/IT or related",
+          "kind": "education",
+          "verdict": "met",
+          "evidence": "B.Tech IT",
+          "note": "The student is pursuing a B.Tech IT degree which directly matches the education requirement."
+        },
+        {
+          "requirement": "Basic understanding of web performance metrics",
+          "kind": "qualification",
+          "verdict": "not_shown",
+          "evidence": null,
+          "note": "The profile does not mention web performance metrics."
+        },
+        {
+          "requirement": "Good communication and teamwork skills",
+          "kind": "qualification",
+          "verdict": "not_shown",
+          "evidence": null,
+          "note": "The profile does not list soft skills or mention communication and teamwork."
+        }
+      ]
+    }
+  },
+  "P2_frontend|JOB-048": {
+    "pid": "P2_frontend",
+    "job_id": "JOB-048",
+    "status": "ok",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": [],
+    "result": {
+      "job_id": "JOB-048",
+      "checks": [
+        {
+          "requirement": "B.Tech CS/IT or related",
+          "kind": "education",
+          "verdict": "met",
+          "evidence": "B.Tech IT",
+          "note": "The student profile lists a B.Tech IT degree, which directly matches the education requirement."
+        },
+        {
+          "requirement": "Engineering student in final or pre-final year",
+          "kind": "qualification",
+          "verdict": "partly_shown",
+          "evidence": "B.Tech IT",
+          "note": "The student is pursuing a B.Tech degree with graduation year 2027, but the profile does not explicitly state their current year of study."
+        },
+        {
+          "requirement": "Familiarity with object-oriented programming concepts",
+          "kind": "qualification",
+          "verdict": "not_shown",
+          "evidence": null,
+          "note": "The profile lists technical skills and projects involving React, JavaScript, and CSS, but does not mention object-oriented programming concepts."
+        }
+      ]
+    }
+  },
+  "P4_cybersecurity|JOB-126": {
+    "pid": "P4_cybersecurity",
+    "job_id": "JOB-126",
+    "status": "ok",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": [],
+    "result": {
+      "job_id": "JOB-126",
+      "checks": [
+        {
+          "requirement": "B.Tech/B.E. in Computer Science, IT, or Cybersecurity",
+          "kind": "education",
+          "verdict": "met",
+          "evidence": "B.Tech CSE (Cyber Security)",
+          "note": "The student holds a B.Tech degree in Computer Science with a specialization in Cyber Security."
+        },
+        {
+          "requirement": "Hands-on experience through academic CTFs or personal labs.",
+          "kind": "qualification",
+          "verdict": "met",
+          "evidence": "Home Lab Pen Testing",
+          "note": "The student lists a project involving home lab penetration testing."
+        },
+        {
+          "requirement": "Strong understanding of TCP/IP and HTTP protocols.",
+          "kind": "qualification",
+          "verdict": "partly_shown",
+          "evidence": "Network Fundamentals",
+          "note": "The student lists Network Fundamentals and Wireshark, which imply protocol understanding, but TCP/IP and HTTP are not explicitly mentioned."
+        }
+      ]
+    }
+  },
+  "P4_cybersecurity|JOB-123": {
+    "pid": "P4_cybersecurity",
+    "job_id": "JOB-123",
+    "status": "ok",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": [],
+    "result": {
+      "job_id": "JOB-123",
+      "checks": [
+        {
+          "requirement": "B.Tech CS/IT or related",
+          "kind": "education",
+          "verdict": "met",
+          "evidence": "B.Tech CSE (Cyber Security)",
+          "note": "The student is pursuing a B.Tech in CSE (Cyber Security), which is related to CS/IT."
+        },
+        {
+          "requirement": "Knowledge of HTTP protocol and web application architecture.",
+          "kind": "qualification",
+          "verdict": "partly_shown",
+          "evidence": "Burp Suite",
+          "note": "The student lists Burp Suite as a skill, which implies familiarity with web applications, but HTTP protocol and architecture are not explicitly mentioned."
+        },
+        {
+          "requirement": "Coursework in software engineering or information security.",
+          "kind": "qualification",
+          "verdict": "partly_shown",
+          "evidence": "B.Tech CSE (Cyber Security)",
+          "note": "The student is enrolled in a Cyber Security degree program which implies coursework in information security, though specific courses are not listed."
+        }
+      ]
+    }
+  },
+  "P4_cybersecurity|JOB-132": {
+    "pid": "P4_cybersecurity",
+    "job_id": "JOB-132",
+    "status": "ok",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": [],
+    "result": {
+      "job_id": "JOB-132",
+      "checks": [
+        {
+          "requirement": "B.Tech in Computer Science or Electronics",
+          "kind": "education",
+          "verdict": "partly_shown",
+          "evidence": "B.Tech CSE (Cyber Security)",
+          "note": "The student is pursuing a B.Tech in CSE with a specialization in Cyber Security, which is related to Computer Science."
+        },
+        {
+          "requirement": "Familiarity with operating system internals and memory management",
+          "kind": "qualification",
+          "verdict": "not_shown",
+          "evidence": null,
+          "note": "The profile does not mention operating system internals or memory management."
+        },
+        {
+          "requirement": "Basic coursework in computer security and assembly language",
+          "kind": "qualification",
+          "verdict": "partly_shown",
+          "evidence": "OWASP Top 10",
+          "note": "The student has skills in computer security like OWASP Top 10, but coursework and assembly language are not explicitly mentioned."
+        }
+      ]
+    }
+  }
+}
