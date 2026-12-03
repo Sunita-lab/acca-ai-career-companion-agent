@@ -1,0 +1,21 @@
+{
+  "seed": 42,
+  "eligible": 14,
+  "sample": [
+    "P4_cybersecurity|JOB-132",
+    "P1_ml|JOB-010",
+    "P1_ml|JOB-006",
+    "P2_frontend|JOB-048",
+    "P2_frontend|JOB-046",
+    "P4_cybersecurity|JOB-126",
+    "P1_ml|JOB-022",
+    "P2_frontend|JOB-055",
+    "P5_uiux|JOB-136",
+    "P5_uiux|JOB-147"
+  ],
+  "manual": [
+    "P4_cybersecurity|JOB-132",
+    "P1_ml|JOB-010",
+    "P1_ml|JOB-006"
+  ]
+}
