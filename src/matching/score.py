@@ -1,6 +1,5 @@
 # src/matching/score.py
 import json
-import time
 from pydantic import BaseModel, Field, ValidationError
 
 from src.llm import ask_llm
@@ -51,6 +50,11 @@ def _job_text(job: dict) -> str:
 
 
 def score_job(profile: CandidateProfile, job: dict, max_retries: int = 3) -> MatchResult:
+    """Score one job. Retries only invalid output (bad JSON or schema).
+
+    Rate limits, timeouts and quota errors are handled inside ask_llm(); an
+    LLMError raised there is not caught here and goes straight to the caller.
+    """
     prompt = PROMPT.format(
         rubric=RUBRIC,
         profile=profile.model_dump_json(indent=1),
@@ -59,7 +63,6 @@ def score_job(profile: CandidateProfile, job: dict, max_retries: int = 3) -> Mat
     )
     last_error = ""
     attempt = 0
-    rate_waits = 0
     while attempt < max_retries:
         full_prompt = prompt
         if last_error:
@@ -70,14 +73,6 @@ def score_job(profile: CandidateProfile, job: dict, max_retries: int = 3) -> Mat
             if result.job_id != job["job_id"]:
                 raise ValueError(f"job_id must be {job['job_id']}")
             return result
-        except RuntimeError as e:
-            # rate limit: wait and retry, without using up a validation retry
-            if ("429" in str(e) or "503" in str(e)) and rate_waits < 5:
-                rate_waits += 1
-                print(f"   rate limit hit, waiting 60s ({rate_waits}/5)...")
-                time.sleep(60)
-                continue
-            raise
         except (ValidationError, ValueError, json.JSONDecodeError) as e:
             attempt += 1
             last_error = str(e)[:300]
