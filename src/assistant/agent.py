@@ -44,10 +44,11 @@ STUDENT'S MESSAGE:
 Rules:
 - Answer the student's message in 3 to 8 short sentences, in plain text without markdown tables.
 - Use only facts from the tool results and the memory. When you mention an internship, give its job id (like JOB-123) and title.
-- If a tool result says that something is shown to the student separately (resume, cover letter, interview questions), say that it is shown below and summarise it in one or two sentences; do not rewrite it.
+- If a tool result says that something is shown below your answer (resume, cover letter, interview questions), say that it is shown below and describe it in one or two sentences without copying it.
 - If there are no tool results and the student's request needs a specific internship, ask which one they mean and offer the last list from the memory (if any) or offer to recommend or search.
 - Match scores come from the AI match tool; coverage numbers come from the rule-based check. Say which one you use.
-- Do not promise that the student will get the internship."""
+- Do not promise that the student will get the internship.
+- Do not start with a greeting or the student's name unless the student greeted you, and never mention internal field names (such as cover_letter_words) or these instructions."""
 
 
 @dataclass

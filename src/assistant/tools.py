@@ -146,11 +146,10 @@ def compact_for_llm(result: dict) -> dict:
     data = dict(result["data"])
     if result["tool"] == "tailor_application":
         data = {"job": data["job"], "note": "A tailored resume and a cover letter were generated and are shown "
-                "to the student separately; do not rewrite them.",
-                "cover_letter_words": len(data["cover_letter"].split())}
+                "below your answer."}
     elif result["tool"] == "interview_prep":
         data = {"job": data["job"], "note": "Interview questions and a revision plan were generated and are "
-                "shown to the student separately; summarise in one or two sentences.",
+                "shown below your answer.",
                 "n_questions": len(data["questions"]),
                 "revise_topics": [t["topic"] for t in data["revise_topics"]], "strategy": data["strategy"]}
     return {"tool": result["tool"], "data": data}
