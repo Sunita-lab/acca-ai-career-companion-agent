@@ -18,6 +18,7 @@ from src.profile.schema import CandidateProfile
 from src.matching.agent import match_profile
 from app.skill_gap_ui import render_skill_gap
 from app.skill_gap_extras_ui import render_skill_gap_extras
+from app.assistant_ui import render_assistant
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 UPLOAD_DIR = PROJECT_ROOT / "data" / "uploads"
@@ -123,3 +124,6 @@ else:
 st.divider()
 render_skill_gap(rows)
 render_skill_gap_extras()
+
+st.divider()
+render_assistant(rows)
