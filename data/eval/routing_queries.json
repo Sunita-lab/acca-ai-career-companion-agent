@@ -1,0 +1,205 @@
+{
+  "states": {
+    "A": {
+      "profile_id": "P1_ml",
+      "selected_job_id": null,
+      "last_job_ids": []
+    },
+    "B": {
+      "profile_id": "P1_ml",
+      "selected_job_id": null,
+      "last_job_ids": [
+        "JOB-022",
+        "JOB-006",
+        "JOB-010"
+      ]
+    },
+    "C": {
+      "profile_id": "P1_ml",
+      "selected_job_id": "JOB-006",
+      "last_job_ids": [
+        "JOB-022",
+        "JOB-006",
+        "JOB-010"
+      ]
+    }
+  },
+  "queries": [
+    {
+      "id": "Q01",
+      "state": "A",
+      "message": "Which internships suit me?",
+      "expected_tool": "recommend_internships",
+      "expected_args": {}
+    },
+    {
+      "id": "Q02",
+      "state": "A",
+      "message": "Find internships in data analytics",
+      "expected_tool": "search_internships",
+      "expected_args": {}
+    },
+    {
+      "id": "Q03",
+      "state": "A",
+      "message": "Show me remote machine learning internships",
+      "expected_tool": "search_internships",
+      "expected_args": {}
+    },
+    {
+      "id": "Q04",
+      "state": "A",
+      "message": "What are the requirements for JOB-022?",
+      "expected_tool": "job_details",
+      "expected_args": {
+        "job_id": "JOB-022"
+      }
+    },
+    {
+      "id": "Q05",
+      "state": "A",
+      "message": "What skills am I missing for JOB-010?",
+      "expected_tool": "skill_gap",
+      "expected_args": {
+        "job_id": "JOB-010"
+      }
+    },
+    {
+      "id": "Q06",
+      "state": "A",
+      "message": "Hi, can you help me with my internship search?",
+      "expected_tool": "none",
+      "expected_args": {}
+    },
+    {
+      "id": "Q07",
+      "state": "A",
+      "message": "Tell me about this job",
+      "expected_tool": "none",
+      "expected_args": {}
+    },
+    {
+      "id": "Q08",
+      "state": "A",
+      "message": "How should I prepare for an interview?",
+      "expected_tool": "none",
+      "expected_args": {}
+    },
+    {
+      "id": "Q09",
+      "state": "B",
+      "message": "Why is the second one a good match for me?",
+      "expected_tool": "explain_match",
+      "expected_args": {
+        "job_id": "JOB-006"
+      }
+    },
+    {
+      "id": "Q10",
+      "state": "B",
+      "message": "Compare the first two",
+      "expected_tool": "compare_jobs",
+      "expected_args": {
+        "job_ids": [
+          "JOB-022",
+          "JOB-006"
+        ]
+      }
+    },
+    {
+      "id": "Q11",
+      "state": "B",
+      "message": "Compare all three for me",
+      "expected_tool": "compare_jobs",
+      "expected_args": {
+        "job_ids": [
+          "JOB-022",
+          "JOB-006",
+          "JOB-010"
+        ]
+      }
+    },
+    {
+      "id": "Q12",
+      "state": "B",
+      "message": "What does the third one involve day to day?",
+      "expected_tool": "job_details",
+      "expected_args": {
+        "job_id": "JOB-010"
+      }
+    },
+    {
+      "id": "Q13",
+      "state": "B",
+      "message": "Help me write a cover letter for the first one",
+      "expected_tool": "tailor_application",
+      "expected_args": {
+        "job_id": "JOB-022"
+      }
+    },
+    {
+      "id": "Q14",
+      "state": "C",
+      "message": "What should I learn to improve my chances?",
+      "expected_tool": "skill_gap",
+      "expected_args": {
+        "job_id": "JOB-006"
+      }
+    },
+    {
+      "id": "Q15",
+      "state": "C",
+      "message": "Give me interview questions for it",
+      "expected_tool": "interview_prep",
+      "expected_args": {
+        "job_id": "JOB-006"
+      }
+    },
+    {
+      "id": "Q16",
+      "state": "C",
+      "message": "Tailor my resume for this internship",
+      "expected_tool": "tailor_application",
+      "expected_args": {
+        "job_id": "JOB-006"
+      }
+    },
+    {
+      "id": "Q17",
+      "state": "C",
+      "message": "What is the stipend and location?",
+      "expected_tool": "job_details",
+      "expected_args": {
+        "job_id": "JOB-006"
+      }
+    },
+    {
+      "id": "Q18",
+      "state": "C",
+      "message": "How well do I fit this role?",
+      "expected_tool": "explain_match",
+      "expected_args": {
+        "job_id": "JOB-006"
+      }
+    },
+    {
+      "id": "Q19",
+      "state": "C",
+      "message": "Thanks, that was helpful!",
+      "expected_tool": "none",
+      "expected_args": {}
+    },
+    {
+      "id": "Q20",
+      "state": "C",
+      "message": "Should I apply to this one or the first one in the list?",
+      "expected_tool": "compare_jobs",
+      "expected_args": {
+        "job_ids": [
+          "JOB-006",
+          "JOB-022"
+        ]
+      }
+    }
+  ]
+}
