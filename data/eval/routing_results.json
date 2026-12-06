@@ -1,0 +1,226 @@
+{
+  "Q01": {
+    "status": "ok",
+    "tool": "recommend_internships",
+    "args": {
+      "k": 5
+    },
+    "reason": "The student is asking which internships suit them based on their profile.",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": []
+  },
+  "Q02": {
+    "status": "ok",
+    "tool": "search_internships",
+    "args": {
+      "query": "data analytics",
+      "k": 5
+    },
+    "reason": "The student is searching for internships related to data analytics.",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": []
+  },
+  "Q03": {
+    "status": "ok",
+    "tool": "search_internships",
+    "args": {
+      "query": "remote machine learning",
+      "k": 5
+    },
+    "reason": "The user is searching for remote machine learning internships.",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": []
+  },
+  "Q04": {
+    "status": "ok",
+    "tool": "job_details",
+    "args": {
+      "job_id": "JOB-022"
+    },
+    "reason": "The student is asking for the requirements of a specific job ID, JOB-022.",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": []
+  },
+  "Q05": {
+    "status": "ok",
+    "tool": "skill_gap",
+    "args": {
+      "job_id": "JOB-010"
+    },
+    "reason": "The student is asking about the missing skills for JOB-010.",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": []
+  },
+  "Q06": {
+    "status": "ok",
+    "tool": "none",
+    "args": {},
+    "reason": "The user is greeting the assistant and asking for general help, so no specific tool is needed yet.",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": []
+  },
+  "Q07": {
+    "status": "ok",
+    "tool": "none",
+    "args": {},
+    "reason": "No job is currently selected in the memory to provide details for.",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": []
+  },
+  "Q08": {
+    "status": "ok",
+    "tool": "none",
+    "args": {},
+    "reason": "No specific job is selected or mentioned to provide interview preparation for.",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": []
+  },
+  "Q09": {
+    "status": "ok",
+    "tool": "explain_match",
+    "args": {
+      "job_id": "JOB-006"
+    },
+    "reason": "The student asked why the second job from the list is a good match.",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": []
+  },
+  "Q10": {
+    "status": "ok",
+    "tool": "compare_jobs",
+    "args": {
+      "job_ids": [
+        "JOB-022",
+        "JOB-006"
+      ]
+    },
+    "reason": "The student wants to compare the first two jobs from the last shown list.",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": []
+  },
+  "Q11": {
+    "status": "ok",
+    "tool": "compare_jobs",
+    "args": {
+      "job_ids": [
+        "JOB-022",
+        "JOB-006",
+        "JOB-010"
+      ]
+    },
+    "reason": "The student wants a side-by-side comparison of the three jobs shown in the last list.",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": []
+  },
+  "Q12": {
+    "status": "ok",
+    "tool": "job_details",
+    "args": {
+      "job_id": "JOB-010"
+    },
+    "reason": "The student is asking about the daily responsibilities of the third internship from the last displayed list.",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": []
+  },
+  "Q13": {
+    "status": "ok",
+    "tool": "tailor_application",
+    "args": {
+      "job_id": "JOB-022"
+    },
+    "reason": "The student wants a cover letter for the first job from the last list shown.",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": []
+  },
+  "Q14": {
+    "status": "ok",
+    "tool": "skill_gap",
+    "args": {
+      "job_id": "JOB-006"
+    },
+    "reason": "The student is asking what to learn to improve their chances for the currently selected job.",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": []
+  },
+  "Q15": {
+    "status": "ok",
+    "tool": "interview_prep",
+    "args": {
+      "job_id": "JOB-006"
+    },
+    "reason": "The student is asking for interview questions for the currently selected job JOB-006.",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": []
+  },
+  "Q16": {
+    "status": "ok",
+    "tool": "tailor_application",
+    "args": {
+      "job_id": "JOB-006"
+    },
+    "reason": "Generating a tailored resume for the selected Deep Learning Research Internship at NeuraPulse AI.",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": []
+  },
+  "Q17": {
+    "status": "ok",
+    "tool": "job_details",
+    "args": {
+      "job_id": "JOB-006"
+    },
+    "reason": "The student is asking about the stipend and location of the currently selected job.",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": []
+  },
+  "Q18": {
+    "status": "ok",
+    "tool": "explain_match",
+    "args": {
+      "job_id": "JOB-006"
+    },
+    "reason": "The student is asking how well they fit the currently selected role (JOB-006).",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": []
+  },
+  "Q19": {
+    "status": "ok",
+    "tool": "none",
+    "args": {},
+    "reason": "The student is simply expressing gratitude, which does not require any tool execution.",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": []
+  },
+  "Q20": {
+    "status": "ok",
+    "tool": "compare_jobs",
+    "args": {
+      "job_ids": [
+        "JOB-006",
+        "JOB-022"
+      ]
+    },
+    "reason": "The student wants to compare the selected job with the first one in the list.",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": []
+  }
+}
