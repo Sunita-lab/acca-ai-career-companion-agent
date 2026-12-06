@@ -1,0 +1,283 @@
+{
+  "P1_ml|JOB-022": {
+    "pid": "P1_ml",
+    "job_id": "JOB-022",
+    "status": "ok",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": [],
+    "app": {
+      "job_id": "JOB-022",
+      "summary": "I am a B.Tech CSE student at Test University with a strong foundation in Deep Learning, Python, and PyTorch. My academic and hands-on background aligns well with the requirements for the Deep Learning Research Intern position.",
+      "skills": [
+        "PyTorch",
+        "Python",
+        "Deep Learning",
+        "scikit-learn",
+        "NumPy",
+        "NLP"
+      ],
+      "projects": [
+        {
+          "title": "Image Classifier",
+          "bullets": [
+            "Implemented neural network architectures utilizing PyTorch and Deep Learning.",
+            "Trained models using Python."
+          ]
+        },
+        {
+          "title": "Sentiment Classifier",
+          "bullets": [
+            "Developed text classification models using Python and PyTorch.",
+            "Applied NLP techniques for processing text data."
+          ]
+        }
+      ],
+      "section_order": [
+        "summary",
+        "skills",
+        "projects",
+        "education"
+      ],
+      "keywords_used": [
+        "PyTorch",
+        "Python",
+        "Deep Learning"
+      ],
+      "cover_letter": "Dear Hiring Team at Synapse Neural Systems,\n\nI am writing to express my strong interest in the Deep Learning Research Intern position at Synapse Neural Systems. As a B.Tech CSE student at Test University, I have built a solid foundation in Python, PyTorch, and Deep Learning. My hands-on project experience directly aligns with your focus on prototyping and training neural network architectures.\n\nIn my Image Classifier project, I utilized Python, PyTorch, and Deep Learning to build and train vision models. Additionally, my Sentiment Classifier project allowed me to work with Python, PyTorch, and NLP to implement text-based models. These projects have given me practical experience in building and experimenting with neural networks, preparing me to tackle research tasks effectively.\n\nI am eager to bring my enthusiasm for machine learning and my proficiency in PyTorch, Python, and Deep Learning to your team to help implement research papers and evaluate deep neural networks.\n\nSincerely,\nEval Student ML",
+      "letter_projects": [
+        "Image Classifier",
+        "Sentiment Classifier"
+      ]
+    },
+    "resume_text": "EVAL STUDENT ML\n\nSUMMARY\nI am a B.Tech CSE student at Test University with a strong foundation in Deep Learning, Python, and PyTorch. My academic and hands-on background aligns well with the requirements for the Deep Learning Research Intern position.\n\nSKILLS\nPyTorch, Python, Deep Learning, scikit-learn, NumPy, NLP\n\nPROJECTS\nImage Classifier\n  - Implemented neural network architectures utilizing PyTorch and Deep Learning.\n  - Trained models using Python.\nSentiment Classifier\n  - Developed text classification models using Python and PyTorch.\n  - Applied NLP techniques for processing text data.\n\nEDUCATION\nB.Tech CSE, Test University (2027)"
+  },
+  "P3_data_analytics|JOB-031": {
+    "pid": "P3_data_analytics",
+    "job_id": "JOB-031",
+    "status": "ok",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": [],
+    "app": {
+      "job_id": "JOB-031",
+      "summary": "I am a BCA student at Test College with a strong foundation in data analytics. My technical expertise includes SQL, Tableau, Excel, and Python, which I apply to extract insights and build effective dashboards.",
+      "skills": [
+        "SQL",
+        "Tableau",
+        "Excel",
+        "Python",
+        "Pandas",
+        "Power BI",
+        "Statistics"
+      ],
+      "projects": [
+        {
+          "title": "Sales Dashboard",
+          "bullets": [
+            "Design interactive business reports utilizing Power BI and SQL.",
+            "Extract and structure raw data to support analysis."
+          ]
+        },
+        {
+          "title": "Customer Churn Analysis",
+          "bullets": [
+            "Process datasets utilizing Python and Pandas for exploratory data analysis.",
+            "Apply Statistics concepts to evaluate customer behavior patterns."
+          ]
+        }
+      ],
+      "section_order": [
+        "summary",
+        "skills",
+        "projects",
+        "education"
+      ],
+      "keywords_used": [
+        "SQL",
+        "Tableau",
+        "Excel",
+        "Python",
+        "Pandas"
+      ],
+      "cover_letter": "Dear Hiring Team at Vortex Metrics,\n\nI am writing to express my interest in the Junior Data Analyst Intern position at Vortex Metrics. As a BCA student at Test College, I have developed a solid skill set in data analysis utilizing SQL, Tableau, Excel, and Python. Through my academic projects, I have gained hands-on experience that directly aligns with your team's needs.\n\nIn my Sales Dashboard project, I utilized SQL and Power BI to design and maintain structured reporting views, which relates directly to your need for building comprehensive dashboards and writing SQL queries. Additionally, my Customer Churn Analysis project involved using Python, Pandas, and Statistics to clean, preprocess, and explore datasets, matching your requirement for handling exploratory data analysis and working with datasets.\n\nI am eager to bring my enthusiasm and technical skills to Vortex Metrics to help your business intelligence team transform raw customer data into actionable insights. Thank you for considering my application.\n\nSincerely,\nEval Student Analytics",
+      "letter_projects": [
+        "Sales Dashboard",
+        "Customer Churn Analysis"
+      ]
+    },
+    "resume_text": "EVAL STUDENT ANALYTICS\n\nSUMMARY\nI am a BCA student at Test College with a strong foundation in data analytics. My technical expertise includes SQL, Tableau, Excel, and Python, which I apply to extract insights and build effective dashboards.\n\nSKILLS\nSQL, Tableau, Excel, Python, Pandas, Power BI, Statistics\n\nPROJECTS\nSales Dashboard\n  - Design interactive business reports utilizing Power BI and SQL.\n  - Extract and structure raw data to support analysis.\nCustomer Churn Analysis\n  - Process datasets utilizing Python and Pandas for exploratory data analysis.\n  - Apply Statistics concepts to evaluate customer behavior patterns.\n\nEDUCATION\nBCA, Test College (2026)"
+  },
+  "P5_uiux|JOB-136": {
+    "pid": "P5_uiux",
+    "job_id": "JOB-136",
+    "status": "ok",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": [],
+    "app": {
+      "job_id": "JOB-136",
+      "summary": "I am a B.Des student at Test Institute with a strong foundation in UI/UX design. I bring hands-on experience in Figma, Wireframing, Prototyping, and User Research to create user-centric concepts.",
+      "skills": [
+        "Figma",
+        "Wireframing",
+        "Prototyping",
+        "User Research",
+        "Visual Design",
+        "Interaction Design",
+        "Design Systems",
+        "Information Architecture"
+      ],
+      "projects": [
+        {
+          "title": "Food Delivery App Redesign",
+          "bullets": [
+            "Redesigned a food delivery application using Figma.",
+            "Developed interactive prototypes to demonstrate design concepts."
+          ]
+        },
+        {
+          "title": "Usability Study",
+          "bullets": [
+            "Conducted user research to evaluate design usability.",
+            "Created wireframes to outline user flows and layout structures."
+          ]
+        }
+      ],
+      "section_order": [
+        "summary",
+        "skills",
+        "projects",
+        "education"
+      ],
+      "keywords_used": [
+        "Figma",
+        "Wireframing",
+        "Prototyping",
+        "User Research"
+      ],
+      "cover_letter": "Dear Hiring Team at PixelCraft Studios,\n\nI am writing to express my interest in the UI/UX Design Intern position at PixelCraft Studios. As a B.Des student, I am eager to bring my creative skills to your team and design intuitive mobile and web interfaces. Throughout my academic journey, I have developed strong proficiencies in Figma, Wireframing, Prototyping, and User Research.\n\nIn my project Food Delivery App Redesign, I utilized Figma and Prototyping to build and test interactive application interfaces. Additionally, during my Usability Study project, I focused on User Research and Wireframing to understand user needs and structure interface layouts. These hands-on projects have prepared me to collaborate effectively with product managers and developers, create wireframes and prototypes, and conduct usability testing sessions.\n\nI am enthusiastic about the opportunity to contribute to your design systems and help bring user-centric concepts to life at PixelCraft Studios.\n\nSincerely,\nEval Student Design",
+      "letter_projects": [
+        "Food Delivery App Redesign",
+        "Usability Study"
+      ]
+    },
+    "resume_text": "EVAL STUDENT DESIGN\n\nSUMMARY\nI am a B.Des student at Test Institute with a strong foundation in UI/UX design. I bring hands-on experience in Figma, Wireframing, Prototyping, and User Research to create user-centric concepts.\n\nSKILLS\nFigma, Wireframing, Prototyping, User Research, Visual Design, Interaction Design, Design Systems, Information Architecture\n\nPROJECTS\nFood Delivery App Redesign\n  - Redesigned a food delivery application using Figma.\n  - Developed interactive prototypes to demonstrate design concepts.\nUsability Study\n  - Conducted user research to evaluate design usability.\n  - Created wireframes to outline user flows and layout structures.\n\nEDUCATION\nB.Des, Test Institute (2027)"
+  },
+  "P2_frontend|JOB-046": {
+    "pid": "P2_frontend",
+    "job_id": "JOB-046",
+    "status": "ok",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": [],
+    "app": {
+      "job_id": "JOB-046",
+      "summary": "I am a B.Tech IT student at Test University pursuing an education in information technology, with strong expertise in React.js, JavaScript, and TypeScript. I am eager to apply my frontend development skills to build high-performance user interfaces at PixelCraft Technologies.",
+      "skills": [
+        "React.js",
+        "JavaScript",
+        "HTML5",
+        "CSS3",
+        "Git",
+        "TypeScript",
+        "Tailwind CSS",
+        "React",
+        "CSS",
+        "REST API"
+      ],
+      "projects": [
+        {
+          "title": "Weather App",
+          "bullets": [
+            "Build a weather application using React, JavaScript, and REST API.",
+            "Integrate REST API to fetch and display weather data."
+          ]
+        },
+        {
+          "title": "Portfolio Website",
+          "bullets": [
+            "Develop a portfolio website using React, CSS, and JavaScript.",
+            "Implement responsive design principles for web pages."
+          ]
+        }
+      ],
+      "section_order": [
+        "summary",
+        "skills",
+        "projects",
+        "education"
+      ],
+      "keywords_used": [
+        "React.js",
+        "JavaScript",
+        "HTML5",
+        "CSS3",
+        "Git",
+        "TypeScript",
+        "Tailwind CSS"
+      ],
+      "cover_letter": "Dear Hiring Team at PixelCraft Technologies,\n\nI am writing to express my strong interest in the Junior React Developer Intern position. As a B.Tech IT student at Test University, I have built a solid foundation in modern web development technologies including React.js, JavaScript, HTML5, CSS3, Git, TypeScript, and Tailwind CSS.\n\nThrough my academic and personal projects, I have gained hands-on experience that directly aligns with your requirements. In my Weather App project, I utilized React, JavaScript, and REST API to fetch and display dynamic data, reflecting my capability to handle API integration as outlined in your responsibilities. Additionally, my Portfolio Website project allowed me to build functional web pages using React, CSS, and JavaScript, reinforcing my ability to translate UI concepts into reality.\n\nI am eager to bring my enthusiasm for building reusable React components and optimizing application speed to your flagship SaaS platform. Working alongside your senior engineers will be an incredible opportunity to contribute to high-performance user interfaces while continuing to grow professionally.\n\nThank you for considering my application. I look forward to the possibility of discussing how my skills and experiences align with the needs of PixelCraft Technologies.\n\nSincerely,\nEval Student Frontend",
+      "letter_projects": [
+        "Weather App",
+        "Portfolio Website"
+      ]
+    },
+    "resume_text": "EVAL STUDENT FRONTEND\n\nSUMMARY\nI am a B.Tech IT student at Test University pursuing an education in information technology, with strong expertise in React.js, JavaScript, and TypeScript. I am eager to apply my frontend development skills to build high-performance user interfaces at PixelCraft Technologies.\n\nSKILLS\nReact.js, JavaScript, HTML5, CSS3, Git, TypeScript, Tailwind CSS, React, CSS, REST API\n\nPROJECTS\nWeather App\n  - Build a weather application using React, JavaScript, and REST API.\n  - Integrate REST API to fetch and display weather data.\nPortfolio Website\n  - Develop a portfolio website using React, CSS, and JavaScript.\n  - Implement responsive design principles for web pages.\n\nEDUCATION\nB.Tech IT, Test University (2027)"
+  },
+  "P4_cybersecurity|JOB-126": {
+    "pid": "P4_cybersecurity",
+    "job_id": "JOB-126",
+    "status": "ok",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": [],
+    "app": {
+      "job_id": "JOB-126",
+      "summary": "I am a B.Tech CSE (Cyber Security) student at Test University with a strong foundation in protecting digital assets. My technical expertise includes Burp Suite, OWASP Top 10, and Nmap, which enable me to identify and address critical security vulnerabilities effectively.",
+      "skills": [
+        "Burp Suite",
+        "OWASP Top 10",
+        "Nmap",
+        "Wireshark",
+        "Linux CLI",
+        "Network Fundamentals",
+        "Python",
+        "Kali Linux"
+      ],
+      "projects": [
+        {
+          "title": "Network Vulnerability Scanner",
+          "bullets": [
+            "Developed a Network Vulnerability Scanner utilizing Python and Nmap to analyze network structures.",
+            "Performed scans to identify potential security gaps."
+          ]
+        },
+        {
+          "title": "Home Lab Pen Testing",
+          "bullets": [
+            "Conducted Home Lab Pen Testing utilizing Kali Linux and Wireshark.",
+            "Analyzed network traffic and assessed security postures."
+          ]
+        }
+      ],
+      "section_order": [
+        "summary",
+        "skills",
+        "projects",
+        "education"
+      ],
+      "keywords_used": [
+        "Burp Suite",
+        "OWASP Top 10",
+        "Nmap"
+      ],
+      "cover_letter": "Dear Hiring Team at Vortex CyberWorks,\n\nAs a B.Tech CSE (Cyber Security) student at Test University, I am writing to express my strong interest in the Ethical Hacking & Pen Testing Intern position. I have developed a solid practical foundation in cybersecurity through my hands-on academic projects, aligning closely with the needs of your red team.\n\nIn my Network Vulnerability Scanner project, I utilized Python and Nmap to scan networks and uncover potential security flaws, mirroring the routine vulnerability scans required for internal and client assets. Additionally, through my Home Lab Pen Testing project using Kali Linux and Wireshark, I gained valuable experience analyzing traffic and evaluating system security, which will help me assist in conducting web application penetration testing. My technical toolkit includes familiarity with Burp Suite and an understanding of the OWASP Top 10, preparing me to document findings and suggest actionable fixes effectively.\n\nI am eager to bring my dedication, technical curiosity, and foundational skills to Vortex CyberWorks to help simulate cyber attacks and protect digital environments.\n\nSincerely,\nEval Student Security",
+      "letter_projects": [
+        "Network Vulnerability Scanner",
+        "Home Lab Pen Testing"
+      ]
+    },
+    "resume_text": "EVAL STUDENT SECURITY\n\nSUMMARY\nI am a B.Tech CSE (Cyber Security) student at Test University with a strong foundation in protecting digital assets. My technical expertise includes Burp Suite, OWASP Top 10, and Nmap, which enable me to identify and address critical security vulnerabilities effectively.\n\nSKILLS\nBurp Suite, OWASP Top 10, Nmap, Wireshark, Linux CLI, Network Fundamentals, Python, Kali Linux\n\nPROJECTS\nNetwork Vulnerability Scanner\n  - Developed a Network Vulnerability Scanner utilizing Python and Nmap to analyze network structures.\n  - Performed scans to identify potential security gaps.\nHome Lab Pen Testing\n  - Conducted Home Lab Pen Testing utilizing Kali Linux and Wireshark.\n  - Analyzed network traffic and assessed security postures.\n\nEDUCATION\nB.Tech CSE (Cyber Security), Test University (2027)"
+  }
+}
