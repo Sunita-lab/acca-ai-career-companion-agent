@@ -1,0 +1,1809 @@
+{
+  "P1_ml|JOB-022": {
+    "pid": "P1_ml",
+    "job_id": "JOB-022",
+    "status": "ok",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": [],
+    "prep": {
+      "job_id": "JOB-022",
+      "questions": [
+        {
+          "type": "technical",
+          "question": "Can you explain how matrix multiplication and eigenvalues are foundational for understanding transformations in deep neural networks?",
+          "difficulty": "medium",
+          "based_on": "Linear Algebra",
+          "prep_tip": "Revise core concepts of linear algebra like matrix operations and eigenvectors. Structure your answer by defining the mathematical concept first and then explaining its application in neural networks."
+        },
+        {
+          "type": "technical",
+          "question": "How do you manage GPU memory efficiently when training large models using PyTorch?",
+          "difficulty": "hard",
+          "based_on": "CUDA",
+          "prep_tip": "Review CUDA memory management principles and PyTorch utilities like torch.cuda.empty_cache(). Explain how you monitor and optimize GPU utilization during training."
+        },
+        {
+          "type": "technical",
+          "question": "What is the purpose of containerization using Docker when setting up reproducible deep learning experiments?",
+          "difficulty": "easy",
+          "based_on": "Docker",
+          "prep_tip": "Focus on how Docker isolates environments and ensures consistent dependency management across different machines. Mention the benefits of using containers for cloud GPU deployments."
+        },
+        {
+          "type": "resume_based",
+          "question": "Given your background in B.Tech CSE, how have your coursework and studies prepared you for researching generative modeling algorithms?",
+          "difficulty": "easy",
+          "based_on": "B.Tech CSE",
+          "prep_tip": "Connect your foundational computer science courses to advanced AI topics. Highlight how data structures, algorithms, and mathematics form the basis of your deep learning capabilities."
+        },
+        {
+          "type": "resume_based",
+          "question": "How have you applied your knowledge of NumPy to optimize data preprocessing workflows before feeding inputs into PyTorch models?",
+          "difficulty": "medium",
+          "based_on": "NumPy",
+          "prep_tip": "Discuss vectorization and efficient array manipulation in NumPy. Clearly link how efficient preprocessing prevents bottlenecks in deep learning pipelines."
+        },
+        {
+          "type": "project_based",
+          "question": "Can you walk us through the architecture choices and PyTorch implementation details you used for your Sentiment Classifier project?",
+          "difficulty": "medium",
+          "based_on": "Sentiment Classifier",
+          "prep_tip": "Describe the NLP pipeline, the network layers you chose, and how you handled text data. Structure your answer by starting with the problem formulation, followed by your architectural decisions."
+        },
+        {
+          "type": "project_based",
+          "question": "What were the main challenges you faced when building your Image Classifier, and how did you approach tuning your deep learning models?",
+          "difficulty": "medium",
+          "based_on": "Image Classifier",
+          "prep_tip": "Discuss your choice of hyperparameters, loss functions, and evaluation metrics for computer vision tasks. Focus on how you iterated on the model based on performance."
+        },
+        {
+          "type": "role_specific",
+          "question": "How do you approach implementing complex research papers into clean, working PyTorch code?",
+          "difficulty": "medium",
+          "based_on": "Implement research papers using PyTorch.",
+          "prep_tip": "Explain your step-by-step process for reading research papers, breaking down mathematical formulations, and translating them into modular PyTorch modules. Mention how you verify correctness against paper specifications."
+        },
+        {
+          "type": "role_specific",
+          "question": "What is your methodology for training and evaluating deep neural networks when working with cloud GPUs?",
+          "difficulty": "hard",
+          "based_on": "Train and evaluate deep neural networks on cloud GPUs.",
+          "prep_tip": "Discuss strategies for tracking experiments, managing remote training jobs, and handling potential failures during long training runs on cloud infrastructure."
+        },
+        {
+          "type": "hr",
+          "question": "Tell me about a time you had to quickly learn a new technical concept or tool to complete a project.",
+          "difficulty": "easy",
+          "based_on": "general",
+          "prep_tip": "Use the STAR method (Situation, Task, Action, Result) to frame your answer. Emphasize your resourcefulness and proactive learning mindset."
+        },
+        {
+          "type": "hr",
+          "question": "How do you handle documenting and presenting complex technical findings to team members who might come from varied backgrounds?",
+          "difficulty": "easy",
+          "based_on": "general",
+          "prep_tip": "Highlight the importance of clear communication, visualization, and tailoring your message to your audience. Give an example from your academic or project experience."
+        }
+      ],
+      "revise_topics": [
+        {
+          "topic": "Linear Algebra",
+          "reason": "skill_gap",
+          "why": "Linear algebra is a required skill for understanding and prototyping deep neural network architectures."
+        },
+        {
+          "topic": "CUDA",
+          "reason": "skill_gap",
+          "why": "CUDA is a preferred skill for optimizing performance when training models on GPUs."
+        },
+        {
+          "topic": "Docker",
+          "reason": "skill_gap",
+          "why": "Docker is a preferred skill for ensuring reproducibility and environment consistency in research."
+        },
+        {
+          "topic": "Hugging Face",
+          "reason": "skill_gap",
+          "why": "Hugging Face is a preferred skill often used for leveraging state-of-the-art models and datasets."
+        },
+        {
+          "topic": "PyTorch",
+          "reason": "job_requirement",
+          "why": "PyTorch is the core framework required for implementing research papers and training neural networks in this internship."
+        },
+        {
+          "topic": "Sentiment Classifier",
+          "reason": "project",
+          "why": "Reviewing your Sentiment Classifier project will help you articulate your hands-on experience with NLP and PyTorch during the interview."
+        }
+      ],
+      "strategy": "First, review your existing projects and ensure you can clearly explain your architecture choices in PyTorch for both NLP and computer vision tasks. Second, address your skill gaps by studying foundational linear algebra and exploring introductory tutorials for preferred tools like Docker and Hugging Face. Finally, practice communicating your technical decisions concisely to prepare for presenting experimental findings to the core AI team."
+    }
+  },
+  "P1_ml|JOB-006": {
+    "pid": "P1_ml",
+    "job_id": "JOB-006",
+    "status": "ok",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": [],
+    "prep": {
+      "job_id": "JOB-006",
+      "questions": [
+        {
+          "type": "technical",
+          "question": "Can you explain how matrix multiplication and tensor operations in PyTorch rely on foundational linear algebra concepts?",
+          "difficulty": "medium",
+          "based_on": "Linear Algebra",
+          "prep_tip": "Review core linear algebra concepts such as dot products, matrix transformations, and eigenvalues. Structure your answer by defining the mathematical concept first and then explaining how PyTorch implements it efficiently."
+        },
+        {
+          "type": "technical",
+          "question": "How would you write a custom autograd function in PyTorch to compute gradients for a non-standard activation function?",
+          "difficulty": "hard",
+          "based_on": "PyTorch",
+          "prep_tip": "Brush up on PyTorch's `torch.autograd.Function` class and the forward and backward pass implementation. Explain the computational graph and tensor manipulation clearly."
+        },
+        {
+          "type": "technical",
+          "question": "What is the difference between data parallelism and model parallelism when training large deep learning models?",
+          "difficulty": "medium",
+          "based_on": "Deep Learning",
+          "prep_tip": "Focus on how memory bottlenecks occur during deep learning training. Contrast how data is split across GPUs versus how layers are distributed."
+        },
+        {
+          "type": "resume_based",
+          "question": "How did you utilize NumPy arrays and vectorization techniques alongside Python in your academic or personal background?",
+          "difficulty": "easy",
+          "based_on": "NumPy",
+          "prep_tip": "Talk about how vectorization avoids explicit Python loops to speed up numerical computations. Provide a concise example of a broadcasting operation."
+        },
+        {
+          "type": "resume_based",
+          "question": "How have you applied scikit-learn in your machine learning workflows before transitioning to deep learning frameworks like PyTorch?",
+          "difficulty": "easy",
+          "based_on": "scikit-learn",
+          "prep_tip": "Discuss traditional ML pipelines including data preprocessing, feature scaling, and evaluation metrics using scikit-learn. Contrast these simpler models with neural network approaches."
+        },
+        {
+          "type": "project_based",
+          "question": "Could you walk through the architecture and implementation details of your Sentiment Classifier project built with Python, PyTorch, and NLP?",
+          "difficulty": "medium",
+          "based_on": "Sentiment Classifier",
+          "prep_tip": "Describe the text preprocessing steps, the choice of neural network architecture, and how you handled text tokenization. Be ready to explain your design choices clearly."
+        },
+        {
+          "type": "project_based",
+          "question": "Can you describe the dataset and the training pipeline you used for your Image Classifier project?",
+          "difficulty": "medium",
+          "based_on": "Image Classifier",
+          "prep_tip": "Explain the image augmentation techniques, loss functions, and evaluation metrics you used. Detail how you structured your PyTorch training loop."
+        },
+        {
+          "type": "role_specific",
+          "question": "How would you approach designing and training a custom deep learning model using PyTorch for the predictive modeling tasks in this role?",
+          "difficulty": "medium",
+          "based_on": "Design and train custom deep learning models using PyTorch.",
+          "prep_tip": "Outline a systematic methodology starting from data exploration and model architecture design to loss function selection and hyperparameter tuning. Keep your response aligned with PyTorch practices."
+        },
+        {
+          "type": "role_specific",
+          "question": "What is your approach to conducting literature reviews on state-of-the-art transformer architectures to integrate them into experimental pipelines?",
+          "difficulty": "hard",
+          "based_on": "Conduct literature reviews on state-of-the-art transformer architectures.",
+          "prep_tip": "Explain how you read research papers, extract key architectural innovations, and evaluate their applicability to new problems. Mention recent advancements in transformer efficiency."
+        },
+        {
+          "type": "hr",
+          "question": "Can you tell me about a time when you had to learn a complex technical concept or tool quickly under a tight deadline?",
+          "difficulty": "easy",
+          "based_on": "general",
+          "prep_tip": "Use the STAR method (Situation, Task, Action, Result) to frame your response. Emphasize your resourcefulness and structured learning approach."
+        },
+        {
+          "type": "hr",
+          "question": "Describe a situation where you worked with a team on a technical project and had to resolve a disagreement regarding architectural or design choices.",
+          "difficulty": "medium",
+          "based_on": "general",
+          "prep_tip": "Focus on communication, active listening, and data-driven decision-making. Highlight how the team reached a collaborative compromise."
+        }
+      ],
+      "revise_topics": [
+        {
+          "topic": "Linear Algebra",
+          "reason": "skill_gap",
+          "why": "Linear algebra is a missing required skill necessary for understanding neural network transformations and operations in PyTorch."
+        },
+        {
+          "topic": "CUDA",
+          "reason": "skill_gap",
+          "why": "CUDA is a preferred skill that helps optimize model training and inference on GPUs for deep learning research."
+        },
+        {
+          "topic": "Hugging Face Transformers",
+          "reason": "skill_gap",
+          "why": "Hugging Face Transformers is a preferred skill required for conducting literature reviews and working with state-of-the-art transformer architectures."
+        },
+        {
+          "topic": "Weights & Biases",
+          "reason": "skill_gap",
+          "why": "Weights & Biases is a preferred skill used for tracking experiments and documenting results effectively within an engineering team."
+        },
+        {
+          "topic": "PyTorch",
+          "reason": "job_requirement",
+          "why": "PyTorch is a core required skill for designing, training, and testing custom deep learning models in this research role."
+        },
+        {
+          "topic": "Sentiment Classifier",
+          "reason": "project",
+          "why": "Reviewing your Sentiment Classifier project will help you articulate your experience with NLP and PyTorch during project-based discussions."
+        }
+      ],
+      "strategy": "First, review your missing required skill in linear algebra and brush up on core deep learning concepts in PyTorch. Second, prepare clear walk-throughs of your Sentiment Classifier and Image Classifier projects, emphasizing your methodology and tool choices. Finally, practice articulating how you would approach designing custom neural networks and reviewing transformer literature as outlined in the role responsibilities."
+    }
+  },
+  "P1_ml|JOB-010": {
+    "pid": "P1_ml",
+    "job_id": "JOB-010",
+    "status": "ok",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": [],
+    "prep": {
+      "job_id": "JOB-010",
+      "questions": [
+        {
+          "type": "technical",
+          "question": "Can you explain how you would use Pandas to handle missing values in large user-item interaction logs?",
+          "difficulty": "easy",
+          "based_on": "Pandas",
+          "prep_tip": "Revise basic DataFrame operations like dropna() and fillna(). Structure your answer by explaining the detection method and your imputation strategy."
+        },
+        {
+          "type": "technical",
+          "question": "How do you write a SQL query to find the top 5 most frequently purchased items by users?",
+          "difficulty": "medium",
+          "based_on": "SQL",
+          "prep_tip": "Review GROUP BY, ORDER BY, and LIMIT clauses in SQL. Practice writing aggregation queries to clearly demonstrate your data retrieval skills."
+        },
+        {
+          "type": "technical",
+          "question": "What is PyTorch Geometric and how does it help in handling graph-structured data for recommendations?",
+          "difficulty": "hard",
+          "based_on": "PyTorch Geometric",
+          "prep_tip": "Understand the basics of Graph Convolutional Networks. Explain how message passing works on graph data structures in your answer."
+        },
+        {
+          "type": "resume_based",
+          "question": "How have you applied your knowledge of Deep Learning in your academic studies at Test University?",
+          "difficulty": "easy",
+          "based_on": "Deep Learning",
+          "prep_tip": "Mention key concepts you have learned and connect them to neural network architectures. Be concise and structured in your academic experience."
+        },
+        {
+          "type": "resume_based",
+          "question": "Can you explain how scikit-learn metrics are used to evaluate machine learning models?",
+          "difficulty": "medium",
+          "based_on": "scikit-learn",
+          "prep_tip": "Discuss evaluation metrics such as accuracy, precision, and recall. Link your explanation back to standard machine learning evaluation workflows."
+        },
+        {
+          "type": "project_based",
+          "question": "Can you walk me through the architecture and design decisions you made for your Sentiment Classifier project?",
+          "difficulty": "medium",
+          "based_on": "Sentiment Classifier",
+          "prep_tip": "Since your project description is brief, clearly outline the pipeline you used with Python, PyTorch, and NLP. Explain the model architecture and any data preprocessing steps you took."
+        },
+        {
+          "type": "project_based",
+          "question": "What were the main challenges you faced while developing your Image Classifier project using PyTorch?",
+          "difficulty": "medium",
+          "based_on": "Image Classifier",
+          "prep_tip": "Describe how you structured your deep learning pipeline and trained your model. Focus on architectural choices and any debugging steps you performed."
+        },
+        {
+          "type": "role_specific",
+          "question": "How would you approach analyzing large user-item interaction logs using Pandas and PySpark?",
+          "difficulty": "medium",
+          "based_on": "Analyze large user-item interaction logs using Pandas and PySpark.",
+          "prep_tip": "Contrast when to use Pandas for local analysis versus PySpark for distributed data processing. Outline a step-by-step data analysis workflow."
+        },
+        {
+          "type": "role_specific",
+          "question": "How would you design an A/B testing framework to evaluate a new recommendation algorithm against a baseline model?",
+          "difficulty": "hard",
+          "based_on": "A/B test recommendation algorithms against baseline models.",
+          "prep_tip": "Discuss metric selection, traffic splitting, and statistical significance testing. Structure your response around defining metrics, running the test, and evaluating results."
+        },
+        {
+          "type": "hr",
+          "question": "Tell me about a time when you had to learn a new technical skill quickly for a project.",
+          "difficulty": "easy",
+          "based_on": "general",
+          "prep_tip": "Use the STAR (Situation, Task, Action, Result) method. Focus on your resourcefulness and how you applied the new knowledge effectively."
+        },
+        {
+          "type": "hr",
+          "question": "How do you handle working on complex machine learning tasks where requirements might change?",
+          "difficulty": "medium",
+          "based_on": "general",
+          "prep_tip": "Emphasize your adaptability and problem-solving process. Explain how you prioritize tasks and communicate updates."
+        }
+      ],
+      "revise_topics": [
+        {
+          "topic": "Pandas",
+          "reason": "skill_gap",
+          "why": "The job requires analyzing large user-item interaction logs using Pandas."
+        },
+        {
+          "topic": "SQL",
+          "reason": "skill_gap",
+          "why": "SQL is required for data retrieval and querying user data in this recommendation systems role."
+        },
+        {
+          "topic": "Apache Spark",
+          "reason": "skill_gap",
+          "why": "Apache Spark is a preferred skill for processing large interaction logs."
+        },
+        {
+          "topic": "Neo4j",
+          "reason": "skill_gap",
+          "why": "Neo4j is a preferred skill for graph-based recommendation approaches."
+        },
+        {
+          "topic": "Scikit-Learn",
+          "reason": "job_requirement",
+          "why": "Scikit-learn is a required skill for building and evaluating machine learning models."
+        },
+        {
+          "topic": "Sentiment Classifier",
+          "reason": "project",
+          "why": "Reviewing your Sentiment Classifier project will help you discuss your NLP and PyTorch experience."
+        },
+        {
+          "topic": "Image Classifier",
+          "reason": "project",
+          "why": "Reviewing your Image Classifier project will help you articulate your deep learning and PyTorch implementation decisions."
+        }
+      ],
+      "strategy": "First, review your missing required skills like Pandas and SQL by practicing basic data manipulation and query writing. Second, brush up on your existing PyTorch and scikit-learn skills to ensure you can talk through your machine learning projects clearly. Finally, prepare detailed explanations for your Sentiment Classifier and Image Classifier projects, focusing on your technical choices and implementation steps."
+    }
+  },
+  "P3_data_analytics|JOB-031": {
+    "pid": "P3_data_analytics",
+    "job_id": "JOB-031",
+    "status": "ok",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": [],
+    "prep": {
+      "job_id": "JOB-031",
+      "questions": [
+        {
+          "type": "technical",
+          "question": "Can you explain how you would write a complex SQL query using joins and aggregations to extract customer data from a data warehouse?",
+          "difficulty": "medium",
+          "based_on": "SQL",
+          "prep_tip": "Review common SQL join types and aggregate functions. Structure your answer by first stating the business question, then outlining the query logic."
+        },
+        {
+          "type": "technical",
+          "question": "How do you handle missing values and data cleaning steps using Pandas in Python before running exploratory data analysis?",
+          "difficulty": "easy",
+          "based_on": "Pandas",
+          "prep_tip": "Revise common Pandas methods like dropna(), fillna(), and apply(). Keep your answer concise and focused on practical data preprocessing steps."
+        },
+        {
+          "type": "technical",
+          "question": "What is the difference between descriptive and inferential statistics, and how have you applied basic statistical concepts in your analysis?",
+          "difficulty": "medium",
+          "based_on": "Basic Statistics",
+          "prep_tip": "Brush up on measures of central tendency, dispersion, and hypothesis testing. Provide a clear, real-world context for how statistics guide decision-making."
+        },
+        {
+          "type": "resume_based",
+          "question": "How has your BCA coursework helped you build a strong foundation for a data analytics career?",
+          "difficulty": "easy",
+          "based_on": "BCA",
+          "prep_tip": "Highlight relevant coursework or programming concepts from your degree. Connect your academic background directly to the technical demands of a Junior Data Analyst intern."
+        },
+        {
+          "type": "resume_based",
+          "question": "You have experience with both Power BI and Tableau. How do you decide which tool to use when building a dashboard?",
+          "difficulty": "medium",
+          "based_on": "Tableau",
+          "prep_tip": "Compare the core strengths of Power BI and Tableau regarding data connectivity, ecosystem, and visualization features. Frame your answer around project requirements and stakeholder needs."
+        },
+        {
+          "type": "project_based",
+          "question": "Can you walk me through the design choices and technical implementation details of your Sales Dashboard project?",
+          "difficulty": "medium",
+          "based_on": "Sales Dashboard",
+          "prep_tip": "Explain the SQL queries you used to fetch the data and the Power BI features you implemented for interactivity. Structure your answer by discussing the objective, your approach, and the final output."
+        },
+        {
+          "type": "project_based",
+          "question": "What methods did you use in your Customer Churn Analysis project to preprocess the data and apply statistical techniques?",
+          "difficulty": "medium",
+          "based_on": "Customer Churn Analysis",
+          "prep_tip": "Describe how you utilized Python and Pandas to clean the dataset and what statistical insights you uncovered. Focus on the analytical steps you took to identify churn patterns."
+        },
+        {
+          "type": "role_specific",
+          "question": "How would you approach designing and maintaining interactive dashboards using Tableau for Vortex Metrics?",
+          "difficulty": "medium",
+          "based_on": "Design and maintain interactive dashboards using Tableau.",
+          "prep_tip": "Talk about understanding stakeholder requirements, selecting appropriate visual elements, and ensuring data updates smoothly. Keep your response centered on best practices in dashboard design."
+        },
+        {
+          "type": "role_specific",
+          "question": "Walk me through your process for cleaning and preprocessing large datasets for exploratory data analysis.",
+          "difficulty": "hard",
+          "based_on": "Clean and preprocess large datasets for exploratory data analysis.",
+          "prep_tip": "Detail how you identify anomalies, manage missing data, and format data types for efficiency. Emphasize attention to detail and data integrity."
+        },
+        {
+          "type": "hr",
+          "question": "Tell me about a time you had to learn a new technical tool or concept quickly to complete a project.",
+          "difficulty": "easy",
+          "based_on": "general",
+          "prep_tip": "Use the STAR method (Situation, Task, Action, Result) to structure your response. Highlight your resourcefulness and eagerness to learn."
+        },
+        {
+          "type": "hr",
+          "question": "Why do you want to join Vortex Metrics as a Junior Data Analyst Intern, and how does this align with your career goals?",
+          "difficulty": "easy",
+          "based_on": "general",
+          "prep_tip": "Connect your interest in transforming raw data into actionable insights with the company's business intelligence mission. Show genuine enthusiasm for starting your analytics career here."
+        }
+      ],
+      "revise_topics": [
+        {
+          "topic": "Tableau",
+          "reason": "job_requirement",
+          "why": "Tableau is a required skill for Vortex Metrics to design and maintain interactive dashboards."
+        },
+        {
+          "topic": "SQL",
+          "reason": "job_requirement",
+          "why": "SQL is essential for writing complex queries to extract data from data warehouses for the business intelligence team."
+        },
+        {
+          "topic": "Sales Dashboard",
+          "reason": "project",
+          "why": "Reviewing your Sales Dashboard project will help you articulate your practical experience with SQL and Power BI during technical discussions."
+        },
+        {
+          "topic": "Customer Churn Analysis",
+          "reason": "project",
+          "why": "Your Customer Churn Analysis project demonstrates your ability to use Python, Pandas, and statistics for exploratory data analysis."
+        }
+      ],
+      "strategy": "First, review your resume projects—Sales Dashboard and Customer Churn Analysis—and be ready to explain your technical choices clearly. Second, brush up on core job requirements such as SQL querying and Tableau dashboard design principles. Finally, practice articulating your data cleaning and preprocessing workflows using Python, Pandas, and statistics."
+    }
+  },
+  "P3_data_analytics|JOB-041": {
+    "pid": "P3_data_analytics",
+    "job_id": "JOB-041",
+    "status": "ok",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": [],
+    "prep": {
+      "job_id": "JOB-041",
+      "questions": [
+        {
+          "type": "technical",
+          "question": "Can you explain how you would design a dashboard to effectively communicate key insights using data storytelling principles?",
+          "difficulty": "medium",
+          "based_on": "Data Storytelling",
+          "prep_tip": "Focus on how you structure a narrative around data metrics to guide stakeholders to a clear conclusion. Review how to balance visual simplicity with necessary context."
+        },
+        {
+          "type": "technical",
+          "question": "What is the difference between writing a SQL INNER JOIN and a LEFT JOIN when pulling data for an enterprise report?",
+          "difficulty": "easy",
+          "based_on": "SQL",
+          "prep_tip": "Revise basic SQL join operations and be ready to explain when you would use each type to ensure no critical records are missed."
+        },
+        {
+          "type": "technical",
+          "question": "How do you handle missing or dirty data when preprocessing a dataset in Python using Pandas?",
+          "difficulty": "medium",
+          "based_on": "Python",
+          "prep_tip": "Review common Pandas methods like dropna(), fillna(), and handling data types to clean raw inputs efficiently."
+        },
+        {
+          "type": "resume_based",
+          "question": "How has your BCA curriculum helped you build a strong foundation for software and data analytics work?",
+          "difficulty": "easy",
+          "based_on": "BCA",
+          "prep_tip": "Connect your academic background directly to programming fundamentals and analytical problem-solving."
+        },
+        {
+          "type": "resume_based",
+          "question": "Can you describe how you have applied statistical concepts in your data work so far?",
+          "difficulty": "medium",
+          "based_on": "Statistics",
+          "prep_tip": "Prepare to discuss basic descriptive statistics and how they validate data distributions before building dashboards."
+        },
+        {
+          "type": "project_based",
+          "question": "Since the description for your Sales Dashboard is brief, can you walk me through your process for selecting which SQL queries and Power BI features to use?",
+          "difficulty": "medium",
+          "based_on": "Sales Dashboard",
+          "prep_tip": "Structure your answer by explaining the data source, how you queried it with SQL, and how you visualized it in Power BI."
+        },
+        {
+          "type": "project_based",
+          "question": "In your Customer Churn Analysis, what steps did you take using Python and Pandas to analyze the churn metrics?",
+          "difficulty": "medium",
+          "based_on": "Customer Churn Analysis",
+          "prep_tip": "Walk through your script logic step-by-step, highlighting how you used Pandas dataframes to uncover patterns."
+        },
+        {
+          "type": "role_specific",
+          "question": "How would you approach designing and building an interactive dashboard using Tableau and Power BI to meet specific client needs?",
+          "difficulty": "medium",
+          "based_on": "Design and build interactive dashboards using Tableau and PowerBI.",
+          "prep_tip": "Discuss your dashboard design process, focusing on user experience, layout clarity, and choice of visual elements."
+        },
+        {
+          "type": "role_specific",
+          "question": "What is your approach to collaborating with stakeholders to gather and finalize reporting requirements?",
+          "difficulty": "easy",
+          "based_on": "Collaborate with stakeholders to understand reporting requirements.",
+          "prep_tip": "Explain how you ask clarifying questions to understand what business questions stakeholders need answered."
+        },
+        {
+          "type": "hr",
+          "question": "Tell me about a time you had to learn a new tool or technology quickly to complete a project.",
+          "difficulty": "easy",
+          "based_on": "general",
+          "prep_tip": "Use the STAR method to describe the situation, the learning curve, and the successful outcome of mastering the new tool."
+        },
+        {
+          "type": "hr",
+          "question": "Why are you interested in joining our team as a Data Visualization Intern?",
+          "difficulty": "easy",
+          "based_on": "general",
+          "prep_tip": "Connect your enthusiasm for transforming complex datasets into dashboards with the specific responsibilities listed in the posting."
+        }
+      ],
+      "revise_topics": [
+        {
+          "topic": "Data Storytelling",
+          "reason": "skill_gap",
+          "why": "The job posting prefers candidates with data storytelling skills to help enterprise clients interpret complex dashboard insights."
+        },
+        {
+          "topic": "Tableau",
+          "reason": "job_requirement",
+          "why": "Tableau is a core required tool for designing and building interactive dashboards in this role."
+        },
+        {
+          "topic": "Sales Dashboard",
+          "reason": "project",
+          "why": "This project directly demonstrates your ability to use SQL and Power BI to transform datasets into visual reports."
+        }
+      ],
+      "strategy": "First, review your technical fundamentals in SQL, Python, and Power BI by going through your past projects to ensure you can explain your design choices clearly. Second, spend time understanding data storytelling principles to bridge the gap in your preferred skills before the interview. Finally, practice articulating your workflow for cleaning data and collaborating with stakeholders as outlined in the job responsibilities."
+    }
+  },
+  "P3_data_analytics|JOB-177": {
+    "pid": "P3_data_analytics",
+    "job_id": "JOB-177",
+    "status": "ok",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": [],
+    "prep": {
+      "job_id": "JOB-177",
+      "questions": [
+        {
+          "type": "technical",
+          "question": "Can you explain how you would design an effective interactive dashboard using Tableau for enterprise supply chain clients?",
+          "difficulty": "medium",
+          "based_on": "Tableau",
+          "prep_tip": "Focus on best practices in data visualization and layout design. Structure your answer by highlighting how you prioritize user experience and metric clarity."
+        },
+        {
+          "type": "technical",
+          "question": "How do you approach writing complex SQL queries to extract and aggregate large datasets from PostgreSQL databases?",
+          "difficulty": "hard",
+          "based_on": "SQL",
+          "prep_tip": "Review advanced SQL concepts such as window functions, joins, and subqueries. Explain your step-by-step logic for optimizing query performance."
+        },
+        {
+          "type": "technical",
+          "question": "How would you utilize statistical methods to identify anomalies or trends in raw operational data?",
+          "difficulty": "medium",
+          "based_on": "Statistics",
+          "prep_tip": "Revise core statistical concepts like distribution, variance, and hypothesis testing. Connect your statistical approach directly to delivering data-driven business insights."
+        },
+        {
+          "type": "resume_based",
+          "question": "How has your background in your BCA program prepared you for a Business Intelligence Analyst Intern role?",
+          "difficulty": "easy",
+          "based_on": "BCA",
+          "prep_tip": "Highlight relevant coursework or technical foundations from your degree. Keep your answer concise and tie your academic learning back to data analytics."
+        },
+        {
+          "type": "resume_based",
+          "question": "How do you typically leverage Pandas and Python to clean and transform raw datasets?",
+          "difficulty": "medium",
+          "based_on": "Pandas",
+          "prep_tip": "Discuss common data cleaning steps like handling missing values and data type conversions. Provide a brief example from your experience using Pandas methods."
+        },
+        {
+          "type": "project_based",
+          "question": "Can you walk me through the architecture and your role in building the Sales Dashboard, specifically detailing how you used SQL and Power BI?",
+          "difficulty": "medium",
+          "based_on": "Sales Dashboard",
+          "prep_tip": "Describe the data sources, the metrics you tracked, and how you visualized them. Explain any specific trade-offs or design choices you made during development."
+        },
+        {
+          "type": "project_based",
+          "question": "What was the methodology and workflow you followed while conducting the Customer Churn Analysis project using Python and Pandas?",
+          "difficulty": "medium",
+          "based_on": "Customer Churn Analysis",
+          "prep_tip": "Outline the steps you took from data ingestion to feature engineering and modeling. Clearly state the outcomes or insights you derived from the analysis."
+        },
+        {
+          "type": "role_specific",
+          "question": "How would you approach designing and maintaining interactive dashboards using Tableau for our supply chain clients?",
+          "difficulty": "medium",
+          "based_on": "Design and maintain interactive dashboards using Tableau.",
+          "prep_tip": "Discuss how you gather requirements from stakeholders and ensure the dashboards remain performant and up-to-date. Structure your answer around user engagement and ongoing maintenance."
+        },
+        {
+          "type": "role_specific",
+          "question": "Can you explain your process for cleaning and transforming raw datasets to ensure high data integrity before building reports?",
+          "difficulty": "medium",
+          "based_on": "Clean and transform raw datasets to ensure high data integrity.",
+          "prep_tip": "Focus on methods for identifying duplicates, handling missing data, and validating transformations. Emphasize why data integrity is critical for enterprise supply chain insights."
+        },
+        {
+          "type": "hr",
+          "question": "Tell me about a time when you had to manage multiple tasks or projects under a tight deadline. How did you prioritize your work?",
+          "difficulty": "easy",
+          "based_on": "general",
+          "prep_tip": "Use the STAR method (Situation, Task, Action, Result) to frame your response. Highlight your organizational skills and how you handle pressure effectively."
+        },
+        {
+          "type": "hr",
+          "question": "Why are you interested in joining QuantEdge Solutions as a Business Intelligence Analyst Intern?",
+          "difficulty": "easy",
+          "based_on": "general",
+          "prep_tip": "Connect your passion for data visualization and supply chain analytics to the company's mission. Show enthusiasm for gaining hands-on experience with modern data tools."
+        }
+      ],
+      "revise_topics": [
+        {
+          "topic": "Data Visualization",
+          "reason": "skill_gap",
+          "why": "The internship requires designing interactive dashboards and communicating insights effectively to operations teams."
+        },
+        {
+          "topic": "Snowflake",
+          "reason": "skill_gap",
+          "why": "Modern data warehousing and Snowflake are central to the data infrastructure used at QuantEdge Solutions."
+        },
+        {
+          "topic": "ETL Processes",
+          "reason": "skill_gap",
+          "why": "Extract, transform, and load workflows are critical for cleaning and transforming raw datasets for supply chain clients."
+        },
+        {
+          "topic": "SQL",
+          "reason": "job_requirement",
+          "why": "You will be writing complex SQL queries daily to extract data from PostgreSQL databases for reporting."
+        },
+        {
+          "topic": "Customer Churn Analysis",
+          "reason": "project",
+          "why": "This project showcases your practical experience with Python, Pandas, and statistics, which aligns with the technical demands of the role."
+        }
+      ],
+      "strategy": "First, review your existing technical skills in SQL, Python, and Tableau to ensure you can explain your past projects fluently. Second, bridge your skill gaps by familiarizing yourself with data visualization principles, Snowflake data warehousing, and ETL processes. Finally, practice articulating your analytical findings clearly as you will be presenting weekly insights to operations and strategy teams."
+    }
+  },
+  "P5_uiux|JOB-136": {
+    "pid": "P5_uiux",
+    "job_id": "JOB-136",
+    "status": "ok",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": [],
+    "prep": {
+      "job_id": "JOB-136",
+      "questions": [
+        {
+          "type": "technical",
+          "question": "Can you explain how you would set up components and variants in Figma to maintain consistency across a project?",
+          "difficulty": "medium",
+          "based_on": "Figma",
+          "prep_tip": "Review your experience using Figma and be ready to explain your component organization strategy. Structure your answer by highlighting a specific workflow for creating reusable UI elements."
+        },
+        {
+          "type": "technical",
+          "question": "How do you approach creating wireframes to translate abstract user requirements into structural layouts?",
+          "difficulty": "easy",
+          "based_on": "Wireframing",
+          "prep_tip": "Focus on the foundational steps of information architecture and low-fidelity layout creation. Explain how you iterate on wireframes before moving to high-fidelity designs."
+        },
+        {
+          "type": "technical",
+          "question": "What is your process for conducting user research to gather actionable insights for a new design?",
+          "difficulty": "medium",
+          "based_on": "User Research",
+          "prep_tip": "Prepare to discuss methods like user interviews, surveys, or usability testing. Outline how you translate research findings into design decisions."
+        },
+        {
+          "type": "resume_based",
+          "question": "How has your background in B.Des influenced your approach to solving user problems and designing interfaces?",
+          "difficulty": "medium",
+          "based_on": "B.Des",
+          "prep_tip": "Connect your academic design foundations to practical UI/UX principles. Structure your answer by sharing how design thinking or core design theories guide your work."
+        },
+        {
+          "type": "resume_based",
+          "question": "How do you incorporate Interaction Design principles to make digital products more intuitive for users?",
+          "difficulty": "medium",
+          "based_on": "Interaction Design",
+          "prep_tip": "Highlight how you handle user feedback, states, and transitions in your designs. Keep your answer focused on usability and user flow clarity."
+        },
+        {
+          "type": "project_based",
+          "question": "Can you walk us through the decisions and trade-offs you made during your Food Delivery App Redesign project?",
+          "difficulty": "medium",
+          "based_on": "Food Delivery App Redesign",
+          "prep_tip": "Since details are limited in your profile, explain your design process step-by-step from problem identification to prototyping. Discuss any challenges faced while using Figma and Prototyping."
+        },
+        {
+          "type": "project_based",
+          "question": "What was the main objective of your Usability Study project, and what key takeaways did you discover?",
+          "difficulty": "medium",
+          "based_on": "Usability Study",
+          "prep_tip": "Describe the goals of the usability study, the methods you used during user research, and how wireframing helped you iterate. Be ready to explain how insights shaped your final thoughts."
+        },
+        {
+          "type": "role_specific",
+          "question": "How do you approach creating wireframes, user flows, and low-to-high fidelity prototypes for mobile and web interfaces?",
+          "difficulty": "medium",
+          "based_on": "Create wireframes, user flows, and low-to-high fidelity prototypes.",
+          "prep_tip": "Detail your step-by-step workflow for advancing from rough sketches to polished prototypes. Emphasize how you ensure seamless user flows throughout the transition."
+        },
+        {
+          "type": "role_specific",
+          "question": "How do you plan and execute user research and usability testing sessions to validate your design concepts?",
+          "difficulty": "medium",
+          "based_on": "Conduct user research and usability testing sessions.",
+          "prep_tip": "Discuss how you recruit participants, define testing scenarios, and observe user behavior. Explain how you synthesize the collected feedback into actionable improvements."
+        },
+        {
+          "type": "hr",
+          "question": "Can you tell us about a time when you had to collaborate with cross-functional team members to achieve a shared goal?",
+          "difficulty": "easy",
+          "based_on": "general",
+          "prep_tip": "Use the STAR method (Situation, Task, Action, Result) to frame your response. Highlight your communication skills and ability to work with others."
+        },
+        {
+          "type": "hr",
+          "question": "Why are you interested in joining our creative team as a UI/UX Design Intern?",
+          "difficulty": "easy",
+          "based_on": "general",
+          "prep_tip": "Align your personal career goals with the internship description. Mention your enthusiasm for designing intuitive mobile and web interfaces and working with product managers and developers."
+        }
+      ],
+      "revise_topics": [
+        {
+          "topic": "Adobe XD",
+          "reason": "skill_gap",
+          "why": "Although Figma is your primary tool, familiarizing yourself with Adobe XD will help you adapt if the team uses it for specific tasks."
+        },
+        {
+          "topic": "Basic HTML/CSS",
+          "reason": "skill_gap",
+          "why": "Basic HTML/CSS knowledge is preferred to help you collaborate effectively with frontend developers during design implementation."
+        },
+        {
+          "topic": "Illustration",
+          "reason": "skill_gap",
+          "why": "Illustration is a preferred skill that can add custom visual appeal to mobile and web interfaces you design."
+        },
+        {
+          "topic": "Figma",
+          "reason": "job_requirement",
+          "why": "Figma is a required skill for creating wireframes, prototypes, and maintaining design systems for this internship."
+        },
+        {
+          "topic": "User Research",
+          "reason": "job_requirement",
+          "why": "Conducting user research and usability testing is a core responsibility listed in the posting."
+        },
+        {
+          "topic": "Food Delivery App Redesign",
+          "reason": "project",
+          "why": "You should be prepared to discuss the specific design decisions, tools, and outcomes from your Food Delivery App Redesign project."
+        }
+      ],
+      "strategy": "First, review all required skills like Figma, Wireframing, Prototyping, and User Research to ensure you can explain your design process clearly during technical and role-specific questions. Second, prepare a structured walk-through of your Food Delivery App Redesign and Usability Study projects, highlighting your problem-solving approach and use of design tools. Finally, familiarize yourself with the missing preferred skills such as Basic HTML/CSS and Adobe XD to demonstrate adaptability and readiness for cross-functional collaboration with developers."
+    }
+  },
+  "P5_uiux|JOB-147": {
+    "pid": "P5_uiux",
+    "job_id": "JOB-147",
+    "status": "ok",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": [],
+    "prep": {
+      "job_id": "JOB-147",
+      "questions": [
+        {
+          "type": "technical",
+          "question": "Can you explain how you would set up and use components, variants, and auto-layout to maintain and scale a design system in Figma?",
+          "difficulty": "medium",
+          "based_on": "Design Systems",
+          "prep_tip": "Focus on scalability, naming conventions, and component structure. Mention how you organize your assets for easy team adoption."
+        },
+        {
+          "type": "technical",
+          "question": "How do you approach planning and executing user research interviews to gather meaningful behavioral data for an enterprise product?",
+          "difficulty": "medium",
+          "based_on": "User Research",
+          "prep_tip": "Discuss your process for creating interview scripts, avoiding leading questions, and synthesizing qualitative feedback."
+        },
+        {
+          "type": "technical",
+          "question": "Since Miro is a preferred tool for this role, how would you structure an online whiteboard session to run a remote collaborative brainstorming or wireframing workshop with cross-functional stakeholders?",
+          "difficulty": "easy",
+          "based_on": "Miro",
+          "prep_tip": "Describe how you set up frames, icebreakers, and voting phases to keep remote teams engaged and aligned."
+        },
+        {
+          "type": "resume_based",
+          "question": "As a B.Des student, how has your formal design education shaped your foundational approach to solving complex UI/UX problems?",
+          "difficulty": "easy",
+          "based_on": "B.Des",
+          "prep_tip": "Highlight key principles, critique methodologies, or theories learned in your degree program that you apply to daily design challenges."
+        },
+        {
+          "type": "resume_based",
+          "question": "How do you utilize Information Architecture principles to structure clear navigation and content hierarchies in your designs?",
+          "difficulty": "medium",
+          "based_on": "Information Architecture",
+          "prep_tip": "Talk about card sorting, sitemaps, and how you ensure users can effortlessly navigate through complex data."
+        },
+        {
+          "type": "project_based",
+          "question": "In your Food Delivery App Redesign project, walk me through the key design decisions and trade-offs you made while using Figma and Prototyping.",
+          "difficulty": "medium",
+          "based_on": "Food Delivery App Redesign",
+          "prep_tip": "Structure your answer using the STAR method, focusing on the specific problem you identified, your prototyping approach, and the final outcome."
+        },
+        {
+          "type": "project_based",
+          "question": "Could you describe the methodology and user research techniques you applied during your Usability Study project?",
+          "difficulty": "medium",
+          "based_on": "Usability Study",
+          "prep_tip": "Explain the goals of the study, how you recruited participants or tested wireframes, and what actionable insights you uncovered."
+        },
+        {
+          "type": "role_specific",
+          "question": "How would you approach conducting user research interviews and analyzing behavioral data for our enterprise software suite?",
+          "difficulty": "medium",
+          "based_on": "Conduct user research interviews and analyze behavioral data.",
+          "prep_tip": "Outline your workflow from user recruitment and interview execution to affinity mapping and synthesizing insights into actionable design requirements."
+        },
+        {
+          "type": "role_specific",
+          "question": "What is your process for developing interactive prototypes for complex enterprise workflows that involve multiple states and conditional logic?",
+          "difficulty": "hard",
+          "based_on": "Develop interactive prototypes for complex enterprise workflows.",
+          "prep_tip": "Explain how you handle component states, user flows, and edge cases to ensure your prototype accurately simulates a real production environment."
+        },
+        {
+          "type": "hr",
+          "question": "Tell me about a time when you had to handle conflicting feedback from stakeholders or team members. How did you resolve it?",
+          "difficulty": "medium",
+          "based_on": "general",
+          "prep_tip": "Emphasize active listening, referencing user data or project goals to remain objective, and finding collaborative compromises."
+        },
+        {
+          "type": "hr",
+          "question": "Why are you interested in joining Veridian Infotech as a Product Design Intern, and how do you see this role helping your early career growth?",
+          "difficulty": "easy",
+          "based_on": "general",
+          "prep_tip": "Connect your passion for enterprise software design and user research directly to the mission and scope of the company."
+        }
+      ],
+      "revise_topics": [
+        {
+          "topic": "Miro",
+          "reason": "skill_gap",
+          "why": "Miro is a preferred skill listed in the posting for remote collaboration and stakeholder workshops."
+        },
+        {
+          "topic": "Principle",
+          "reason": "skill_gap",
+          "why": "Principle is a preferred skill for creating advanced animations and interactive motion design in your workflows."
+        },
+        {
+          "topic": "User Research",
+          "reason": "job_requirement",
+          "why": "Conducting research interviews and analyzing behavioral data is a core responsibility for this enterprise software design role."
+        },
+        {
+          "topic": "Food Delivery App Redesign",
+          "reason": "project",
+          "why": "Reviewing your end-to-end process on this project will help you articulate your design decision-making during the interview."
+        }
+      ],
+      "strategy": "First, thoroughly review your past projects like your Food Delivery App Redesign and Usability Study to clearly articulate your design process and user-centered rationale. Second, brush up on core required skills like User Research and Design Systems, as these directly align with Veridian Infotech's enterprise software focus. Finally, familiarize yourself with preferred tools like Miro and Principle to show readiness for collaborative workshops and advanced prototyping."
+    }
+  },
+  "P5_uiux|JOB-140": {
+    "pid": "P5_uiux",
+    "job_id": "JOB-140",
+    "status": "ok",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": [],
+    "prep": {
+      "job_id": "JOB-140",
+      "questions": [
+        {
+          "type": "technical",
+          "question": "Can you explain the difference between CSS Flexbox and CSS Grid, and when you would use each for responsive design?",
+          "difficulty": "medium",
+          "based_on": "HTML5/CSS3",
+          "prep_tip": "Review core CSS layout mechanisms and how media queries work. Practice describing how you handle layouts across different screen sizes."
+        },
+        {
+          "type": "technical",
+          "question": "How would you write a simple JavaScript function to toggle a mobile navigation menu open and closed?",
+          "difficulty": "easy",
+          "based_on": "JavaScript",
+          "prep_tip": "Revise basic DOM manipulation and event listeners in JavaScript. Keep your explanation concise and step-by-step."
+        },
+        {
+          "type": "technical",
+          "question": "What is the purpose of WCAG guidelines, and how do you ensure sufficient color contrast in your designs?",
+          "difficulty": "easy",
+          "based_on": "Accessibility (WCAG)",
+          "prep_tip": "Familiarize yourself with the four principles of WCAG (POUR) and common accessibility checkers used in frontend development."
+        },
+        {
+          "type": "resume_based",
+          "question": "How has your B.Des program at Test Institute influenced your approach to bridging visual design with technical implementation?",
+          "difficulty": "medium",
+          "based_on": "B.Des",
+          "prep_tip": "Connect your academic background in design to the collaborative nature of a UI/UX engineering role. Highlight how your design foundation helps you understand developer perspectives."
+        },
+        {
+          "type": "resume_based",
+          "question": "What is your typical workflow when setting up a new design system in Figma from scratch?",
+          "difficulty": "medium",
+          "based_on": "Figma",
+          "prep_tip": "Walk through your process of organizing styles, components, and variables. Mention how consistency scales across larger projects."
+        },
+        {
+          "type": "project_based",
+          "question": "In your Food Delivery App Redesign project, what were some of the key prototyping decisions you made to improve user flow?",
+          "difficulty": "medium",
+          "based_on": "Food Delivery App Redesign",
+          "prep_tip": "Be ready to describe the core problems you identified in the food delivery flow and how your prototyping choices resolved them."
+        },
+        {
+          "type": "project_based",
+          "question": "Can you walk us through the methodology and key findings from your Usability Study project?",
+          "difficulty": "medium",
+          "based_on": "Usability Study",
+          "prep_tip": "Explain how you conducted the study, what user research methods you applied, and how the wireframes were updated based on user feedback."
+        },
+        {
+          "type": "role_specific",
+          "question": "How would you approach translating high-fidelity Figma layouts into clean, responsive web components?",
+          "difficulty": "medium",
+          "based_on": "Convert high-fidelity Figma layouts into responsive web components.",
+          "prep_tip": "Discuss how you inspect design properties, handle spacing, and ensure that spacing systems match between code and design."
+        },
+        {
+          "type": "role_specific",
+          "question": "What steps would you take when auditing an existing web application for accessibility compliance?",
+          "difficulty": "medium",
+          "based_on": "Audit existing applications for accessibility compliance.",
+          "prep_tip": "Mention automated testing tools, keyboard navigation checks, and verifying semantic HTML structures."
+        },
+        {
+          "type": "hr",
+          "question": "Tell me about a time you had to collaborate closely with someone who had a different background or perspective from your own.",
+          "difficulty": "easy",
+          "based_on": "general",
+          "prep_tip": "Use the STAR method (Situation, Task, Action, Result) to structure your answer. Emphasize communication and empathy."
+        },
+        {
+          "type": "hr",
+          "question": "Why are you interested in a Junior UX Engineer Intern role that bridges the gap between design and code?",
+          "difficulty": "easy",
+          "based_on": "general",
+          "prep_tip": "Align your career goals with the job description by highlighting your enthusiasm for both visual design and frontend implementation."
+        }
+      ],
+      "revise_topics": [
+        {
+          "topic": "HTML5/CSS3",
+          "reason": "skill_gap",
+          "why": "The Junior UX Engineer Intern role requires converting Figma layouts into responsive web components using HTML5/CSS3."
+        },
+        {
+          "topic": "JavaScript",
+          "reason": "skill_gap",
+          "why": "The internship involves building web components and testing UI micro-interactions, which requires foundational JavaScript knowledge."
+        },
+        {
+          "topic": "Responsive Design",
+          "reason": "skill_gap",
+          "why": "You need to understand responsive design principles to successfully bridge the gap between design and frontend code."
+        },
+        {
+          "topic": "Tailwind CSS",
+          "reason": "skill_gap",
+          "why": "Tailwind CSS is listed as a preferred skill for styling and building responsive web components in this position."
+        },
+        {
+          "topic": "React.js",
+          "reason": "skill_gap",
+          "why": "React.js is a preferred skill for building modern component libraries and web applications."
+        },
+        {
+          "topic": "Accessibility (WCAG)",
+          "reason": "skill_gap",
+          "why": "A core responsibility of this role is auditing existing applications for accessibility compliance and building accessible components."
+        },
+        {
+          "topic": "Figma",
+          "reason": "job_requirement",
+          "why": "Figma is heavily used in this role to create high-fidelity layouts that you will convert into code."
+        },
+        {
+          "topic": "Food Delivery App Redesign",
+          "reason": "project",
+          "why": "You will likely be asked to discuss your design decisions and prototyping process from this project during the interview."
+        }
+      ],
+      "strategy": "First, review your missing technical skills in HTML5/CSS3, JavaScript, and responsive design, as this role bridges design and code. Second, prepare to discuss how your existing Figma and prototyping skills apply to converting layouts into responsive web components. Finally, practice explaining your Food Delivery App Redesign and Usability Study projects clearly, highlighting your user-centered design process."
+    }
+  },
+  "P2_frontend|JOB-046": {
+    "pid": "P2_frontend",
+    "job_id": "JOB-046",
+    "status": "ok",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": [],
+    "prep": {
+      "job_id": "JOB-046",
+      "questions": [
+        {
+          "type": "technical",
+          "question": "Can you explain how state management works in React using Hooks, and when you would reach for a tool like Redux Toolkit?",
+          "difficulty": "medium",
+          "based_on": "React.js",
+          "prep_tip": "Review core React hooks like useState and useContext, and understand the core principles of Redux Toolkit for managing global state. Structure your answer by comparing local state with global state needs."
+        },
+        {
+          "type": "technical",
+          "question": "How do you handle asynchronous operations and API calls in JavaScript using async/await?",
+          "difficulty": "easy",
+          "based_on": "JavaScript (ES6+)",
+          "prep_tip": "Brush up on JavaScript promises and error handling with try/catch blocks. Explain how asynchronous code execution works conceptually."
+        },
+        {
+          "type": "technical",
+          "question": "What is the difference between interface and type alias in TypeScript?",
+          "difficulty": "medium",
+          "based_on": "TypeScript",
+          "prep_tip": "Review TypeScript syntax, focusing on object typing and how interfaces can be extended. Clearly state the scenarios where you might prefer one over the other."
+        },
+        {
+          "type": "resume_based",
+          "question": "How has your background in B.Tech IT helped you build foundational knowledge for frontend development?",
+          "difficulty": "easy",
+          "based_on": "B.Tech IT",
+          "prep_tip": "Connect your academic learning to practical web development concepts. Highlight how coursework or self-study helped you master HTML5, CSS3, and JavaScript."
+        },
+        {
+          "type": "resume_based",
+          "question": "How do you leverage Tailwind CSS utility classes to build responsive user interfaces efficiently compared to standard CSS?",
+          "difficulty": "medium",
+          "based_on": "Tailwind CSS",
+          "prep_tip": "Discuss the utility-first approach and how it speeds up responsive design implementation. Mention maintainability and consistency benefits."
+        },
+        {
+          "type": "project_based",
+          "question": "Could you walk me through the design choices and architecture of your Portfolio Website?",
+          "difficulty": "medium",
+          "based_on": "Portfolio Website",
+          "prep_tip": "Describe the layout structure, why you chose specific React components, and how you styled it using CSS and JavaScript. Be ready to discuss any layout challenges you solved."
+        },
+        {
+          "type": "project_based",
+          "question": "In your Weather App, how did you handle data fetching from the REST API and manage loading or error states?",
+          "difficulty": "medium",
+          "based_on": "Weather App",
+          "prep_tip": "Explain the step-by-step process of querying the API endpoint, parsing the JSON response, and updating the React component state accordingly. Mention how you handled edge cases like network errors."
+        },
+        {
+          "type": "role_specific",
+          "question": "How would you approach developing a reusable React component that adheres to best practices and supports responsive designs?",
+          "difficulty": "medium",
+          "based_on": "Develop reusable React components following best practices",
+          "prep_tip": "Discuss component modularity, prop-types or TypeScript typing, and clean separation of concerns. Emphasize reusability and maintainability."
+        },
+        {
+          "type": "role_specific",
+          "question": "What strategies do you use when translating UI/UX wireframes into functional web pages to ensure pixel-perfection and responsiveness?",
+          "difficulty": "easy",
+          "based_on": "Translate UI/UX wireframes into functional web pages",
+          "prep_tip": "Talk about analyzing the layout grid, utilizing CSS/Tailwind flexbox or grid systems, and verifying measurements against the design specifications."
+        },
+        {
+          "type": "hr",
+          "question": "Tell me about a time when you had to learn a new technical tool or concept quickly to complete a task.",
+          "difficulty": "easy",
+          "based_on": "general",
+          "prep_tip": "Use the STAR method (Situation, Task, Action, Result) to describe your learning process. Focus on resourcefulness and adaptability."
+        },
+        {
+          "type": "hr",
+          "question": "Why are you interested in joining PixelCraft Technologies as a Junior React Developer Intern?",
+          "difficulty": "easy",
+          "based_on": "general",
+          "prep_tip": "Align your career goals with the company's focus on building high-performance user interfaces for SaaS platforms. Express enthusiasm for collaborating with senior engineers."
+        }
+      ],
+      "revise_topics": [
+        {
+          "topic": "Redux Toolkit",
+          "reason": "skill_gap",
+          "why": "It is listed as a preferred skill for the Junior React Developer Intern role at PixelCraft Technologies."
+        },
+        {
+          "topic": "React.js",
+          "reason": "job_requirement",
+          "why": "Core requirement for developing reusable React components and building high-performance user interfaces for the SaaS platform."
+        },
+        {
+          "topic": "JavaScript (ES6+)",
+          "reason": "job_requirement",
+          "why": "Essential for handling application logic, asynchronous data fetching, and API integration."
+        },
+        {
+          "topic": "Portfolio Website",
+          "reason": "project",
+          "why": "Demonstrates your practical experience with React, CSS, and JavaScript in building a complete user-facing application."
+        },
+        {
+          "topic": "Weather App",
+          "reason": "project",
+          "why": "Showcases your ability to integrate REST APIs and handle external data within a React application."
+        }
+      ],
+      "strategy": "First, review your existing projects like the Portfolio Website and Weather App so you can clearly explain your architecture, API integrations, and technical decisions. Second, brush up on core job requirements such as React.js, JavaScript (ES6+), and Git workflows. Finally, familiarize yourself with missing preferred skills like Redux Toolkit to show readiness for handling complex state in the SaaS platform."
+    }
+  },
+  "P2_frontend|JOB-055": {
+    "pid": "P2_frontend",
+    "job_id": "JOB-055",
+    "status": "ok",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": [],
+    "prep": {
+      "job_id": "JOB-055",
+      "questions": [
+        {
+          "type": "technical",
+          "question": "How would you implement Responsive Design using CSS media queries or modern layout techniques for a mobile-first web page?",
+          "difficulty": "medium",
+          "based_on": "Responsive Design",
+          "prep_tip": "Review how to build layouts that adapt seamlessly from small mobile screens to larger viewports. Structure your answer by explaining your approach to breakpoints and fluid units."
+        },
+        {
+          "type": "technical",
+          "question": "Can you explain what Webpack is and how it is used as a module bundler in modern web development?",
+          "difficulty": "medium",
+          "based_on": "Webpack",
+          "prep_tip": "Brush up on core Webpack concepts like entry points, output, loaders, and plugins. Keep your explanation concise and focused on how it prepares code for production."
+        },
+        {
+          "type": "technical",
+          "question": "What are PWA concepts and how do service workers enable offline functionality for web applications?",
+          "difficulty": "hard",
+          "based_on": "PWA concepts",
+          "prep_tip": "Learn the core requirements of Progressive Web Apps and how caching strategies work with service workers. Describe the lifecycle of a service worker in your answer."
+        },
+        {
+          "type": "resume_based",
+          "question": "How have you utilized React.js in your academic or personal background as part of your B.Tech IT studies?",
+          "difficulty": "easy",
+          "based_on": "React.js",
+          "prep_tip": "Reflect on your experience building component-based user interfaces with React. Highlight how you manage state and props in your applications."
+        },
+        {
+          "type": "resume_based",
+          "question": "Can you describe how you use Tailwind CSS to style your web pages efficiently?",
+          "difficulty": "easy",
+          "based_on": "Tailwind CSS",
+          "prep_tip": "Discuss the utility-first approach of Tailwind CSS and why you prefer it for rapid styling. Give a brief example of how you combine utility classes."
+        },
+        {
+          "type": "project_based",
+          "question": "Can you walk me through the development process and key decisions you made while building your Portfolio Website?",
+          "difficulty": "medium",
+          "based_on": "Portfolio Website",
+          "prep_tip": "Explain the architecture of your portfolio, why you chose React, CSS, and JavaScript, and how you organized your code. Be ready to discuss any challenges you faced during implementation."
+        },
+        {
+          "type": "project_based",
+          "question": "How did you integrate the REST API in your Weather App project, and how do you handle asynchronous data fetching in JavaScript?",
+          "difficulty": "medium",
+          "based_on": "Weather App",
+          "prep_tip": "Detail how you make API requests, handle loading states, and manage potential errors using JavaScript. Connect this back to how you display the fetched weather data to users."
+        },
+        {
+          "type": "role_specific",
+          "question": "How would you approach developing mobile-first web pages using modern HTML5 and CSS Grid as outlined in the job responsibilities?",
+          "difficulty": "medium",
+          "based_on": "Develop mobile-first web pages using modern HTML5 and CSS Grid",
+          "prep_tip": "Focus on the philosophy of designing for small screens first and then scaling up. Explain how CSS Grid helps create flexible layouts for mobile-first applications."
+        },
+        {
+          "type": "role_specific",
+          "question": "What strategies would you use to optimize web assets to improve page load speeds and Core Web Vitals for low-bandwidth users?",
+          "difficulty": "hard",
+          "based_on": "Optimize web assets to improve page load speeds and Core Web Vitals",
+          "prep_tip": "Talk about techniques such as image compression, lazy loading, and minimizing JavaScript bundle sizes. Mention how these optimizations directly impact metrics like LCP and CLS."
+        },
+        {
+          "type": "hr",
+          "question": "Tell me about a time when you had to learn a new technical concept or tool quickly for a project.",
+          "difficulty": "easy",
+          "based_on": "general",
+          "prep_tip": "Use the STAR method to describe the situation, the specific tool you needed to learn, your learning process, and the successful outcome. Keep your answer professional and concise."
+        },
+        {
+          "type": "hr",
+          "question": "How do you handle collaborating with others, such as QA teams, when resolving UI bugs or issues?",
+          "difficulty": "easy",
+          "based_on": "general",
+          "prep_tip": "Emphasize clear communication, attention to detail, and a positive attitude toward feedback and debugging. Provide a brief example of how you track and fix reported bugs."
+        }
+      ],
+      "revise_topics": [
+        {
+          "topic": "Responsive Design",
+          "reason": "skill_gap",
+          "why": "This is a required skill for building mobile-first web pages for low-bandwidth users."
+        },
+        {
+          "topic": "Webpack",
+          "reason": "skill_gap",
+          "why": "The internship requires knowledge of modern build tools like Webpack to optimize applications."
+        },
+        {
+          "topic": "PWA concepts",
+          "reason": "skill_gap",
+          "why": "The role focuses on building progressive web applications with offline capabilities."
+        },
+        {
+          "topic": "Lighthouse auditing",
+          "reason": "skill_gap",
+          "why": "Lighthouse auditing is a preferred skill for measuring and improving page performance and Core Web Vitals."
+        },
+        {
+          "topic": "HTML5",
+          "reason": "job_requirement",
+          "why": "Developing mobile-first web pages relies heavily on semantic HTML5 elements."
+        },
+        {
+          "topic": "Portfolio Website",
+          "reason": "project",
+          "why": "You should be prepared to discuss the architecture and implementation details of your React portfolio project."
+        }
+      ],
+      "strategy": "First, review your missing required skills such as Responsive Design and Webpack by building small practice components and reading documentation on module bundling. Second, prepare to explain your existing projects, specifically your Portfolio Website and Weather App, detailing the technologies used and your development decisions. Finally, practice articulating how you would optimize web performance and handle mobile-first development to align with the core responsibilities of this role."
+    }
+  },
+  "P2_frontend|JOB-048": {
+    "pid": "P2_frontend",
+    "job_id": "JOB-048",
+    "status": "ok",
+    "attempts": 2,
+    "first_attempt_failed": true,
+    "first_attempt_problems": [
+      "revise_topics must have 3 to 8 items, got 9"
+    ],
+    "prep": {
+      "job_id": "JOB-048",
+      "questions": [
+        {
+          "type": "technical",
+          "question": "Can you explain how components are structured in Angular and how data flows between them using TypeScript?",
+          "difficulty": "medium",
+          "based_on": "Angular",
+          "prep_tip": "Review the basic building blocks of Angular applications, including modules, components, and `@Input`/`@Output` decorators. Structure your answer by explaining component architecture clearly."
+        },
+        {
+          "type": "technical",
+          "question": "How would you use Bootstrap grid classes to create a responsive layout for an enterprise dashboard?",
+          "difficulty": "easy",
+          "based_on": "Bootstrap",
+          "prep_tip": "Brush up on Bootstrap's container, row, and column classes. Explain how you implement mobile-first layouts using these built-in classes."
+        },
+        {
+          "type": "technical",
+          "question": "What are the advantages of using SCSS over standard CSS, particularly regarding nesting and variables?",
+          "difficulty": "easy",
+          "based_on": "SCSS",
+          "prep_tip": "Focus on CSS preprocessor concepts like variables, mixins, and nested rules. Highlight how these features improve code maintainability in large UI projects."
+        },
+        {
+          "type": "resume_based",
+          "question": "How do you ensure proper semantic HTML5 structure when building user interfaces with React.js?",
+          "difficulty": "easy",
+          "based_on": "HTML5",
+          "prep_tip": "Discuss the importance of using semantic tags like header, main, and section. Connect your experience with React to writing clean, accessible markup."
+        },
+        {
+          "type": "resume_based",
+          "question": "In what ways has your use of TypeScript helped you catch bugs early during the development of your frontend applications?",
+          "difficulty": "medium",
+          "based_on": "TypeScript",
+          "prep_tip": "Talk about static typing, interfaces, and how TypeScript improves code reliability in JavaScript applications. Give a clear example from your development experience."
+        },
+        {
+          "type": "project_based",
+          "question": "Could you walk me through the key design and implementation decisions you made while building your Portfolio Website?",
+          "difficulty": "medium",
+          "based_on": "Portfolio Website",
+          "prep_tip": "Since your project descriptions are minimal, be prepared to walk through your architecture, styling choices, and how you utilized React and JavaScript. Structure your answer by starting with your main goals, followed by your tech choices and results."
+        },
+        {
+          "type": "project_based",
+          "question": "How did you handle data fetching and error states when integrating the REST API into your Weather App project?",
+          "difficulty": "medium",
+          "based_on": "Weather App",
+          "prep_tip": "Explain the asynchronous flow of fetching weather data using JavaScript and React. Describe how you managed loading indicators or failed requests to ensure a smooth user experience."
+        },
+        {
+          "type": "role_specific",
+          "question": "How would you approach converting a complex Figma design into pixel-perfect Angular components?",
+          "difficulty": "medium",
+          "based_on": "Convert Figma designs into pixel-perfect Angular components",
+          "prep_tip": "Explain your workflow for inspecting design files, breaking down layouts into reusable components, and matching typography, spacing, and colors precisely. Emphasize attention to detail."
+        },
+        {
+          "type": "role_specific",
+          "question": "What steps would you take to ensure high accessibility (a11y) standards across all web pages in an enterprise dashboard?",
+          "difficulty": "hard",
+          "based_on": "Ensure high accessibility (a11y) standards across all web pages",
+          "prep_tip": "Discuss the use of ARIA attributes, keyboard navigation, color contrast, and semantic HTML to support users with disabilities. Mention how testing for accessibility fits into your development cycle."
+        },
+        {
+          "type": "hr",
+          "question": "Can you describe a time when you had to learn a new technology or framework quickly to complete a task?",
+          "difficulty": "easy",
+          "based_on": "general",
+          "prep_tip": "Use the STAR method (Situation, Task, Action, Result) to frame your response. Highlight your resourcefulness and willingness to learn tools like Angular or Bootstrap."
+        },
+        {
+          "type": "hr",
+          "question": "How do you handle receiving critical feedback during a code review or team brainstorming session?",
+          "difficulty": "easy",
+          "based_on": "general",
+          "prep_tip": "Emphasize your openness to collaboration, listening to teammates, and using feedback as an opportunity to improve your code quality."
+        }
+      ],
+      "revise_topics": [
+        {
+          "topic": "Angular",
+          "reason": "skill_gap",
+          "why": "The position specifically requires converting Figma designs into pixel-perfect Angular components."
+        },
+        {
+          "topic": "SCSS",
+          "reason": "skill_gap",
+          "why": "Familiarity with styling preprocessors like SCSS is necessary for managing stylesheets in this UI integration role."
+        },
+        {
+          "topic": "Bootstrap",
+          "reason": "skill_gap",
+          "why": "Bootstrap is listed as a required skill for building consistent layouts across enterprise dashboards."
+        },
+        {
+          "topic": "TypeScript",
+          "reason": "job_requirement",
+          "why": "TypeScript is essential for writing robust, type-safe components for NexaByte Innovations' dashboards."
+        },
+        {
+          "topic": "Portfolio Website",
+          "reason": "project",
+          "why": "Be ready to discuss the architecture, design choices, and React implementation details of your portfolio."
+        }
+      ],
+      "strategy": "First, bridge your skill gaps by familiarizing yourself with Angular basics, SCSS syntax, and Bootstrap components, mapping them to your existing React knowledge. Second, review your projects—specifically how you managed state, APIs, and styling—so you can speak fluently about your hands-on coding decisions. Finally, practice explaining your approach to UI implementation, focusing on accessibility, clean code, and collaboration."
+    }
+  },
+  "P4_cybersecurity|JOB-126": {
+    "pid": "P4_cybersecurity",
+    "job_id": "JOB-126",
+    "status": "ok",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": [],
+    "prep": {
+      "job_id": "JOB-126",
+      "questions": [
+        {
+          "type": "technical",
+          "question": "How would you use Nmap to perform an aggressive OS detection and service version scan on a target network?",
+          "difficulty": "medium",
+          "based_on": "Nmap",
+          "prep_tip": "Review specific Nmap flags like -A and -sV. Clearly explain how you would run the scan and interpret the output."
+        },
+        {
+          "type": "technical",
+          "question": "Can you explain how you would use Metasploit to test for a known vulnerability against a target machine?",
+          "difficulty": "medium",
+          "based_on": "Metasploit",
+          "prep_tip": "Since Metasploit is a missing preferred skill, explain the basic components like payloads, exploits, and auxiliary modules using your general security knowledge."
+        },
+        {
+          "type": "technical",
+          "question": "What are some of the most common web application vulnerabilities outlined in the OWASP Top 10, and how do they manifest?",
+          "difficulty": "easy",
+          "based_on": "OWASP Top 10",
+          "prep_tip": "Prepare to discuss vulnerabilities like Injection or Broken Authentication with brief definitions."
+        },
+        {
+          "type": "resume_based",
+          "question": "How have you applied your knowledge of Linux CLI during your network and security analysis tasks?",
+          "difficulty": "easy",
+          "based_on": "Linux CLI",
+          "prep_tip": "Mention specific commands or shell utilities you frequently use for file manipulation, text processing, or network troubleshooting."
+        },
+        {
+          "type": "resume_based",
+          "question": "What foundational networking concepts do you find most critical when analyzing traffic or performing security assessments?",
+          "difficulty": "easy",
+          "based_on": "Network Fundamentals",
+          "prep_tip": "Discuss OSI layers, TCP/IP handshakes, or common protocols like HTTP and DNS."
+        },
+        {
+          "type": "project_based",
+          "question": "Can you walk me through the design and implementation choices you made for your Network Vulnerability Scanner project?",
+          "difficulty": "medium",
+          "based_on": "Network Vulnerability Scanner",
+          "prep_tip": "Explain how you structured your Python script and integrated Nmap, discussing any challenges you encountered during development."
+        },
+        {
+          "type": "project_based",
+          "question": "What was your main objective when setting up your Home Lab Pen Testing environment, and what tools did you utilize?",
+          "difficulty": "easy",
+          "based_on": "Home Lab Pen Testing",
+          "prep_tip": "Describe your lab setup process, including Kali Linux and Wireshark, and explain what scenarios you tested."
+        },
+        {
+          "type": "role_specific",
+          "question": "How would you approach performing routine vulnerability scans on internal and client assets to ensure minimal disruption?",
+          "difficulty": "medium",
+          "based_on": "Perform routine vulnerability scans on internal and client assets.",
+          "prep_tip": "Outline your methodology for scheduling, scoping, and executing scans safely in a professional environment."
+        },
+        {
+          "type": "role_specific",
+          "question": "When assisting in conducting web application penetration testing, what steps do you take to identify potential entry points?",
+          "difficulty": "medium",
+          "based_on": "Assist in conducting web application penetration testing.",
+          "prep_tip": "Discuss reconnaissance, mapping out the application architecture, and looking for common input validation flaws."
+        },
+        {
+          "type": "hr",
+          "question": "Tell me about a time you had to quickly learn a new technology or tool to solve a problem.",
+          "difficulty": "easy",
+          "based_on": "general",
+          "prep_tip": "Use the STAR method (Situation, Task, Action, Result) to frame your response clearly and concisely."
+        },
+        {
+          "type": "hr",
+          "question": "Why are you interested in joining our red team as an ethical hacking and pen testing intern?",
+          "difficulty": "easy",
+          "based_on": "general",
+          "prep_tip": "Connect your academic background in cyber security to the specific goals of the internship posting."
+        }
+      ],
+      "revise_topics": [
+        {
+          "topic": "Metasploit",
+          "reason": "skill_gap",
+          "why": "It is listed as a preferred skill for simulating cyber attacks and testing exploits during your internship."
+        },
+        {
+          "topic": "CEH Certification",
+          "reason": "skill_gap",
+          "why": "Holding or understanding Certified Ethical Hacker concepts is a preferred qualification for this role."
+        },
+        {
+          "topic": "Burp Suite",
+          "reason": "job_requirement",
+          "why": "The internship requires you to assist in conducting web application penetration testing using this tool."
+        },
+        {
+          "topic": "OWASP Top 10",
+          "reason": "job_requirement",
+          "why": "You will be uncovering security flaws in web applications based on standard vulnerability classifications."
+        },
+        {
+          "topic": "Network Vulnerability Scanner",
+          "reason": "project",
+          "why": "You must be ready to discuss your Python and Nmap-based project when asked about practical scanning experience."
+        }
+      ],
+      "strategy": "First, review your foundational knowledge in network fundamentals, Linux CLI, and core security principles like the OWASP Top 10 and Burp Suite. Second, prepare to explain your hands-on projects, specifically detailing how you built your Network Vulnerability Scanner and set up your Home Lab Pen Testing environment. Finally, familiarize yourself with missing preferred skills like Metasploit to demonstrate your eagerness to bridge skill gaps during the internship."
+    }
+  },
+  "P4_cybersecurity|JOB-123": {
+    "pid": "P4_cybersecurity",
+    "job_id": "JOB-123",
+    "status": "ok",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": [],
+    "prep": {
+      "job_id": "JOB-123",
+      "questions": [
+        {
+          "type": "technical",
+          "question": "Can you explain how HTTP request and response cycles work, including common headers used in web applications?",
+          "difficulty": "easy",
+          "based_on": "Web Technologies",
+          "prep_tip": "Revise the fundamentals of HTTP methods, status codes, and headers. Structure your answer by defining the client-server interaction and giving a quick example."
+        },
+        {
+          "type": "technical",
+          "question": "How do you use Burp Suite to intercept and modify HTTP traffic during a security assessment?",
+          "difficulty": "medium",
+          "based_on": "Burp Suite",
+          "prep_tip": "Practice explaining the Proxy tab, Repeater, and Intruder tools in Burp Suite. Describe a step-by-step workflow of capturing a request and forwarding it."
+        },
+        {
+          "type": "technical",
+          "question": "What is Static Application Security Testing (SAST) and how does it differ from Dynamic Application Security Testing (DAST)?",
+          "difficulty": "medium",
+          "based_on": "SAST/DAST Tools",
+          "prep_tip": "Clearly differentiate between analyzing source code without execution versus testing a running application. Mention the pros and cons of each approach."
+        },
+        {
+          "type": "resume_based",
+          "question": "How have you applied your knowledge of the OWASP Top 10 in your studies or personal practice?",
+          "difficulty": "medium",
+          "based_on": "OWASP Top 10",
+          "prep_tip": "Mention common vulnerabilities like Injection or Broken Authentication and how you identify them. Use the STAR method to frame your answer."
+        },
+        {
+          "type": "resume_based",
+          "question": "Can you describe how you use Python to automate tasks or build security tools?",
+          "difficulty": "easy",
+          "based_on": "Python",
+          "prep_tip": "Highlight libraries or scripts you have written, focusing on how they solve specific security challenges. Keep your explanation concise and technical."
+        },
+        {
+          "type": "project_based",
+          "question": "Can you walk me through the design and implementation details of your Network Vulnerability Scanner project?",
+          "difficulty": "medium",
+          "based_on": "Network Vulnerability Scanner",
+          "prep_tip": "Explain the role of Python and Nmap in your project and the challenges you faced during development. Structure your answer by detailing the architecture, your specific contributions, and the final output."
+        },
+        {
+          "type": "project_based",
+          "question": "What tools and techniques did you utilize during your Home Lab Pen Testing project?",
+          "difficulty": "medium",
+          "based_on": "Home Lab Pen Testing",
+          "prep_tip": "Describe your setup with Kali Linux and Wireshark and the testing methodology you followed. Discuss any key findings or lessons learned from the lab."
+        },
+        {
+          "type": "role_specific",
+          "question": "How would you approach performing static code analysis to identify common security flaws in a codebase?",
+          "difficulty": "medium",
+          "based_on": "Perform static code analysis for common security flaws.",
+          "prep_tip": "Discuss the process of scanning codebases, prioritizing findings, and filtering out false positives. Frame your response around standard secure coding practices."
+        },
+        {
+          "type": "role_specific",
+          "question": "What steps would you take to assist in testing web applications for OWASP Top 10 vulnerabilities?",
+          "difficulty": "medium",
+          "based_on": "Assist in testing web applications for OWASP Top 10 vulnerabilities.",
+          "prep_tip": "Outline a systematic testing methodology using tools like Burp Suite to find high-impact vulnerabilities. Emphasize your understanding of web app architecture."
+        },
+        {
+          "type": "hr",
+          "question": "Tell me about a time when you had to learn a new technical concept or tool quickly to complete a task.",
+          "difficulty": "easy",
+          "based_on": "general",
+          "prep_tip": "Use the STAR method to describe the situation, the learning curve, and the positive result. Focus on your adaptability and resourcefulness as a student."
+        },
+        {
+          "type": "hr",
+          "question": "Why are you interested in joining our application security team as an intern?",
+          "difficulty": "easy",
+          "based_on": "general",
+          "prep_tip": "Connect your background in cyber security to the specific responsibilities of this internship. Show enthusiasm for shifting security left into the SDLC."
+        }
+      ],
+      "revise_topics": [
+        {
+          "topic": "Web Technologies",
+          "reason": "skill_gap",
+          "why": "Web Technologies is a required skill for understanding how applications function and how vulnerabilities manifest in web traffic."
+        },
+        {
+          "topic": "SAST/DAST Tools",
+          "reason": "skill_gap",
+          "why": "SAST/DAST Tools are preferred skills for this role, as you will be expected to assist with dynamic testing and source code reviews."
+        },
+        {
+          "topic": "Docker",
+          "reason": "skill_gap",
+          "why": "Docker is listed as a preferred skill and is commonly used for containerized testing environments and modern software deployments."
+        },
+        {
+          "topic": "OWASP Top 10",
+          "reason": "job_requirement",
+          "why": "The internship heavily emphasizes testing web applications for OWASP Top 10 vulnerabilities."
+        },
+        {
+          "topic": "Burp Suite",
+          "reason": "job_requirement",
+          "why": "Burp Suite is a core required skill for performing dynamic application security testing in this role."
+        },
+        {
+          "topic": "Network Vulnerability Scanner",
+          "reason": "project",
+          "why": "Discussing your custom Python and Nmap scanner demonstrates practical vulnerability assessment experience relevant to the team."
+        }
+      ],
+      "strategy": "First, review the missing required and preferred skills such as Web Technologies, SAST/DAST Tools, and Docker to bridge knowledge gaps before the interview. Second, brush up on your core competencies like the OWASP Top 10 and Burp Suite since they directly align with the job responsibilities. Finally, prepare to walk through your projects and technical choices clearly, using structured examples to showcase your hands-on experience."
+    }
+  },
+  "P4_cybersecurity|JOB-132": {
+    "pid": "P4_cybersecurity",
+    "job_id": "JOB-132",
+    "status": "ok",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": [],
+    "prep": {
+      "job_id": "JOB-132",
+      "questions": [
+        {
+          "type": "technical",
+          "question": "Can you explain the basic principles of Static Analysis and how it is used to examine malicious files without running them?",
+          "difficulty": "medium",
+          "based_on": "Static Analysis",
+          "prep_tip": "Focus on file hashing, string extraction, and examining headers. Structure your answer by defining the approach and giving a step-by-step overview."
+        },
+        {
+          "type": "technical",
+          "question": "How would you use Ghidra to decompile a binary and analyze its control flow graph?",
+          "difficulty": "hard",
+          "based_on": "Ghidra",
+          "prep_tip": "Review the basics of software decompilation and symbol analysis in Ghidra. Explain how you navigate functions and cross-references."
+        },
+        {
+          "type": "technical",
+          "question": "What is the role of x86 Assembly in understanding low-level software execution and malware logic?",
+          "difficulty": "medium",
+          "based_on": "x86 Assembly",
+          "prep_tip": "Brush up on common registers, stack operations, and calling conventions. Connect this knowledge to how compiled code executes instructions."
+        },
+        {
+          "type": "resume_based",
+          "question": "How have you applied your knowledge of Python in your cybersecurity studies or scripts?",
+          "difficulty": "easy",
+          "based_on": "Python",
+          "prep_tip": "Talk about how you use Python for automation or basic scripting. Highlight any libraries you have used that relate to networking or data parsing."
+        },
+        {
+          "type": "resume_based",
+          "question": "Can you describe how you use Wireshark to analyze network traffic and identify potential anomalies?",
+          "difficulty": "easy",
+          "based_on": "Wireshark",
+          "prep_tip": "Explain your packet capturing process and filter usage. Walk through a specific scenario where you inspected packet headers or payloads."
+        },
+        {
+          "type": "project_based",
+          "question": "Can you walk us through the design and implementation choices you made for your Network Vulnerability Scanner project?",
+          "difficulty": "medium",
+          "based_on": "Network Vulnerability Scanner",
+          "prep_tip": "Describe how you used Python and Nmap together in this project. Explain any challenges you faced and how you solved them."
+        },
+        {
+          "type": "project_based",
+          "question": "What specific tools and methodologies did you utilize during your Home Lab Pen Testing project?",
+          "difficulty": "medium",
+          "based_on": "Home Lab Pen Testing",
+          "prep_tip": "Detail your lab setup, focusing on Kali Linux and Wireshark. Outline the steps you took to simulate and observe test scenarios safely."
+        },
+        {
+          "type": "role_specific",
+          "question": "How would you approach the task of analyzing suspicious file samples in a controlled sandbox environment?",
+          "difficulty": "medium",
+          "based_on": "Analyze suspicious file samples in a controlled sandbox environment",
+          "prep_tip": "Describe a systematic workflow for observing file behavior in isolation. Emphasize safety protocols and monitoring system changes."
+        },
+        {
+          "type": "role_specific",
+          "question": "What process would you follow to extract indicators of compromise (IOCs) from captured malware?",
+          "difficulty": "medium",
+          "based_on": "Extract indicators of compromise (IOCs) from captured malware",
+          "prep_tip": "Discuss network signatures, file hashes, and registry modifications as key IOCs. Structure your response around triage and documentation."
+        },
+        {
+          "type": "hr",
+          "question": "Tell me about a time you had to quickly learn a complex technical concept or tool under a tight deadline.",
+          "difficulty": "easy",
+          "based_on": "general",
+          "prep_tip": "Use the STAR method to structure your story. Highlight your resourcefulness and proactive learning attitude."
+        },
+        {
+          "type": "hr",
+          "question": "Why are you interested in pursuing a Malware Analysis Intern role in the cybersecurity domain?",
+          "difficulty": "easy",
+          "based_on": "general",
+          "prep_tip": "Connect your academic background in B.Tech CSE (Cyber Security) to your career goals. Show enthusiasm for threat intelligence and reverse engineering."
+        }
+      ],
+      "revise_topics": [
+        {
+          "topic": "Reverse Engineering",
+          "reason": "skill_gap",
+          "why": "This is a required skill for dissecting malicious payloads and understanding how malware operates at a binary level."
+        },
+        {
+          "topic": "x86 Assembly",
+          "reason": "skill_gap",
+          "why": "Knowing x86 Assembly is essential for interpreting low-level code instructions during malware analysis."
+        },
+        {
+          "topic": "Ghidra",
+          "reason": "skill_gap",
+          "why": "The internship requires software decompilation tools like Ghidra to analyze compiled malware samples effectively."
+        },
+        {
+          "topic": "Static Analysis",
+          "reason": "skill_gap",
+          "why": "Static analysis is a primary responsibility for examining file structures and extracting signatures without executing code."
+        },
+        {
+          "topic": "Python",
+          "reason": "job_requirement",
+          "why": "Python is listed as a required skill for scripting automation and assisting with threat intelligence tasks."
+        },
+        {
+          "topic": "Network Vulnerability Scanner",
+          "reason": "project",
+          "why": "Reviewing your project helps you articulate your practical use of Python and Nmap in security tooling."
+        }
+      ],
+      "strategy": "First, review your missing required skills by studying basic reverse engineering workflows and assembly fundamentals. Second, be prepared to discuss your existing Python skills and how you applied them in your Network Vulnerability Scanner project. Finally, practice explaining your hands-on experience with tools like Wireshark and Kali Linux to demonstrate your readiness for sandbox environments."
+    }
+  }
+}
