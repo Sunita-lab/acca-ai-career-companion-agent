@@ -1,4 +1,5 @@
-"""ACCA Streamlit app: one tab per step (profile, matching, skill gap, interview, resume, assistant)."""
+"""ACCA Streamlit app: one tab per step (profile, matching, skill gap, interview, resume,
+assistant, application tracker)."""
 import sys
 from pathlib import Path
 
@@ -21,6 +22,7 @@ from app.skill_gap_extras_ui import render_skill_gap_extras
 from app.interview_ui import render_interview
 from app.resume_ui import render_resume
 from app.assistant_ui import render_assistant
+from app.tracker_ui import render_tracker
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 UPLOAD_DIR = PROJECT_ROOT / "data" / "uploads"
@@ -31,9 +33,9 @@ UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 st.title("ACCA: AI Career Companion Agent")
 st.caption("Work through the tabs from left to right, or go straight to the Career assistant.")
 
-tab_profile, tab_match, tab_gap, tab_interview, tab_resume, tab_chat = st.tabs([
+tab_profile, tab_match, tab_gap, tab_interview, tab_resume, tab_chat, tab_tracker = st.tabs([
     "1. Profile", "2. Matching", "3. Skill gap", "4. Interview prep",
-    "5. Resume & cover letter", "6. Career assistant",
+    "5. Resume & cover letter", "6. Career assistant", "7. Application tracker",
 ])
 
 # ---------------- 1. Profile ----------------
@@ -151,3 +153,7 @@ with tab_resume:
 # ---------------- 6. Career assistant ----------------
 with tab_chat:
     render_assistant(rows)
+
+# ---------------- 7. Application tracker ----------------
+with tab_tracker:
+    render_tracker(rows)
