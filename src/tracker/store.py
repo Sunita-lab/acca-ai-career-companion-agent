@@ -160,12 +160,18 @@ def add_application(student_id: int, company: str, title: str, status: str = "Sa
 
 
 def add_from_job(student_id: int, job, status: str = "Saved", note: str = "", **fields) -> int:
-    """Add a posting from the dataset (a JobPosting); company, title,
-    description, location and job_id are copied from it."""
+    """Add a posting from the dataset; company, title, description, location
+    and job_id are copied from it. `job` may be a dict (as returned by
+    load_jobs()) or a JobPosting."""
+    if isinstance(job, dict):
+        get = job.get
+    else:
+        def get(key):
+            return getattr(job, key, None)
     return add_application(
-        student_id, company=job.company, title=job.title, status=status,
-        job_id=job.job_id, note=note,
-        description=job.description, location=job.location, **fields,
+        student_id, company=get("company"), title=get("title"), status=status,
+        job_id=get("job_id"), note=note,
+        description=get("description"), location=get("location"), **fields,
     )
 
 

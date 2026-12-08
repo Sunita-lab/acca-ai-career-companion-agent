@@ -63,6 +63,12 @@ check("same student + same job rejected", dup and "already in the tracker" in du
 check("find_application finds it", store.find_application(s1, "JOB_TEST_1") == a1)
 a_other = store.add_from_job(s2, job)
 check("another student can track the same job", a_other != a1)
+job_dict = {"job_id": "JOB_TEST_2", "company": "Dict Co", "title": "Backend Intern",
+            "description": "APIs.", "location": "Pune", "domain": "Backend"}
+a_dict = store.add_from_job(s2, job_dict)
+check("add_from_job also accepts a dict from load_jobs()",
+      (store.get_application(a_dict)["company"], store.get_application(a_dict)["job_id"])
+      == ("Dict Co", "JOB_TEST_2"))
 
 a2 = store.add_application(s1, "Pixel Studio", "UI/UX Intern", status="Planning to apply",
                            deadline=date(2026, 12, 10))
