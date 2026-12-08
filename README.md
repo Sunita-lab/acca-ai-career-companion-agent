@@ -226,4 +226,172 @@ cp .env.example .env        # add your Gemini API key
 python -m streamlit run app/main.py
 ```
 
+## Milestone 3 Status: Skill Gap, Application Materials, Interview Preparation and Career Assistant
+
+All four M3 agents are implemented and tested. Quality ratings (AI judge and manual spot-checks) are still in progress and are marked **pending** below. **Everything runs on synthetic data** (synthetic resumes and synthetic internship postings); no real personal data is used.
+
+| Task | Status | Where |
+|---|---|---|
+| M3.1 Skill Gap Analysis Agent | Done (quality ratings pending) | `src/skill_gap/`, `app/skill_gap_ui.py`, `app/skill_gap_extras_ui.py` |
+| M3.2 Resume and Cover Letter Customization Agent | Done, light version (text is editable, no AI refine) | `src/resume/`, `app/resume_ui.py` |
+| M3.3 Interview Preparation Agent | Done (mock interview not built) | `src/interview/`, `app/interview_ui.py` |
+| M3.4 Conversational Career Assistant | Done (evaluation partial) | `src/assistant/`, `app/assistant_ui.py` |
+| Shared: reliable LLM calls | Done | `src/llm.py` |
+
+**App layout.** The Streamlit app (`app/main.py`) has six tabs: Profile, Matching, Skill gap, Interview prep, Resume & cover letter, and Career assistant. The Interview and Resume tabs let the student pick a target internship (internships from the student's matching results are listed first) and run the agent; the Career assistant calls the same agents as tools.
+
+### How the M3 agents work together
+
+```mermaid
+flowchart TD
+    CHAT["Chat section (Streamlit)"] --> LOOP["Assistant loop (max 3 steps)"]
+    MEM["Session memory: profile, selected job, last list, history"] <--> LOOP
+    LOOP --> ROUTER["Router: LLM picks a tool, code validates, retry on error"]
+    ROUTER -->|"tool and args"| TOOLS["Tools"]
+    TOOLS --> T1["search, recommend, compare, job details (no AI score)"]
+    TOOLS --> T2["explain_match: Job-Resume Matching Agent (M2)"]
+    TOOLS --> T3["skill_gap: Skill Gap Agent"]
+    TOOLS --> T4["interview_prep: Interview Agent"]
+    TOOLS --> T5["tailor_application: Resume and Cover Letter Agent"]
+    TOOLS -->|"result"| LOOP
+    LOOP --> ANS["Answer written by the LLM, job ids checked in code"]
+    KB[("Internship knowledge base (RAG, M2)")] --> T1
+    KB --> T2
+    KB --> T3
+    KB --> T4
+    KB --> T5
+```
+
+Every LLM agent in M3 follows the same pattern: **the LLM proposes, code validates, and the problems are fed back to the LLM for up to 3 attempts.** Facts that code can compute (skill gaps, coverage, which projects exist, which job ids exist) are computed in code, not by the LLM. Long outputs (resume, cover letter, interview questions) are shown by the app exactly as the agents produced them; the assistant does not rewrite them.
+
+### Reliable LLM calls (`src/llm.py`)
+All LLM calls still go through `ask_llm()`. In M2 the retry logic lived only in the matching code; now it is central:
+- Errors are classified (`rate_limit`, `daily_quota`, `unavailable`, `timeout`, `fatal`, `unknown`).
+- Rate limits, busy servers and timeouts are retried with a growing wait (up to 3 attempts per model); a daily-quota error, an unknown error or an empty answer goes straight to the fallback model; a bad request raises at once.
+- A 30 second timeout per call, and an `LLMError` with a category, so the app can show a clear message instead of freezing.
+- During the M3 evaluations Gemini returned "high demand" (503) four times; `ask_llm()` retried and every call finished without manual action. This is a handful of observed cases, not a guarantee.
+- Not built: a response cache and the NVIDIA/Groq fallback models (see Not done).
+
+### M3.1 Skill Gap Analysis Agent
+**Baseline (code, no LLM).** Set difference between the job's required and preferred skills and the student's skills (listed technical skills plus the technologies of their projects), after skill-name normalisation (`src/skill_gap/normalize.py`; the M2 evaluation script treated C, C++ and C# as the same key, the new normaliser keeps them apart, and the old script was left unchanged so the M2 numbers stay reproducible).
+
+**LLM agent** (`src/skill_gap/agent.py`). The agent receives the baseline's missing skills as ground truth and returns, for each one, importance, priority, why it matters for this posting, 2 to 4 learning steps and a small project idea. The validator checks in code that exactly the missing skills are covered (no invented gaps, none skipped), importance is right, priorities are 1 to N and required skills come before preferred ones.
+
+**More gap categories requested by the mentor** (`src/skill_gap/extras.py`, `src/skill_gap/qualification*.py`), kept in separate modules so the evaluated agent was not changed:
+- *Partly demonstrated skills* (code): a required or preferred skill that is listed in the student's skills but is not in any project's technologies. This is our own definition.
+- *Experience gap* (code): compares the posting's minimum years with the student's experience entries.
+- *Education and qualification check* (LLM, validated): every requirement is copied from the posting; the LLM gives a verdict (`met`, `partly_shown`, `not_shown`) and must copy evidence from the profile. Code checks that each requirement is real text from the posting, none is missing, and the evidence is text from the profile. `not_shown` means the profile does not show it, not that the student lacks it.
+
+**Evaluation protocol.** 15 cases fixed before any LLM output was seen: for each of the 5 M2 evaluation profiles, the jobs ranked 1, 5 and 10 in the saved M2 ranking (`data/eval/skill_gap_eval_set.json`). The metrics were written before the runs.
+
+| Skill Gap agent (15 cases) | Result |
+|---|---|
+| Cases where the LLM was called | 14 (1 case had no gap) |
+| First-attempt validation failures (before retry) | 0 of 14 |
+| Valid after retries / average LLM calls | 14 of 14 / 1.00 |
+| Missing skills found by the baseline | 50 (18 required, 32 preferred) |
+| What the baseline gives for them | the list only |
+| What the agent adds | 50 gaps, each with learning steps and a project idea (enforced by the schema, so this is a feature difference, not a quality result) |
+| Project-reuse rule (at most 2 ideas per existing project) | broken in 1 case (P5, JOB-140: 6 ideas on one project); rough title-substring check |
+| Ideas that mention no existing project title | 16 of 50 |
+
+| Extra categories (15 cases) | Result |
+|---|---|
+| Partly demonstrated skills | 21 of 55 matched skills (counted per case, so a skill can repeat); at least one in 10 of 15 cases |
+| Experience gap | never triggers: all 171 postings ask for "Fresher" (105) or "0-1 years" (66), and no evaluation profile has experience entries; the code was tested with fake postings |
+| Education/qualification check | 44 requirement checks (15 education, 29 qualification); first-attempt failures 0 of 15; valid 15 of 15; 1.00 calls on average |
+| Verdicts (a distribution, not accuracy) | education: met 10, partly shown 5, not shown 0; qualification: met 12, partly shown 9, not shown 8 |
+
+**Quality of the advice: pending** (AI judge on a seeded sample of 10 cases and a manual check of 3; qualification verdicts: manual check of 5 requirements). The validator only guarantees that evidence is text from the profile, not that the verdict is right; one real example (B.Des student vs "B.Tech CS/IT or related", judged "partly shown") came with a note that the posting and profile do not support.
+
+### M3.2 Resume and Cover Letter Customization Agent
+The LLM writes only the summary, the order of the skills, 1 to 3 bullets per project, the order of the sections and the cover letter. **Education, experience and certifications are copied from the profile by code** (`src/resume/render.py`), so the LLM cannot change them.
+
+The validator (`src/resume/validate.py`) rejects and sends back for retry: a skill or project that is not in the profile; a number that is not in the profile; a job skill the student does not have if it is named in the text; a bullet that names a technology of another project; keywords that are not real job skills the student has; a skills list that does not put job-matching skills first; a cover letter without the student's name or the company name, or outside 120 to 280 words, or naming a project that is not in the profile.
+
+| Resume and cover letter (the top-ranked job of each of the 5 profiles) | Result |
+|---|---|
+| First-attempt validation failures | 0 of 5 |
+| Valid after retries / average LLM calls | 5 of 5 / 1.00 |
+| Job-matching skills among the first 3 skills | baseline (profile order) 2.40 of 3, tailored 3.00 of 3. The validator itself requires job-matching skills first, so this shows that the reordering works; it is not a quality result |
+| Strength words ("strong", "extensive", "proficient", ...) in summary and letter | 17 in 5 cases (24 before a metric fix, see "Changes made after seeing results") |
+| Cover letter length | 149 to 195 words |
+
+**Limits.** The validator does not catch unsupported adjectives: a real output said "strong expertise in Power BI, Python and Tableau" although the profile does not state a skill level. In the Resume tab the generated text can be edited by hand, but there is no option to ask the AI to refine it. Quality rating by an AI judge on the 5 outputs: **pending**.
+
+### M3.3 Interview Preparation Agent
+For one student and one job the agent returns **11 questions**: 3 technical, 2 resume-based, 2 project-based, 2 role-specific and 2 HR, each with a difficulty and a preparation tip, plus 3 to 8 topics to revise and a short strategy. It uses the job's skills and responsibilities, the student's profile and the rule-based skill gap.
+
+The validator (`src/interview/validate.py`) checks: the number of questions of each type; that every question is tied to something real (`based_on` must be copied from the job's skills or responsibilities, the student's project titles, or the student's resume items; HR questions use "general"); no duplicates; at least two difficulty levels; every missing required skill appears as a revision topic; and the topics include at least one job skill the student has and one project. It does **not** check the wording of the question or the tip.
+
+| Interview Agent (15 cases, same as Skill Gap) | Result |
+|---|---|
+| First-attempt validation failures | 1 of 15 (9 revision topics when the limit is 8; fixed on the retry) |
+| Valid after retries / average LLM calls | 15 of 15 / 1.07 |
+| Questions generated | 165: easy 60, medium 92, hard 13 |
+| Revision topics | 82 (5.5 per case): skill gap 44, job requirement 20, project 18 |
+| Rough check: tips that may comment on missing profile detail (a rule in the prompt) | 6 of 165; substring match, so some hits may be false |
+| Rough check: non-HR questions that name a job skill or a student project | agent 93 of 135 (69%); generic fixed question list (baseline) 0 of 165. The baseline cannot name them by design, so this is a feature difference, not a quality result |
+
+**Quality rating: pending** (AI judge on 5 cases, manual check of 2). The optional **mock interview** (asking questions, scoring answers) was not built.
+
+### M3.4 Conversational Career Assistant
+**Router.** For each message one LLM call returns the tool and its arguments as JSON. Code checks that the tool exists, that job ids exist in the knowledge base, and that the arguments are sensible; if not, the problems are fed back (up to 3 attempts). References such as "the second one" or "it" are resolved from the session memory.
+
+**Tools.** `search_internships`, `recommend_internships`, `explain_match`, `skill_gap`, `interview_prep`, `tailor_application`, `compare_jobs`, `job_details`. `recommend_internships`, `compare_jobs`, `job_details` and `search_internships` use retrieval and the rule-based coverage, so they make no LLM generation calls (search makes one embedding call); `recommend_internships` re-ranks only the few candidates returned by retrieval by required-skill coverage, so it is not the AI score of M2.
+
+**Memory** (`src/assistant/session.py`): the student's profile, the selected job, the last list shown, and the recent conversation. **Agent loop** (`src/assistant/agent.py`): router, tool, router again with the tool result, until the router says no more tools are needed, with a limit of 3 steps per message and no repeated identical call. **Answer check:** the final answer is rejected and retried if it mentions a job id that is not in the tool results, the memory or the student's message (it does not check other facts or numbers). Errors in the LLM, the router or a tool produce a friendly message instead of a crash.
+
+**Routing evaluation.** 20 test queries and the tool each should call were written and frozen before the router was run (`data/eval/routing_queries.json`): 8 with no memory, 5 after a list was shown, 7 with a selected job. Only the first routing step is tested (tools are not executed). The baseline is a keyword router with no LLM and no memory (`src/assistant/baseline_router.py`), written once and not tuned.
+
+| Router | Correct tool | Correct tool and job ids | No memory / list shown / job selected |
+|---|---|---|---|
+| LLM router with memory | 20 of 20 | 20 of 20 | 8/8, 5/5, 7/7 |
+| Keyword baseline | 16 of 20 | 11 of 20 | 5/8, 0/5, 6/7 |
+
+The LLM router's first answer was valid in 20 of 20 queries (1.00 LLM calls per query). The baseline fails mainly where it needs memory ("the second one", "compare the first two"). **Caveats:** the queries are few, written by the developer, and their style is close to the reference rules in the router prompt, so 20 of 20 is an easy test and not proof of robustness.
+
+**Manual multi-turn test (one run, one student).** Five messages in a row ("Which internships suit me?", "Why is the second one a good match for me?", "What am I missing for it?", "Give me interview questions for it", "Tailor my resume for it") chose the right tool each time; "the second one" and "it" were resolved to the same job, and the resume, cover letter and interview questions were shown unchanged. The run also showed two problems (every answer started with a greeting, and an internal field name leaked into one answer); both were fixed in the answer prompt and the tool notes and re-checked only with offline tests so far.
+
+**What was not measured.** The mentor's list of evaluation points for the assistant is: response relevance, personalization, accuracy, consistency, quality of recommendations, context retention and helpfulness. Only routing accuracy and one manual multi-turn run (context retention) were done; the others are **not measured**. Response time per message was not measured either.
+
+### Tests
+Tests with a fake LLM (no API calls) are in `scripts/test_*.py` and passed on the author's machine: error classification (6 checks), retry loop (5), `score_job` error handling (3), skill-name normaliser (8), Skill Gap validator (9) and agent loop (5), qualification validator (14) and agent loop (5), Interview validator (16 and 3 edge cases) and agent loop (9), Resume validator (20 and 3) and agent loop with resume rendering (8 and 6), assistant tools and memory (29), router (15), assistant loop (14). The Skill Gap, qualification, Interview and Resume agents were each also run on one real case with the real LLM before their evaluation. These tests show that the logic is correct; they do not show how often a real LLM breaks the rules, which is what the evaluations above measure.
+
+### Changes made after seeing results (for honesty)
+- Skill Gap prompt: two rules were tightened after the first real call showed an invented job duty and forced project ideas (before the 15-case evaluation).
+- Interview prompt and validator: revision topics were widened (job requirements and projects, not only skill gaps) and a rule against commenting on missing profile detail was added, after the first real call (before the 15-case evaluation). That rule is only in the prompt; 6 of 165 tips still matched the rough check.
+- Resume evaluation: the word "deep" was removed from the strength-word list after the first run, because it matched "Deep Learning"; the count changed from 24 to 17. This was a bug in the metric, not in the agent.
+- Assistant answer prompt: changed after the manual test (greeting and leaked note). The routing evaluation did not depend on it.
+- No agent prompt was changed after its evaluation numbers were seen.
+
+### Limitations
+- Synthetic postings and profiles; all evaluations are small (5 profiles, 15 cases, 20 queries, 5 resume cases) and use one AI judge where a judge is used. Treat them as small experiments.
+- Ground truth for skill gaps is the rule-based baseline, so "the agent covers exactly the baseline's gaps" is enforced by code and is not an accuracy result.
+- The baseline's lenient name matching can wrongly treat a skill as matched: "PyTorch" matched "PyTorch Geometric" in one real case, so that gap was hidden. It was not corrected before the evaluations.
+- Experience gaps never occur in this dataset; soft skills and certifications are empty in all evaluation profiles, so no gaps are reported for them. The postings have no separate soft-skill field.
+- The validators check lists and ids, not wording: unsupported adjectives in the resume or letter, or an unsupported claim inside a question or tip, can pass.
+- The assistant's answer check covers job ids only; other numbers or claims in the answer are not checked.
+- Gemini free-tier limits (about 5 requests per minute) make each assistant message slow when several tools run; a message uses 2 to 4 LLM calls.
+
+### Not done
+- Mock interview with scoring of the student's answers (optional in the task).
+- Refining the resume or cover letter on the student's request (the text can be edited by hand in the Resume tab, but the AI does not revise it).
+- A multi-turn evaluation of the assistant with LLM-judged relevance, personalization and helpfulness; a LangGraph version for comparison.
+- A response cache and the NVIDIA/Groq fallback models for `ask_llm()`.
+- The FastAPI layer and the application tracking module from the architecture.
+
+### Reproduce (Milestone 3)
+```
+python -m scripts.freeze_skill_gap_eval
+python -m scripts.eval_skill_gap
+python -m scripts.eval_qualification
+python -m scripts.eval_interview
+python -m scripts.eval_resume
+python -m scripts.freeze_routing_queries
+python -m scripts.eval_routing
+python -m streamlit run app/main.py
+```
+The evaluation scripts save after every case and can be re-run to resume; they print metrics only when every case is complete. Offline tests: `python -m scripts.test_<name>`.
+
 **Author:** Sunita Satpathy| Infosys Springboard Intern
