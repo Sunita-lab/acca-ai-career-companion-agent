@@ -40,7 +40,7 @@ Rules:
 - projects: include every project, the most relevant first. 1 to 3 bullets per project, each starting with an action verb. A bullet may use only that project's title, description and technologies. Do not name a technology of another project. Do not invent results, numbers, users, datasets or tools.
 - keywords_used: job skills from the "has" list that appear in your skills, summary, bullets or cover letter (at least {min_keywords}, spelled as in the "has" list).
 - section_order: the sections above, most useful for this job first.
-- cover_letter: {min_words} to {max_words} words, plain text. Start with "Dear Hiring Team at {company},". Connect one or two named projects to the job's responsibilities, mention only skills from the "has" list, end with "Sincerely," and the student's name "{name}". Use no numbers except those in the profile. Do not name any skill from the "does not have" list; if the student lacks something, simply do not mention it.
+- cover_letter: {min_words} to {max_words} words, plain text. Start with "Dear Hiring Team at {company},". Connect one or two named projects to the job's responsibilities, mention only skills from the "has" list, end with "Sincerely," and the student's name "{name}". Use no numbers except those in the profile. Do not name any skill from the "does not have" list; if the student lacks something, simply do not mention it. You may name the position by its exact title "{title}"; do not use the words of the title anywhere else.
 - letter_projects: the exact titles of the projects named in the cover letter.
 
 Return JSON exactly in this shape:
@@ -109,6 +109,7 @@ def tailor_application(profile: CandidateProfile, job: dict, max_retries: int = 
         min_keywords=min(3, len(has)),
         min_words=120, max_words=280,
         company=job.get("company", "the company"),
+        title=job.get("title", "the internship"),
         name=profile.name,
         job_id=job["job_id"],
     )

@@ -6,6 +6,8 @@ the section order and the cover letter. What is checked: skills and projects exi
 the profile, no new numbers, no job skill that the student lacks is named, bullets only
 name technologies of their own project, keywords are real, and the cover letter has the
 student's name, the company name, a sensible length and declared projects.
+The exact job title may be written in the text even if it contains a skill the student lacks
+(for example "NLP Research Intern"); it is removed before the skill check.
 What is NOT checked: any invented skill that is not a skill of this job, and tone.
 """
 import re
@@ -115,10 +117,14 @@ def validate_application(app: TailoredApplication, profile: CandidateProfile, jo
     if new_numbers:
         problems.append(f"the text contains numbers that are not in the profile ({', '.join(new_numbers)}); "
                         "do not invent figures")
+    # naming the position by its exact title (e.g. "NLP Research Intern") is not a skill claim
+    title = (job.get("title") or "").strip()
+    claim_text = re.sub(re.escape(title), " ", corpus, flags=re.IGNORECASE) if title else corpus
     for js in jskills:
-        if not possesses(js, mine) and mentions(corpus, js):
+        if not possesses(js, mine) and mentions(claim_text, js):
             problems.append(f"the text mentions '{js}', which is not in the student's profile; "
-                            "do not claim skills the student does not have")
+                            "do not claim skills the student does not have (the exact job title may be "
+                            "written as it is; do not use its words anywhere else)")
 
     # keywords
     job_keys = {strict_key(j) for j in jskills}
