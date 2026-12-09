@@ -6,6 +6,7 @@ sane) and retried with the problems fed back. It runs once per step of the agent
 """
 import json
 from dataclasses import dataclass
+from datetime import date
 
 from src.assistant.session import Session
 from src.assistant.tools import NO_TOOL, TOOL_SPECS, validate_tool_call
@@ -18,6 +19,8 @@ SYSTEM = (
 
 PROMPT = """TOOLS:
 {tools}
+
+TODAY: {today}
 
 MEMORY:
 {memory}
@@ -33,6 +36,8 @@ Rules:
 - Use "none" for greetings, thanks, general advice that needs no data, when the student's request needs a specific job but none is selected or can be worked out from the memory (the next step will ask the student which job they mean), and when the tool results above already contain what is needed to answer.
 - References: "the Nth one", "the second", "first two" mean items of the last list in MEMORY; "this job", "it", "that internship" mean the selected job; a job id such as JOB-123 in the message is used as written. Always write job ids in "args" (job_id or job_ids).
 - Use a tool only when its data is needed. Do not call a tool whose result is already in the tool results above.
+- Tracker: use track_internship or update_application ONLY when the student clearly asks to add, save or track an internship, or says that something changed (for example "add it to my tracker", "I applied", "the interview is on 15 Dec", "mark it rejected"). Questions about whether or how to track something, and advice, need no tool: use "none". list_applications and upcoming_reminders only read the tracker.
+- Dates in "args" are written as YYYY-MM-DD. Work out words like "tomorrow" or "next Friday" from TODAY. If a date is unclear, use "none" so that the next step can ask.
 - "reason": one short sentence.
 
 Return JSON exactly in this shape:
@@ -69,8 +74,9 @@ def _results_text(tool_results: list[dict] | None) -> str:
 
 
 def route(message: str, session: Session, tool_results: list[dict] | None = None,
-          max_retries: int = 3) -> RouteDecision:
-    prompt = PROMPT.format(tools=_tools_text(), memory=session.memory_text(),
+          max_retries: int = 3, today: date | None = None) -> RouteDecision:
+    prompt = PROMPT.format(tools=_tools_text(), today=(today or date.today()).isoformat(),
+                           memory=session.memory_text(),
                            results=_results_text(tool_results), message=message)
     problems: list[str] = []
     first_problems: list[str] | None = None

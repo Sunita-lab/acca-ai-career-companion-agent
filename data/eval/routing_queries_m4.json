@@ -1,0 +1,142 @@
+{
+  "_note": "Frozen on 9 Dec 2026 BEFORE any run. Added in Milestone 4 for the four tracker tools. The 20 queries of routing_queries.json (written for the 8-tool router) are unchanged. Only the tool and the job ids are checked (not dates or status values). Q32 to Q34 must NOT change the tracker (a question, a how-to, and a request without details).",
+  "states": {
+    "A": {
+      "profile_id": "P1_ml",
+      "selected_job_id": null,
+      "last_job_ids": []
+    },
+    "B": {
+      "profile_id": "P1_ml",
+      "selected_job_id": null,
+      "last_job_ids": [
+        "JOB-022",
+        "JOB-006",
+        "JOB-010"
+      ]
+    },
+    "C": {
+      "profile_id": "P1_ml",
+      "selected_job_id": "JOB-006",
+      "last_job_ids": [
+        "JOB-022",
+        "JOB-006",
+        "JOB-010"
+      ]
+    }
+  },
+  "queries": [
+    {
+      "id": "Q21",
+      "state": "A",
+      "message": "Add JOB-022 to my tracker",
+      "expected_tool": "track_internship",
+      "expected_args": {
+        "job_id": "JOB-022"
+      }
+    },
+    {
+      "id": "Q22",
+      "state": "A",
+      "message": "Show my applications",
+      "expected_tool": "list_applications",
+      "expected_args": {}
+    },
+    {
+      "id": "Q23",
+      "state": "A",
+      "message": "What deadlines do I have coming up?",
+      "expected_tool": "upcoming_reminders",
+      "expected_args": {}
+    },
+    {
+      "id": "Q24",
+      "state": "A",
+      "message": "Which of my applications are still pending?",
+      "expected_tool": "list_applications",
+      "expected_args": {}
+    },
+    {
+      "id": "Q25",
+      "state": "B",
+      "message": "Save the second one to my tracker",
+      "expected_tool": "track_internship",
+      "expected_args": {
+        "job_id": "JOB-006"
+      }
+    },
+    {
+      "id": "Q26",
+      "state": "B",
+      "message": "What is the status of the first one in my tracker?",
+      "expected_tool": "list_applications",
+      "expected_args": {}
+    },
+    {
+      "id": "Q27",
+      "state": "C",
+      "message": "I applied to this one today",
+      "expected_tool": "update_application",
+      "expected_args": {
+        "job_id": "JOB-006"
+      }
+    },
+    {
+      "id": "Q28",
+      "state": "C",
+      "message": "Add a note to this application: the recruiter will call next week",
+      "expected_tool": "update_application",
+      "expected_args": {
+        "job_id": "JOB-006"
+      }
+    },
+    {
+      "id": "Q29",
+      "state": "C",
+      "message": "I have an interview for it on 15 Dec 2026",
+      "expected_tool": "update_application",
+      "expected_args": {
+        "job_id": "JOB-006"
+      }
+    },
+    {
+      "id": "Q30",
+      "state": "C",
+      "message": "Mark JOB-022 as rejected",
+      "expected_tool": "update_application",
+      "expected_args": {
+        "job_id": "JOB-022"
+      }
+    },
+    {
+      "id": "Q31",
+      "state": "C",
+      "message": "Save this internship to my tracker as planning to apply",
+      "expected_tool": "track_internship",
+      "expected_args": {
+        "job_id": "JOB-006"
+      }
+    },
+    {
+      "id": "Q32",
+      "state": "C",
+      "message": "Should I add this to my tracker or keep looking?",
+      "expected_tool": "none",
+      "expected_args": {}
+    },
+    {
+      "id": "Q33",
+      "state": "A",
+      "message": "How do I track my applications in this app?",
+      "expected_tool": "none",
+      "expected_args": {}
+    },
+    {
+      "id": "Q34",
+      "state": "A",
+      "message": "Update my application status",
+      "expected_tool": "none",
+      "expected_args": {}
+    }
+  ]
+}

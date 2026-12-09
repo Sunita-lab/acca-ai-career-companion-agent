@@ -15,6 +15,7 @@ class Session:
     last_job_ids: list[str] = field(default_factory=list)   # last list shown ("the second one")
     history: list[dict] = field(default_factory=list)       # {"role": "user"|"assistant", "text": str}
     tool_log: list[dict] = field(default_factory=list)      # one entry per tool decision (routing eval)
+    student_id: int | None = None                # needed by the tracker tools (None = tracker not available)
 
     def add_turn(self, role: str, text: str) -> None:
         self.history.append({"role": role, "text": text})
