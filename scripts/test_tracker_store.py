@@ -141,6 +141,26 @@ check("no documents -> None", store.latest_document(a2, "resume") is None)
 check("bad document kind rejected", raises(store.save_document, a1, "photo", "x"))
 check("empty document rejected", raises(store.save_document, a1, "resume", " "))
 
+# --- save generated documents with an application ---
+job3 = {"job_id": "JOB_TEST_3", "company": "Docs Co", "title": "Writer Intern",
+        "description": "Write.", "location": "Delhi"}
+app_a, created_a = store.save_application_documents(s1, job3, "RESUME A", "LETTER A")
+check("documents saved for a new application: created, status Planning to apply",
+      created_a and store.get_application(app_a)["status"] == "Planning to apply"
+      and store.latest_document(app_a, "resume")["content"] == "RESUME A"
+      and store.latest_document(app_a, "cover_letter")["content"] == "LETTER A")
+store.update_application(app_a, status="Applied")
+app_b, created_b = store.save_application_documents(s1, job3, "RESUME B", "LETTER B")
+check("second save reuses the application, keeps its status, adds a version",
+      app_b == app_a and not created_b and store.get_application(app_a)["status"] == "Applied"
+      and len(store.list_documents(app_a, "resume")) == 2
+      and store.latest_document(app_a, "resume")["content"] == "RESUME B")
+n_before = len(store.list_applications(s2))
+job4 = {"job_id": "JOB_TEST_4", "company": "Empty Co", "title": "Intern"}
+bad_docs = raises(store.save_application_documents, s2, job4, "RESUME", "  ")
+check("empty cover letter rejected and no application created",
+      bad_docs and len(store.list_applications(s2)) == n_before)
+
 # --- delete ---
 check("delete returns True", store.delete_application(a1) is True)
 check("deleted application gone", store.get_application(a1) is None)

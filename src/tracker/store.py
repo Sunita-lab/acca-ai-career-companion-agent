@@ -302,3 +302,29 @@ def delete_application(app_id: int) -> bool:
     with _connect() as conn:
         cur = conn.execute("DELETE FROM applications WHERE id = ?", (app_id,))
         return cur.rowcount > 0
+
+
+def save_application_documents(student_id: int, job, resume_text: str, cover_letter: str,
+                               status: str = "Planning to apply") -> tuple[int, bool]:
+    """Save a generated resume and cover letter with the student's application
+    for `job` (a dict from load_jobs() or a JobPosting).
+
+    The application is created first when the student does not track this
+    job yet; an existing application keeps its status. Both texts are checked
+    before anything is written. Returns (application_id, application_created).
+    """
+    problems = []
+    if not _clean(resume_text):
+        problems.append("The resume text is empty.")
+    if not _clean(cover_letter):
+        problems.append("The cover letter text is empty.")
+    if problems:
+        raise TrackerError(problems)
+    job_id = job.get("job_id") if isinstance(job, dict) else getattr(job, "job_id", None)
+    app_id = find_application(student_id, job_id)
+    created = app_id is None
+    if created:
+        app_id = add_from_job(student_id, job, status=status)
+    save_document(app_id, "resume", resume_text)
+    save_document(app_id, "cover_letter", cover_letter)
+    return app_id, created
