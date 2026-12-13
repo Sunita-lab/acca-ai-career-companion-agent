@@ -1,7 +1,8 @@
 """Career assistant chat section of the Streamlit app.
 
 Uses only widgets that already work in this app (selectbox, button, form, text_input,
-expander, markdown, text, spinner, caption). Long outputs (resume, cover letter, interview
+expander, markdown, text, spinner, caption). The tracker tools can add and change applications;
+their results are shown here and in tab 7. Long outputs (resume, cover letter, interview
 questions) are shown exactly as the tools produced them; the assistant's text is a short
 summary written by the LLM.
 """
@@ -28,6 +29,31 @@ def _job_line(r: dict) -> str:
         if r.get("missing_required"):
             line += f" | missing required: {', '.join(r['missing_required'])}"
     return line
+
+
+def _render_board(b: dict) -> None:
+    st.caption(f"Tracker: {b['total']} applications, {b['active']} active, {b['upcoming_deadlines']} deadlines "
+               f"in the next 7 days, {b['interviews_scheduled']} interviews scheduled, {b['offers']} offers, "
+               f"{b['rejected']} rejected.")
+
+
+def _render_tracker_change(d: dict) -> None:
+    if not d.get("ok"):
+        st.markdown(f"**Tracker not changed:** {d['error']}")
+        return
+    a = d["application"]
+    verb = "Added to the tracker" if d["action"] == "added" else "Tracker updated"
+    line = f"**{verb}:** {a['title']} | {a['company']} | {a['job_id'] or 'manual entry'} | status: {a['status']}"
+    if a["deadline"]:
+        line += f" | deadline: {a['deadline']}"
+    if a["interview_date"]:
+        line += f" | interview: {a['interview_status']}, {a['interview_date']}"
+    st.markdown(line)
+    for field, (old, new) in (d.get("changed") or {}).items():
+        st.markdown(f"- {field.replace('_', ' ')}: {old or '-'} \u2192 {new or '-'}")
+    if d.get("note_added"):
+        st.markdown("- a note was saved")
+    st.caption("You can see and edit it in tab 7 (Application tracker).")
 
 
 def render_result(result: dict) -> None:
@@ -90,6 +116,24 @@ def render_result(result: dict) -> None:
         st.text(d["resume_text"])
         st.markdown("**Cover letter**")
         st.text(d["cover_letter"])
+    elif tool in ("track_internship", "update_application"):
+        _render_tracker_change(d)
+    elif tool == "list_applications":
+        if not d["applications"]:
+            st.markdown("No applications in the tracker match.")
+        for a in d["applications"]:
+            line = f"- **{a['job_id'] or 'manual'}** {a['title']} | {a['company']} | {a['status']}"
+            if a["deadline"]:
+                line += f" | deadline {a['deadline']}"
+            if a["interview_date"]:
+                line += f" | interview {a['interview_date']}"
+            st.markdown(line)
+        if d["count"] > d["shown"]:
+            st.caption(f"Showing {d['shown']} of {d['count']}. Open tab 7 for the full list.")
+        _render_board(d["dashboard"])
+    elif tool == "upcoming_reminders":
+        st.markdown("\n".join(f"- {r['message']}" for r in d["reminders"]) or "Nothing is due in the next 7 days.")
+        _render_board(d["dashboard"])
 
 
 def _render_turns(turns: list[dict]) -> None:
@@ -116,7 +160,8 @@ def render_assistant(rows):
     chat = st.session_state.get("as_chat")
     if chat is None or chat["student_id"] != student_id or new_chat:
         profile = CandidateProfile.model_validate_json(get_profile(student_id)["profile_json"])
-        chat = {"student_id": student_id, "session": Session(profile=profile, jobs=load_jobs()), "turns": []}
+        chat = {"student_id": student_id, "session": Session(profile=profile, jobs=load_jobs(), student_id=student_id),
+                "turns": []}
         st.session_state["as_chat"] = chat
 
     history = st.container()
@@ -125,7 +170,8 @@ def render_assistant(rows):
         sent = st.form_submit_button("Send")
     st.caption("Each message uses 2 to 4 AI calls. Try: 'Which internships suit me?', then "
                "'Why is the second one a good match?', 'What am I missing for it?', "
-               "'Give me interview questions', 'Tailor my resume for it'.")
+               "'Give me interview questions', 'Tailor my resume for it', 'Add the second one to my tracker', "
+               "'What deadlines do I have?'.")
     if sent and msg.strip():
         with st.spinner("Thinking (this may take a minute)..."):
             turn = respond(msg.strip(), chat["session"])
