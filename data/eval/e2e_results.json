@@ -1,0 +1,744 @@
+{
+  "resume_01": {
+    "steps": {
+      "parse": {
+        "status": "ok",
+        "seconds": 2.8,
+        "ai_calls": 1,
+        "data": {
+          "profile": {
+            "name": "Udant Dewan",
+            "email": "chahalpahal@example.org",
+            "phone": "+911338908386",
+            "education": [
+              {
+                "degree": "B.Tech Computer Science",
+                "institution": "Sen PLC Institute of Technology",
+                "year": "2025",
+                "score": null
+              }
+            ],
+            "skills": {
+              "technical": [
+                "NumPy",
+                "Tableau",
+                "Pandas",
+                "JavaScript",
+                "Python",
+                "Java",
+                "SQL",
+                "NLP",
+                "Docker"
+              ],
+              "soft": []
+            },
+            "experience": [
+              {
+                "role": "ML Intern",
+                "organization": "Choudhury, Bakshi and Maharaj",
+                "duration": "3 months",
+                "description": null
+              }
+            ],
+            "projects": [
+              {
+                "title": "Sales Dashboard",
+                "description": "Built interactive dashboard for monthly sales",
+                "technologies": []
+              }
+            ],
+            "certifications": []
+          },
+          "text_chars": 336,
+          "ground_truth": {
+            "available": true,
+            "name": true,
+            "email": true,
+            "phone": true
+          }
+        }
+      },
+      "store": {
+        "status": "ok",
+        "seconds": 0.5,
+        "ai_calls": 0,
+        "data": {
+          "student_id": 1,
+          "round_trip_equal": true
+        }
+      },
+      "match": {
+        "status": "ok",
+        "seconds": 26.7,
+        "ai_calls": 5,
+        "data": {
+          "results": [
+            {
+              "job_id": "JOB-016",
+              "score": 85,
+              "matched_skills": [
+                "Python",
+                "SQL",
+                "Pandas",
+                "Tableau"
+              ],
+              "missing_skills": [
+                "Excel",
+                "Git"
+              ]
+            },
+            {
+              "job_id": "JOB-031",
+              "score": 68,
+              "matched_skills": [
+                "SQL",
+                "Tableau",
+                "Python",
+                "Pandas"
+              ],
+              "missing_skills": [
+                "Excel",
+                "Basic Statistics"
+              ]
+            },
+            {
+              "job_id": "JOB-036",
+              "score": 68,
+              "matched_skills": [
+                "SQL",
+                "Tableau",
+                "Python"
+              ],
+              "missing_skills": [
+                "Excel",
+                "Google Analytics",
+                "Statistics"
+              ]
+            },
+            {
+              "job_id": "JOB-026",
+              "score": 63,
+              "matched_skills": [
+                "Python",
+                "Pandas",
+                "SQL",
+                "Tableau"
+              ],
+              "missing_skills": [
+                "Scikit-Learn",
+                "Git",
+                "Jupyter Notebooks"
+              ]
+            },
+            {
+              "job_id": "JOB-004",
+              "score": 62,
+              "matched_skills": [
+                "Python",
+                "Pandas",
+                "SQL",
+                "Tableau"
+              ],
+              "missing_skills": [
+                "Scikit-Learn",
+                "PowerBI",
+                "Statistics"
+              ]
+            }
+          ],
+          "top_job_id": "JOB-016"
+        }
+      },
+      "gap": {
+        "status": "ok",
+        "seconds": 1.6,
+        "ai_calls": 1,
+        "data": {
+          "job_id": "JOB-016",
+          "gap_skills": [
+            "Excel",
+            "Git"
+          ],
+          "missing_required": [],
+          "attempts": 1,
+          "first_attempt_problems": []
+        }
+      },
+      "resume": {
+        "status": "ok",
+        "seconds": 2.1,
+        "ai_calls": 1,
+        "data": {
+          "job_id": "JOB-016",
+          "skills": [
+            "Python",
+            "SQL",
+            "Pandas",
+            "Tableau",
+            "NumPy",
+            "JavaScript",
+            "Java",
+            "NLP",
+            "Docker"
+          ],
+          "keywords_used": [
+            "Python",
+            "SQL",
+            "Pandas",
+            "Tableau"
+          ],
+          "resume_text": "UDANT DEWAN\nchahalpahal@example.org | +911338908386\n\nSUMMARY\nUdant Dewan is a B.Tech Computer Science student at Sen PLC Institute of Technology graduating in 2025. He brings strong expertise in Python, SQL, and Pandas, making him well-prepared for data analysis and dashboard development tasks.\n\nSKILLS\nPython, SQL, Pandas, Tableau, NumPy, JavaScript, Java, NLP, Docker\n\nPROJECTS\nSales Dashboard\n  - Built interactive dashboard for monthly sales.\n\nEXPERIENCE\nML Intern, Choudhury, Bakshi and Maharaj (3 months)\n\nEDUCATION\nB.Tech Computer Science, Sen PLC Institute of Technology (2025)",
+          "cover_letter": "Dear Hiring Team at DataVortex Analytics,\n\nI am writing to apply for the Junior Data Analyst Intern position. As a B.Tech Computer Science student at Sen PLC Institute of Technology, I have developed a strong foundation in handling complex datasets using Python, SQL, and Pandas. My academic background and practical involvement equip me to contribute effectively to your data preprocessing and exploratory analysis goals.\n\nIn my previous work, I built the Sales Dashboard, which involved creating an interactive dashboard for monthly sales. This project directly aligns with your need to develop interactive business dashboards using Tableau, as well as your focus on visualizing key metrics and trends. During my time as an ML Intern at Choudhury, Bakshi and Maharaj, I further honed my technical abilities and collaborative skills.\n\nI am eager to bring my data manipulation and visualization skills to DataVortex Analytics to help clean, analyze, and visualize complex datasets alongside your senior data scientists. Thank you for considering my application.\n\nSincerely,\nUdant Dewan",
+          "attempts": 1,
+          "first_attempt_problems": []
+        }
+      },
+      "interview": {
+        "status": "ok",
+        "seconds": 4.1,
+        "ai_calls": 1,
+        "data": {
+          "job_id": "JOB-016",
+          "n_questions": 11,
+          "revise_topics": [
+            "Excel",
+            "Git",
+            "Pandas",
+            "Tableau",
+            "Sales Dashboard"
+          ],
+          "attempts": 1,
+          "first_attempt_problems": []
+        }
+      },
+      "tracker": {
+        "status": "ok",
+        "seconds": 0.1,
+        "ai_calls": 0,
+        "data": {
+          "application_id": 1,
+          "created": true,
+          "status": "Applied",
+          "dashboard": {
+            "total": 1,
+            "active": 1,
+            "completed": 0,
+            "upcoming_deadlines": 0,
+            "overdue_deadlines": 0,
+            "interviews_scheduled": 0,
+            "offers": 0,
+            "rejected": 0,
+            "withdrawn": 0
+          },
+          "resume_equal": true,
+          "letter_equal": true
+        }
+      }
+    }
+  },
+  "resume_04": {
+    "steps": {
+      "parse": {
+        "status": "ok",
+        "seconds": 1.8,
+        "ai_calls": 1,
+        "data": {
+          "profile": {
+            "name": "Anamika Kanda",
+            "email": "daksh30@example.com",
+            "phone": "04139537672",
+            "education": [
+              {
+                "degree": "MCA Computer Applications",
+                "institution": "Dewan-Koshy Institute of Technology",
+                "year": "2026",
+                "score": null
+              }
+            ],
+            "skills": {
+              "technical": [
+                "Pandas",
+                "SQL",
+                "FastAPI",
+                "Streamlit",
+                "Tableau"
+              ],
+              "soft": []
+            },
+            "experience": [
+              {
+                "role": "Web Developer Intern",
+                "organization": "Konda, Gade and Shere",
+                "duration": "2 months",
+                "description": null
+              }
+            ],
+            "projects": [
+              {
+                "title": "Chatbot",
+                "description": "Created FAQ chatbot using Gemini API",
+                "technologies": [
+                  "Gemini API"
+                ]
+              },
+              {
+                "title": "Expense Tracker",
+                "description": "Web app with SQLite storage",
+                "technologies": [
+                  "SQLite"
+                ]
+              },
+              {
+                "title": "House Price Predictor",
+                "description": "Trained regression model on housing data",
+                "technologies": []
+              }
+            ],
+            "certifications": []
+          },
+          "text_chars": 403,
+          "ground_truth": {
+            "available": true,
+            "name": true,
+            "email": true,
+            "phone": true
+          }
+        }
+      },
+      "store": {
+        "status": "ok",
+        "seconds": 0.1,
+        "ai_calls": 0,
+        "data": {
+          "student_id": 2,
+          "round_trip_equal": true
+        }
+      },
+      "match": {
+        "status": "ok",
+        "seconds": 24.3,
+        "ai_calls": 5,
+        "data": {
+          "results": [
+            {
+              "job_id": "JOB-016",
+              "score": 75,
+              "matched_skills": [
+                "SQL",
+                "Pandas",
+                "Tableau"
+              ],
+              "missing_skills": [
+                "Python",
+                "Excel",
+                "Git"
+              ]
+            },
+            {
+              "job_id": "JOB-004",
+              "score": 63,
+              "matched_skills": [
+                "Pandas",
+                "SQL",
+                "Tableau"
+              ],
+              "missing_skills": [
+                "Python",
+                "Scikit-Learn",
+                "PowerBI",
+                "Statistics"
+              ]
+            },
+            {
+              "job_id": "JOB-031",
+              "score": 63,
+              "matched_skills": [
+                "SQL",
+                "Tableau",
+                "Pandas"
+              ],
+              "missing_skills": [
+                "Excel",
+                "Python",
+                "Basic Statistics"
+              ]
+            },
+            {
+              "job_id": "JOB-177",
+              "score": 45,
+              "matched_skills": [
+                "SQL",
+                "Tableau"
+              ],
+              "missing_skills": [
+                "Data Visualization",
+                "Python",
+                "Snowflake",
+                "ETL Processes",
+                "Statistics"
+              ]
+            },
+            {
+              "job_id": "JOB-034",
+              "score": 45,
+              "matched_skills": [
+                "Pandas",
+                "SQL"
+              ],
+              "missing_skills": [
+                "Python",
+                "Statistics",
+                "NumPy",
+                "Scikit-learn",
+                "Financial Modeling"
+              ]
+            }
+          ],
+          "top_job_id": "JOB-016"
+        }
+      },
+      "gap": {
+        "status": "ok",
+        "seconds": 2.2,
+        "ai_calls": 1,
+        "data": {
+          "job_id": "JOB-016",
+          "gap_skills": [
+            "Python",
+            "Excel",
+            "Git"
+          ],
+          "missing_required": [
+            "Python"
+          ],
+          "attempts": 1,
+          "first_attempt_problems": []
+        }
+      },
+      "resume": {
+        "status": "ok",
+        "seconds": 2.4,
+        "ai_calls": 1,
+        "data": {
+          "job_id": "JOB-016",
+          "skills": [
+            "SQL",
+            "Pandas",
+            "Tableau",
+            "FastAPI",
+            "Streamlit",
+            "Gemini API",
+            "SQLite"
+          ],
+          "keywords_used": [
+            "SQL",
+            "Pandas",
+            "Tableau"
+          ],
+          "resume_text": "ANAMIKA KANDA\ndaksh30@example.com | 04139537672\n\nSUMMARY\nAnamika Kanda is an MCA Computer Applications student at Dewan-Koshy Institute of Technology with a strong focus on data analysis. She brings practical expertise in SQL, Pandas, and Tableau to clean datasets and build insightful dashboards. Her background equips her to support data-driven decision making effectively.\n\nSKILLS\nSQL, Pandas, Tableau, FastAPI, Streamlit, Gemini API, SQLite\n\nPROJECTS\nHouse Price Predictor\n  - Trained regression model on housing data\n  - Performed exploratory data analysis to identify housing trends\nExpense Tracker\n  - Built web app with SQLite storage\n  - Managed structured data storage for expense tracking\nChatbot\n  - Created FAQ chatbot using Gemini API\n\nEXPERIENCE\nWeb Developer Intern, Konda, Gade and Shere (2 months)\n\nEDUCATION\nMCA Computer Applications, Dewan-Koshy Institute of Technology (2026)",
+          "cover_letter": "Dear Hiring Team at DataVortex Analytics,\n\nI am writing to express my strong interest in the Junior Data Analyst Intern position. As an MCA Computer Applications student at Dewan-Koshy Institute of Technology, I have developed a solid foundation in working with data through various academic projects and my hands-on experience as a Web Developer Intern.\n\nMy technical background aligns well with your requirements for cleaning, analyzing, and visualizing complex datasets. During my House Price Predictor project, I trained a regression model on housing data, which sharpened my ability to preprocess raw information and analyze trends. Additionally, in my Expense Tracker project, I built a web app with SQLite storage, reinforcing my data handling capabilities. I am eager to apply my proficiency in SQL, Pandas, and Tableau to help DataVortex Analytics build robust data pipelines and interactive business dashboards. My academic training has prepared me to collaborate effectively with cross-functional teams to define key performance indicators and derive meaningful insights from structured and unstructured sources.\n\nThank you for considering my application. I look forward to the possibility of contributing to your team.\n\nSincerely,\nAnamika Kanda",
+          "attempts": 1,
+          "first_attempt_problems": []
+        }
+      },
+      "interview": {
+        "status": "ok",
+        "seconds": 4.4,
+        "ai_calls": 1,
+        "data": {
+          "job_id": "JOB-016",
+          "n_questions": 11,
+          "revise_topics": [
+            "Python",
+            "Excel",
+            "Git",
+            "Pandas",
+            "Tableau",
+            "Chatbot"
+          ],
+          "attempts": 1,
+          "first_attempt_problems": []
+        }
+      },
+      "tracker": {
+        "status": "ok",
+        "seconds": 0.1,
+        "ai_calls": 0,
+        "data": {
+          "application_id": 2,
+          "created": true,
+          "status": "Applied",
+          "dashboard": {
+            "total": 1,
+            "active": 1,
+            "completed": 0,
+            "upcoming_deadlines": 0,
+            "overdue_deadlines": 0,
+            "interviews_scheduled": 0,
+            "offers": 0,
+            "rejected": 0,
+            "withdrawn": 0
+          },
+          "resume_equal": true,
+          "letter_equal": true
+        }
+      }
+    }
+  },
+  "resume_07": {
+    "steps": {
+      "parse": {
+        "status": "ok",
+        "seconds": 1.6,
+        "ai_calls": 1,
+        "data": {
+          "profile": {
+            "name": "Isaac Patil",
+            "email": "wriddhish03@example.net",
+            "phone": "+911718227824",
+            "education": [
+              {
+                "degree": "B.Tech Computer Science",
+                "institution": "Sampath, Kakar and Zacharia Institute of Technology",
+                "year": "2027",
+                "score": null
+              }
+            ],
+            "skills": {
+              "technical": [
+                "Scikit-learn",
+                "Flask",
+                "NLP",
+                "FastAPI",
+                "Docker",
+                "Tableau",
+                "JavaScript"
+              ],
+              "soft": []
+            },
+            "experience": [
+              {
+                "role": "ML Intern",
+                "organization": "Acharya, Naik and Suresh",
+                "duration": "3 months",
+                "description": null
+              }
+            ],
+            "projects": [
+              {
+                "title": "House Price Predictor",
+                "description": "Trained regression model on housing data",
+                "technologies": []
+              },
+              {
+                "title": "Expense Tracker",
+                "description": "Web app with SQLite storage",
+                "technologies": [
+                  "SQLite"
+                ]
+              },
+              {
+                "title": "Chatbot",
+                "description": "Created FAQ chatbot using Gemini API",
+                "technologies": [
+                  "Gemini API"
+                ]
+              }
+            ],
+            "certifications": []
+          },
+          "text_chars": 443,
+          "ground_truth": {
+            "available": true,
+            "name": true,
+            "email": true,
+            "phone": true
+          }
+        }
+      },
+      "store": {
+        "status": "ok",
+        "seconds": 0.1,
+        "ai_calls": 0,
+        "data": {
+          "student_id": 3,
+          "round_trip_equal": true
+        }
+      },
+      "match": {
+        "status": "ok",
+        "seconds": 24.2,
+        "ai_calls": 5,
+        "data": {
+          "results": [
+            {
+              "job_id": "JOB-004",
+              "score": 63,
+              "matched_skills": [
+                "Scikit-Learn",
+                "Tableau"
+              ],
+              "missing_skills": [
+                "Python",
+                "Pandas",
+                "SQL",
+                "PowerBI",
+                "Statistics"
+              ]
+            },
+            {
+              "job_id": "JOB-009",
+              "score": 62,
+              "matched_skills": [
+                "FastAPI",
+                "Docker"
+              ],
+              "missing_skills": [
+                "Python",
+                "Git",
+                "AWS",
+                "Redis",
+                "PostgreSQL"
+              ]
+            },
+            {
+              "job_id": "JOB-011",
+              "score": 62,
+              "matched_skills": [
+                "Scikit-Learn",
+                "Docker"
+              ],
+              "missing_skills": [
+                "Python",
+                "Pandas",
+                "SQL",
+                "MLflow"
+              ]
+            },
+            {
+              "job_id": "JOB-014",
+              "score": 48,
+              "matched_skills": [
+                "Docker",
+                "FastAPI"
+              ],
+              "missing_skills": [
+                "Python",
+                "Linux",
+                "Git",
+                "AWS"
+              ]
+            },
+            {
+              "job_id": "JOB-017",
+              "score": 45,
+              "matched_skills": [
+                "Scikit-Learn",
+                "Docker"
+              ],
+              "missing_skills": [
+                "Python",
+                "TensorFlow",
+                "NumPy",
+                "PyTorch"
+              ]
+            }
+          ],
+          "top_job_id": "JOB-004"
+        }
+      },
+      "gap": {
+        "status": "ok",
+        "seconds": 3.2,
+        "ai_calls": 1,
+        "data": {
+          "job_id": "JOB-004",
+          "gap_skills": [
+            "Python",
+            "Pandas",
+            "SQL",
+            "PowerBI",
+            "Statistics"
+          ],
+          "missing_required": [
+            "Python",
+            "Pandas",
+            "SQL"
+          ],
+          "attempts": 1,
+          "first_attempt_problems": []
+        }
+      },
+      "resume": {
+        "status": "ok",
+        "seconds": 2.4,
+        "ai_calls": 1,
+        "data": {
+          "job_id": "JOB-004",
+          "skills": [
+            "Scikit-learn",
+            "Tableau",
+            "Flask",
+            "NLP",
+            "FastAPI",
+            "Docker",
+            "JavaScript",
+            "SQLite",
+            "Gemini API"
+          ],
+          "keywords_used": [
+            "Scikit-learn",
+            "Tableau"
+          ],
+          "resume_text": "ISAAC PATIL\nwriddhish03@example.net | +911718227824\n\nSUMMARY\nIsaac Patil is a B.Tech Computer Science student at Sampath, Kakar and Zacharia Institute of Technology graduating in 2027. He brings hands-on machine learning experience and proficiency in Scikit-learn and Tableau to the AI Analytics Intern role. His background includes building regression models and practical web and AI applications.\n\nSKILLS\nScikit-learn, Tableau, Flask, NLP, FastAPI, Docker, JavaScript, SQLite, Gemini API\n\nPROJECTS\nHouse Price Predictor\n  - Trained regression model on housing data\nExpense Tracker\n  - Developed web app with SQLite storage using SQLite\nChatbot\n  - Created FAQ chatbot using Gemini API\n\nEXPERIENCE\nML Intern, Acharya, Naik and Suresh (3 months)\n\nEDUCATION\nB.Tech Computer Science, Sampath, Kakar and Zacharia Institute of Technology (2027)",
+          "cover_letter": "Dear Hiring Team at Zenith Insights,\n\nI am writing to express my strong interest in the AI Analytics Intern position. As a B.Tech Computer Science student at Sampath, Kakar and Zacharia Institute of Technology graduating in 2027, I have developed a solid foundation in machine learning and data applications. During my time as an ML Intern at Acharya, Naik and Suresh, I gained valuable practical experience that complements my academic background.\n\nMy technical expertise directly aligns with your requirements for building predictive models and visualizing insights. Through my House Price Predictor project, I successfully trained a regression model on housing data, mirroring the predictive regression work needed for marketing optimization. Furthermore, my proficiency in Tableau allows me to create clear visual representations of data findings.\n\nI am eager to bring my skills in Scikit-learn and Tableau to your team to help uncover insights from consumer behavior datasets. Thank you for your time and consideration of my application.\n\nSincerely,\nIsaac Patil",
+          "attempts": 1,
+          "first_attempt_problems": []
+        }
+      },
+      "interview": {
+        "status": "ok",
+        "seconds": 5.1,
+        "ai_calls": 1,
+        "data": {
+          "job_id": "JOB-004",
+          "n_questions": 11,
+          "revise_topics": [
+            "Python",
+            "Pandas",
+            "SQL",
+            "PowerBI",
+            "Statistics",
+            "Scikit-Learn",
+            "House Price Predictor"
+          ],
+          "attempts": 1,
+          "first_attempt_problems": []
+        }
+      },
+      "tracker": {
+        "status": "ok",
+        "seconds": 0.1,
+        "ai_calls": 0,
+        "data": {
+          "application_id": 3,
+          "created": true,
+          "status": "Applied",
+          "dashboard": {
+            "total": 1,
+            "active": 1,
+            "completed": 0,
+            "upcoming_deadlines": 0,
+            "overdue_deadlines": 0,
+            "interviews_scheduled": 0,
+            "offers": 0,
+            "rejected": 0,
+            "withdrawn": 0
+          },
+          "resume_equal": true,
+          "letter_equal": true
+        }
+      }
+    }
+  }
+}
