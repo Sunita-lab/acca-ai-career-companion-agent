@@ -1,0 +1,1082 @@
+{
+  "R01": {
+    "status": "ok",
+    "hits": [
+      {
+        "job_id": "JOB-006",
+        "score": 0.736,
+        "domain": "ML/AI"
+      },
+      {
+        "job_id": "JOB-017",
+        "score": 0.724,
+        "domain": "Data Science"
+      },
+      {
+        "job_id": "JOB-022",
+        "score": 0.714,
+        "domain": "Data Science"
+      },
+      {
+        "job_id": "JOB-011",
+        "score": 0.705,
+        "domain": "ML/AI"
+      },
+      {
+        "job_id": "JOB-004",
+        "score": 0.703,
+        "domain": "ML/AI"
+      }
+    ]
+  },
+  "R02": {
+    "status": "ok",
+    "hits": [
+      {
+        "job_id": "JOB-027",
+        "score": 0.661,
+        "domain": "Data Science"
+      },
+      {
+        "job_id": "JOB-006",
+        "score": 0.651,
+        "domain": "ML/AI"
+      },
+      {
+        "job_id": "JOB-022",
+        "score": 0.648,
+        "domain": "Data Science"
+      },
+      {
+        "job_id": "JOB-017",
+        "score": 0.629,
+        "domain": "Data Science"
+      },
+      {
+        "job_id": "JOB-012",
+        "score": 0.622,
+        "domain": "ML/AI"
+      }
+    ]
+  },
+  "R03": {
+    "status": "ok",
+    "hits": [
+      {
+        "job_id": "JOB-026",
+        "score": 0.739,
+        "domain": "Data Science"
+      },
+      {
+        "job_id": "JOB-011",
+        "score": 0.719,
+        "domain": "ML/AI"
+      },
+      {
+        "job_id": "JOB-017",
+        "score": 0.717,
+        "domain": "Data Science"
+      },
+      {
+        "job_id": "JOB-010",
+        "score": 0.711,
+        "domain": "ML/AI"
+      },
+      {
+        "job_id": "JOB-004",
+        "score": 0.708,
+        "domain": "ML/AI"
+      }
+    ]
+  },
+  "R04": {
+    "status": "ok",
+    "hits": [
+      {
+        "job_id": "JOB-004",
+        "score": 0.615,
+        "domain": "ML/AI"
+      },
+      {
+        "job_id": "JOB-034",
+        "score": 0.609,
+        "domain": "Data Analytics"
+      },
+      {
+        "job_id": "JOB-010",
+        "score": 0.597,
+        "domain": "ML/AI"
+      },
+      {
+        "job_id": "JOB-011",
+        "score": 0.595,
+        "domain": "ML/AI"
+      },
+      {
+        "job_id": "JOB-025",
+        "score": 0.589,
+        "domain": "Data Science"
+      }
+    ]
+  },
+  "R05": {
+    "status": "ok",
+    "hits": [
+      {
+        "job_id": "JOB-016",
+        "score": 0.755,
+        "domain": "Data Science"
+      },
+      {
+        "job_id": "JOB-028",
+        "score": 0.751,
+        "domain": "Data Science"
+      },
+      {
+        "job_id": "JOB-171",
+        "score": 0.748,
+        "domain": "Product/Business Analyst"
+      },
+      {
+        "job_id": "JOB-177",
+        "score": 0.746,
+        "domain": "Product/Business Analyst"
+      },
+      {
+        "job_id": "JOB-031",
+        "score": 0.745,
+        "domain": "Data Analytics"
+      }
+    ]
+  },
+  "R06": {
+    "status": "ok",
+    "hits": [
+      {
+        "job_id": "JOB-177",
+        "score": 0.695,
+        "domain": "Product/Business Analyst"
+      },
+      {
+        "job_id": "JOB-171",
+        "score": 0.692,
+        "domain": "Product/Business Analyst"
+      },
+      {
+        "job_id": "JOB-021",
+        "score": 0.691,
+        "domain": "Data Science"
+      },
+      {
+        "job_id": "JOB-033",
+        "score": 0.688,
+        "domain": "Data Analytics"
+      },
+      {
+        "job_id": "JOB-041",
+        "score": 0.678,
+        "domain": "Data Analytics"
+      }
+    ]
+  },
+  "R07": {
+    "status": "ok",
+    "hits": [
+      {
+        "job_id": "JOB-050",
+        "score": 0.75,
+        "domain": "Web Frontend"
+      },
+      {
+        "job_id": "JOB-056",
+        "score": 0.748,
+        "domain": "Web Frontend"
+      },
+      {
+        "job_id": "JOB-058",
+        "score": 0.744,
+        "domain": "Web Frontend"
+      },
+      {
+        "job_id": "JOB-052",
+        "score": 0.739,
+        "domain": "Web Frontend"
+      },
+      {
+        "job_id": "JOB-047",
+        "score": 0.735,
+        "domain": "Web Frontend"
+      }
+    ]
+  },
+  "R08": {
+    "status": "ok",
+    "hits": [
+      {
+        "job_id": "JOB-058",
+        "score": 0.693,
+        "domain": "Web Frontend"
+      },
+      {
+        "job_id": "JOB-053",
+        "score": 0.692,
+        "domain": "Web Frontend"
+      },
+      {
+        "job_id": "JOB-046",
+        "score": 0.678,
+        "domain": "Web Frontend"
+      },
+      {
+        "job_id": "JOB-056",
+        "score": 0.666,
+        "domain": "Web Frontend"
+      },
+      {
+        "job_id": "JOB-104",
+        "score": 0.664,
+        "domain": "Mobile App"
+      }
+    ]
+  },
+  "R09": {
+    "status": "ok",
+    "hits": [
+      {
+        "job_id": "JOB-064",
+        "score": 0.773,
+        "domain": "Web Backend"
+      },
+      {
+        "job_id": "JOB-074",
+        "score": 0.767,
+        "domain": "Web Backend"
+      },
+      {
+        "job_id": "JOB-071",
+        "score": 0.754,
+        "domain": "Web Backend"
+      },
+      {
+        "job_id": "JOB-066",
+        "score": 0.734,
+        "domain": "Web Backend"
+      },
+      {
+        "job_id": "JOB-072",
+        "score": 0.734,
+        "domain": "Web Backend"
+      }
+    ]
+  },
+  "R10": {
+    "status": "ok",
+    "hits": [
+      {
+        "job_id": "JOB-087",
+        "score": 0.655,
+        "domain": "Full Stack"
+      },
+      {
+        "job_id": "JOB-083",
+        "score": 0.653,
+        "domain": "Full Stack"
+      },
+      {
+        "job_id": "JOB-071",
+        "score": 0.648,
+        "domain": "Web Backend"
+      },
+      {
+        "job_id": "JOB-067",
+        "score": 0.646,
+        "domain": "Web Backend"
+      },
+      {
+        "job_id": "JOB-062",
+        "score": 0.635,
+        "domain": "Web Backend"
+      }
+    ]
+  },
+  "R11": {
+    "status": "ok",
+    "hits": [
+      {
+        "job_id": "JOB-092",
+        "score": 0.722,
+        "domain": "Mobile App"
+      },
+      {
+        "job_id": "JOB-098",
+        "score": 0.721,
+        "domain": "Mobile App"
+      },
+      {
+        "job_id": "JOB-103",
+        "score": 0.72,
+        "domain": "Mobile App"
+      },
+      {
+        "job_id": "JOB-101",
+        "score": 0.718,
+        "domain": "Mobile App"
+      },
+      {
+        "job_id": "JOB-097",
+        "score": 0.718,
+        "domain": "Mobile App"
+      }
+    ]
+  },
+  "R12": {
+    "status": "ok",
+    "hits": [
+      {
+        "job_id": "JOB-104",
+        "score": 0.691,
+        "domain": "Mobile App"
+      },
+      {
+        "job_id": "JOB-097",
+        "score": 0.689,
+        "domain": "Mobile App"
+      },
+      {
+        "job_id": "JOB-091",
+        "score": 0.688,
+        "domain": "Mobile App"
+      },
+      {
+        "job_id": "JOB-096",
+        "score": 0.684,
+        "domain": "Mobile App"
+      },
+      {
+        "job_id": "JOB-094",
+        "score": 0.681,
+        "domain": "Mobile App"
+      }
+    ]
+  },
+  "R13": {
+    "status": "ok",
+    "hits": [
+      {
+        "job_id": "JOB-111",
+        "score": 0.79,
+        "domain": "DevOps/Cloud"
+      },
+      {
+        "job_id": "JOB-117",
+        "score": 0.785,
+        "domain": "DevOps/Cloud"
+      },
+      {
+        "job_id": "JOB-106",
+        "score": 0.784,
+        "domain": "DevOps/Cloud"
+      },
+      {
+        "job_id": "JOB-112",
+        "score": 0.769,
+        "domain": "DevOps/Cloud"
+      },
+      {
+        "job_id": "JOB-107",
+        "score": 0.765,
+        "domain": "DevOps/Cloud"
+      }
+    ]
+  },
+  "R14": {
+    "status": "ok",
+    "hits": [
+      {
+        "job_id": "JOB-112",
+        "score": 0.697,
+        "domain": "DevOps/Cloud"
+      },
+      {
+        "job_id": "JOB-106",
+        "score": 0.692,
+        "domain": "DevOps/Cloud"
+      },
+      {
+        "job_id": "JOB-134",
+        "score": 0.682,
+        "domain": "Cybersecurity"
+      },
+      {
+        "job_id": "JOB-107",
+        "score": 0.68,
+        "domain": "DevOps/Cloud"
+      },
+      {
+        "job_id": "JOB-118",
+        "score": 0.678,
+        "domain": "DevOps/Cloud"
+      }
+    ]
+  },
+  "R15": {
+    "status": "ok",
+    "hits": [
+      {
+        "job_id": "JOB-158",
+        "score": 0.755,
+        "domain": "QA/Testing"
+      },
+      {
+        "job_id": "JOB-126",
+        "score": 0.738,
+        "domain": "Cybersecurity"
+      },
+      {
+        "job_id": "JOB-121",
+        "score": 0.736,
+        "domain": "Cybersecurity"
+      },
+      {
+        "job_id": "JOB-135",
+        "score": 0.729,
+        "domain": "Cybersecurity"
+      },
+      {
+        "job_id": "JOB-123",
+        "score": 0.728,
+        "domain": "Cybersecurity"
+      }
+    ]
+  },
+  "R16": {
+    "status": "ok",
+    "hits": [
+      {
+        "job_id": "JOB-131",
+        "score": 0.654,
+        "domain": "Cybersecurity"
+      },
+      {
+        "job_id": "JOB-122",
+        "score": 0.624,
+        "domain": "Cybersecurity"
+      },
+      {
+        "job_id": "JOB-127",
+        "score": 0.619,
+        "domain": "Cybersecurity"
+      },
+      {
+        "job_id": "JOB-158",
+        "score": 0.618,
+        "domain": "QA/Testing"
+      },
+      {
+        "job_id": "JOB-121",
+        "score": 0.615,
+        "domain": "Cybersecurity"
+      }
+    ]
+  },
+  "R17": {
+    "status": "ok",
+    "hits": [
+      {
+        "job_id": "JOB-146",
+        "score": 0.747,
+        "domain": "UI/UX Design"
+      },
+      {
+        "job_id": "JOB-136",
+        "score": 0.747,
+        "domain": "UI/UX Design"
+      },
+      {
+        "job_id": "JOB-095",
+        "score": 0.741,
+        "domain": "Mobile App"
+      },
+      {
+        "job_id": "JOB-145",
+        "score": 0.736,
+        "domain": "UI/UX Design"
+      },
+      {
+        "job_id": "JOB-148",
+        "score": 0.731,
+        "domain": "UI/UX Design"
+      }
+    ]
+  },
+  "R18": {
+    "status": "ok",
+    "hits": [
+      {
+        "job_id": "JOB-138",
+        "score": 0.65,
+        "domain": "UI/UX Design"
+      },
+      {
+        "job_id": "JOB-143",
+        "score": 0.624,
+        "domain": "UI/UX Design"
+      },
+      {
+        "job_id": "JOB-149",
+        "score": 0.622,
+        "domain": "UI/UX Design"
+      },
+      {
+        "job_id": "JOB-148",
+        "score": 0.619,
+        "domain": "UI/UX Design"
+      },
+      {
+        "job_id": "JOB-137",
+        "score": 0.612,
+        "domain": "UI/UX Design"
+      }
+    ]
+  },
+  "R19": {
+    "status": "ok",
+    "hits": [
+      {
+        "job_id": "JOB-151",
+        "score": 0.759,
+        "domain": "QA/Testing"
+      },
+      {
+        "job_id": "JOB-100",
+        "score": 0.756,
+        "domain": "Mobile App"
+      },
+      {
+        "job_id": "JOB-156",
+        "score": 0.751,
+        "domain": "QA/Testing"
+      },
+      {
+        "job_id": "JOB-162",
+        "score": 0.751,
+        "domain": "QA/Testing"
+      },
+      {
+        "job_id": "JOB-161",
+        "score": 0.744,
+        "domain": "QA/Testing"
+      }
+    ]
+  },
+  "R20": {
+    "status": "ok",
+    "hits": [
+      {
+        "job_id": "JOB-157",
+        "score": 0.67,
+        "domain": "QA/Testing"
+      },
+      {
+        "job_id": "JOB-151",
+        "score": 0.656,
+        "domain": "QA/Testing"
+      },
+      {
+        "job_id": "JOB-100",
+        "score": 0.655,
+        "domain": "Mobile App"
+      },
+      {
+        "job_id": "JOB-156",
+        "score": 0.647,
+        "domain": "QA/Testing"
+      },
+      {
+        "job_id": "JOB-162",
+        "score": 0.645,
+        "domain": "QA/Testing"
+      }
+    ]
+  },
+  "R21": {
+    "status": "ok",
+    "hits": [
+      {
+        "job_id": "JOB-083",
+        "score": 0.763,
+        "domain": "Full Stack"
+      },
+      {
+        "job_id": "JOB-086",
+        "score": 0.762,
+        "domain": "Full Stack"
+      },
+      {
+        "job_id": "JOB-090",
+        "score": 0.757,
+        "domain": "Full Stack"
+      },
+      {
+        "job_id": "JOB-087",
+        "score": 0.754,
+        "domain": "Full Stack"
+      },
+      {
+        "job_id": "JOB-082",
+        "score": 0.753,
+        "domain": "Full Stack"
+      }
+    ]
+  },
+  "R22": {
+    "status": "ok",
+    "hits": [
+      {
+        "job_id": "JOB-085",
+        "score": 0.702,
+        "domain": "Full Stack"
+      },
+      {
+        "job_id": "JOB-078",
+        "score": 0.7,
+        "domain": "Full Stack"
+      },
+      {
+        "job_id": "JOB-086",
+        "score": 0.65,
+        "domain": "Full Stack"
+      },
+      {
+        "job_id": "JOB-067",
+        "score": 0.648,
+        "domain": "Web Backend"
+      },
+      {
+        "job_id": "JOB-087",
+        "score": 0.644,
+        "domain": "Full Stack"
+      }
+    ]
+  },
+  "R23": {
+    "status": "ok",
+    "hits": [
+      {
+        "job_id": "JOB-167",
+        "score": 0.755,
+        "domain": "Product/Business Analyst"
+      },
+      {
+        "job_id": "JOB-038",
+        "score": 0.727,
+        "domain": "Data Analytics"
+      },
+      {
+        "job_id": "JOB-180",
+        "score": 0.726,
+        "domain": "Product/Business Analyst"
+      },
+      {
+        "job_id": "JOB-168",
+        "score": 0.708,
+        "domain": "Product/Business Analyst"
+      },
+      {
+        "job_id": "JOB-173",
+        "score": 0.707,
+        "domain": "Product/Business Analyst"
+      }
+    ]
+  },
+  "R24": {
+    "status": "ok",
+    "hits": [
+      {
+        "job_id": "JOB-167",
+        "score": 0.595,
+        "domain": "Product/Business Analyst"
+      },
+      {
+        "job_id": "JOB-143",
+        "score": 0.593,
+        "domain": "UI/UX Design"
+      },
+      {
+        "job_id": "JOB-038",
+        "score": 0.588,
+        "domain": "Data Analytics"
+      },
+      {
+        "job_id": "JOB-138",
+        "score": 0.585,
+        "domain": "UI/UX Design"
+      },
+      {
+        "job_id": "JOB-149",
+        "score": 0.585,
+        "domain": "UI/UX Design"
+      }
+    ]
+  },
+  "N01": {
+    "status": "ok",
+    "hits": [
+      {
+        "job_id": "JOB-068",
+        "score": 0.473,
+        "domain": "Web Backend"
+      },
+      {
+        "job_id": "JOB-138",
+        "score": 0.473,
+        "domain": "UI/UX Design"
+      },
+      {
+        "job_id": "JOB-001",
+        "score": 0.473,
+        "domain": "ML/AI"
+      },
+      {
+        "job_id": "JOB-150",
+        "score": 0.472,
+        "domain": "UI/UX Design"
+      },
+      {
+        "job_id": "JOB-043",
+        "score": 0.471,
+        "domain": "Data Analytics"
+      }
+    ]
+  },
+  "N02": {
+    "status": "ok",
+    "hits": [
+      {
+        "job_id": "JOB-119",
+        "score": 0.497,
+        "domain": "DevOps/Cloud"
+      },
+      {
+        "job_id": "JOB-004",
+        "score": 0.491,
+        "domain": "ML/AI"
+      },
+      {
+        "job_id": "JOB-058",
+        "score": 0.487,
+        "domain": "Web Frontend"
+      },
+      {
+        "job_id": "JOB-047",
+        "score": 0.485,
+        "domain": "Web Frontend"
+      },
+      {
+        "job_id": "JOB-116",
+        "score": 0.484,
+        "domain": "DevOps/Cloud"
+      }
+    ]
+  },
+  "N03": {
+    "status": "ok",
+    "hits": [
+      {
+        "job_id": "JOB-013",
+        "score": 0.503,
+        "domain": "ML/AI"
+      },
+      {
+        "job_id": "JOB-029",
+        "score": 0.499,
+        "domain": "Data Science"
+      },
+      {
+        "job_id": "JOB-031",
+        "score": 0.496,
+        "domain": "Data Analytics"
+      },
+      {
+        "job_id": "JOB-087",
+        "score": 0.494,
+        "domain": "Full Stack"
+      },
+      {
+        "job_id": "JOB-032",
+        "score": 0.493,
+        "domain": "Data Analytics"
+      }
+    ]
+  },
+  "N04": {
+    "status": "ok",
+    "hits": [
+      {
+        "job_id": "JOB-127",
+        "score": 0.472,
+        "domain": "Cybersecurity"
+      },
+      {
+        "job_id": "JOB-079",
+        "score": 0.471,
+        "domain": "Full Stack"
+      },
+      {
+        "job_id": "JOB-040",
+        "score": 0.469,
+        "domain": "Data Analytics"
+      },
+      {
+        "job_id": "JOB-055",
+        "score": 0.468,
+        "domain": "Web Frontend"
+      },
+      {
+        "job_id": "JOB-064",
+        "score": 0.466,
+        "domain": "Web Backend"
+      }
+    ]
+  },
+  "N05": {
+    "status": "ok",
+    "hits": [
+      {
+        "job_id": "JOB-154",
+        "score": 0.528,
+        "domain": "QA/Testing"
+      },
+      {
+        "job_id": "JOB-142",
+        "score": 0.528,
+        "domain": "UI/UX Design"
+      },
+      {
+        "job_id": "JOB-157",
+        "score": 0.525,
+        "domain": "QA/Testing"
+      },
+      {
+        "job_id": "JOB-043",
+        "score": 0.523,
+        "domain": "Data Analytics"
+      },
+      {
+        "job_id": "JOB-143",
+        "score": 0.523,
+        "domain": "UI/UX Design"
+      }
+    ]
+  },
+  "N06": {
+    "status": "ok",
+    "hits": [
+      {
+        "job_id": "JOB-058",
+        "score": 0.499,
+        "domain": "Web Frontend"
+      },
+      {
+        "job_id": "JOB-129",
+        "score": 0.482,
+        "domain": "Cybersecurity"
+      },
+      {
+        "job_id": "JOB-088",
+        "score": 0.482,
+        "domain": "Full Stack"
+      },
+      {
+        "job_id": "JOB-084",
+        "score": 0.478,
+        "domain": "Full Stack"
+      },
+      {
+        "job_id": "JOB-055",
+        "score": 0.476,
+        "domain": "Web Frontend"
+      }
+    ]
+  },
+  "X01": {
+    "status": "ok",
+    "hits": [
+      {
+        "job_id": "JOB-108",
+        "score": 0.65,
+        "domain": "DevOps/Cloud"
+      },
+      {
+        "job_id": "JOB-117",
+        "score": 0.64,
+        "domain": "DevOps/Cloud"
+      },
+      {
+        "job_id": "JOB-119",
+        "score": 0.64,
+        "domain": "DevOps/Cloud"
+      },
+      {
+        "job_id": "JOB-106",
+        "score": 0.64,
+        "domain": "DevOps/Cloud"
+      },
+      {
+        "job_id": "JOB-079",
+        "score": 0.638,
+        "domain": "Full Stack"
+      }
+    ]
+  },
+  "X02": {
+    "status": "ok",
+    "hits": [
+      {
+        "job_id": "JOB-040",
+        "score": 0.613,
+        "domain": "Data Analytics"
+      },
+      {
+        "job_id": "JOB-028",
+        "score": 0.59,
+        "domain": "Data Science"
+      },
+      {
+        "job_id": "JOB-118",
+        "score": 0.59,
+        "domain": "DevOps/Cloud"
+      },
+      {
+        "job_id": "JOB-090",
+        "score": 0.588,
+        "domain": "Full Stack"
+      },
+      {
+        "job_id": "JOB-110",
+        "score": 0.586,
+        "domain": "DevOps/Cloud"
+      }
+    ]
+  },
+  "X03": {
+    "status": "ok",
+    "hits": [
+      {
+        "job_id": "JOB-067",
+        "score": 0.591,
+        "domain": "Web Backend"
+      },
+      {
+        "job_id": "JOB-145",
+        "score": 0.591,
+        "domain": "UI/UX Design"
+      },
+      {
+        "job_id": "JOB-118",
+        "score": 0.59,
+        "domain": "DevOps/Cloud"
+      },
+      {
+        "job_id": "JOB-150",
+        "score": 0.589,
+        "domain": "UI/UX Design"
+      },
+      {
+        "job_id": "JOB-072",
+        "score": 0.589,
+        "domain": "Web Backend"
+      }
+    ]
+  },
+  "X04": {
+    "status": "ok",
+    "hits": [
+      {
+        "job_id": "JOB-115",
+        "score": 0.633,
+        "domain": "DevOps/Cloud"
+      },
+      {
+        "job_id": "JOB-008",
+        "score": 0.632,
+        "domain": "ML/AI"
+      },
+      {
+        "job_id": "JOB-005",
+        "score": 0.631,
+        "domain": "ML/AI"
+      },
+      {
+        "job_id": "JOB-077",
+        "score": 0.63,
+        "domain": "Full Stack"
+      },
+      {
+        "job_id": "JOB-140",
+        "score": 0.629,
+        "domain": "UI/UX Design"
+      }
+    ]
+  },
+  "X05": {
+    "status": "ok",
+    "hits": [
+      {
+        "job_id": "JOB-002",
+        "score": 0.627,
+        "domain": "ML/AI"
+      },
+      {
+        "job_id": "JOB-018",
+        "score": 0.625,
+        "domain": "Data Science"
+      },
+      {
+        "job_id": "JOB-022",
+        "score": 0.624,
+        "domain": "Data Science"
+      },
+      {
+        "job_id": "JOB-125",
+        "score": 0.622,
+        "domain": "Cybersecurity"
+      },
+      {
+        "job_id": "JOB-006",
+        "score": 0.619,
+        "domain": "ML/AI"
+      }
+    ]
+  },
+  "X06": {
+    "status": "ok",
+    "hits": [
+      {
+        "job_id": "JOB-095",
+        "score": 0.635,
+        "domain": "Mobile App"
+      },
+      {
+        "job_id": "JOB-150",
+        "score": 0.634,
+        "domain": "UI/UX Design"
+      },
+      {
+        "job_id": "JOB-054",
+        "score": 0.633,
+        "domain": "Web Frontend"
+      },
+      {
+        "job_id": "JOB-005",
+        "score": 0.632,
+        "domain": "ML/AI"
+      },
+      {
+        "job_id": "JOB-137",
+        "score": 0.63,
+        "domain": "UI/UX Design"
+      }
+    ]
+  }
+}
