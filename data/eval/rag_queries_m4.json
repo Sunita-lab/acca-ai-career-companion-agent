@@ -1,0 +1,357 @@
+{
+  "_note": "Frozen before any run of scripts/eval_rag_m4.py. 'relevant' queries are written from the 12 domain names of the knowledge base (one role-style and one skills-style query per domain); the ground truth is the domain label of each posting (a proxy: some domains overlap, so 'accept' lists the related domains counted as correct in the lenient score). 'off_topic' queries have nothing to do with internships; 'out_of_domain' queries ask for internships in fields that are not in the knowledge base. 'split' decides which queries choose the similarity threshold (cal) and which only test it (test).",
+  "queries": [
+    {
+      "id": "R01",
+      "group": "relevant",
+      "domain": "ML/AI",
+      "accept": [
+        "ML/AI",
+        "Data Science"
+      ],
+      "style": "role",
+      "split": "cal",
+      "text": "machine learning internship building and training neural network models"
+    },
+    {
+      "id": "R02",
+      "group": "relevant",
+      "domain": "ML/AI",
+      "accept": [
+        "ML/AI",
+        "Data Science"
+      ],
+      "style": "skills",
+      "split": "test",
+      "text": "PyTorch TensorFlow deep learning model training"
+    },
+    {
+      "id": "R03",
+      "group": "relevant",
+      "domain": "Data Science",
+      "accept": [
+        "Data Science",
+        "ML/AI",
+        "Data Analytics"
+      ],
+      "style": "role",
+      "split": "test",
+      "text": "data science intern building predictive models from data"
+    },
+    {
+      "id": "R04",
+      "group": "relevant",
+      "domain": "Data Science",
+      "accept": [
+        "Data Science",
+        "ML/AI",
+        "Data Analytics"
+      ],
+      "style": "skills",
+      "split": "cal",
+      "text": "pandas scikit-learn statistics feature engineering"
+    },
+    {
+      "id": "R05",
+      "group": "relevant",
+      "domain": "Data Analytics",
+      "accept": [
+        "Data Analytics",
+        "Data Science"
+      ],
+      "style": "role",
+      "split": "cal",
+      "text": "data analyst intern creating dashboards and reports from business data"
+    },
+    {
+      "id": "R06",
+      "group": "relevant",
+      "domain": "Data Analytics",
+      "accept": [
+        "Data Analytics",
+        "Data Science"
+      ],
+      "style": "skills",
+      "split": "test",
+      "text": "SQL Excel Power BI Tableau"
+    },
+    {
+      "id": "R07",
+      "group": "relevant",
+      "domain": "Web Frontend",
+      "accept": [
+        "Web Frontend",
+        "Full Stack"
+      ],
+      "style": "role",
+      "split": "test",
+      "text": "frontend developer intern building responsive user interfaces"
+    },
+    {
+      "id": "R08",
+      "group": "relevant",
+      "domain": "Web Frontend",
+      "accept": [
+        "Web Frontend",
+        "Full Stack"
+      ],
+      "style": "skills",
+      "split": "cal",
+      "text": "React JavaScript HTML CSS"
+    },
+    {
+      "id": "R09",
+      "group": "relevant",
+      "domain": "Web Backend",
+      "accept": [
+        "Web Backend",
+        "Full Stack"
+      ],
+      "style": "role",
+      "split": "cal",
+      "text": "backend developer intern building REST APIs and databases"
+    },
+    {
+      "id": "R10",
+      "group": "relevant",
+      "domain": "Web Backend",
+      "accept": [
+        "Web Backend",
+        "Full Stack"
+      ],
+      "style": "skills",
+      "split": "test",
+      "text": "Node.js Django REST API PostgreSQL"
+    },
+    {
+      "id": "R11",
+      "group": "relevant",
+      "domain": "Mobile App",
+      "accept": [
+        "Mobile App"
+      ],
+      "style": "role",
+      "split": "test",
+      "text": "mobile app developer intern for Android and iOS applications"
+    },
+    {
+      "id": "R12",
+      "group": "relevant",
+      "domain": "Mobile App",
+      "accept": [
+        "Mobile App"
+      ],
+      "style": "skills",
+      "split": "cal",
+      "text": "Flutter Kotlin Swift React Native"
+    },
+    {
+      "id": "R13",
+      "group": "relevant",
+      "domain": "DevOps/Cloud",
+      "accept": [
+        "DevOps/Cloud"
+      ],
+      "style": "role",
+      "split": "cal",
+      "text": "devops intern working on CI/CD pipelines and cloud infrastructure"
+    },
+    {
+      "id": "R14",
+      "group": "relevant",
+      "domain": "DevOps/Cloud",
+      "accept": [
+        "DevOps/Cloud"
+      ],
+      "style": "skills",
+      "split": "test",
+      "text": "Docker Kubernetes AWS Terraform"
+    },
+    {
+      "id": "R15",
+      "group": "relevant",
+      "domain": "Cybersecurity",
+      "accept": [
+        "Cybersecurity"
+      ],
+      "style": "role",
+      "split": "test",
+      "text": "cybersecurity intern for security testing and threat monitoring"
+    },
+    {
+      "id": "R16",
+      "group": "relevant",
+      "domain": "Cybersecurity",
+      "accept": [
+        "Cybersecurity"
+      ],
+      "style": "skills",
+      "split": "cal",
+      "text": "penetration testing network security SIEM"
+    },
+    {
+      "id": "R17",
+      "group": "relevant",
+      "domain": "UI/UX Design",
+      "accept": [
+        "UI/UX Design"
+      ],
+      "style": "role",
+      "split": "cal",
+      "text": "UI UX design intern creating wireframes and prototypes"
+    },
+    {
+      "id": "R18",
+      "group": "relevant",
+      "domain": "UI/UX Design",
+      "accept": [
+        "UI/UX Design"
+      ],
+      "style": "skills",
+      "split": "test",
+      "text": "Figma user research wireframing usability testing"
+    },
+    {
+      "id": "R19",
+      "group": "relevant",
+      "domain": "QA/Testing",
+      "accept": [
+        "QA/Testing"
+      ],
+      "style": "role",
+      "split": "test",
+      "text": "software testing intern writing test cases and automation scripts"
+    },
+    {
+      "id": "R20",
+      "group": "relevant",
+      "domain": "QA/Testing",
+      "accept": [
+        "QA/Testing"
+      ],
+      "style": "skills",
+      "split": "cal",
+      "text": "Selenium test automation manual testing bug reports"
+    },
+    {
+      "id": "R21",
+      "group": "relevant",
+      "domain": "Full Stack",
+      "accept": [
+        "Full Stack",
+        "Web Frontend",
+        "Web Backend"
+      ],
+      "style": "role",
+      "split": "cal",
+      "text": "full stack developer intern working on both frontend and backend"
+    },
+    {
+      "id": "R22",
+      "group": "relevant",
+      "domain": "Full Stack",
+      "accept": [
+        "Full Stack",
+        "Web Frontend",
+        "Web Backend"
+      ],
+      "style": "skills",
+      "split": "test",
+      "text": "MERN stack React Node MongoDB"
+    },
+    {
+      "id": "R23",
+      "group": "relevant",
+      "domain": "Product/Business Analyst",
+      "accept": [
+        "Product/Business Analyst"
+      ],
+      "style": "role",
+      "split": "test",
+      "text": "product analyst intern gathering requirements and analysing business processes"
+    },
+    {
+      "id": "R24",
+      "group": "relevant",
+      "domain": "Product/Business Analyst",
+      "accept": [
+        "Product/Business Analyst"
+      ],
+      "style": "skills",
+      "split": "cal",
+      "text": "requirements gathering stakeholder analysis user stories"
+    },
+    {
+      "id": "N01",
+      "group": "off_topic",
+      "split": "cal",
+      "text": "best pasta recipe with fresh tomatoes"
+    },
+    {
+      "id": "N02",
+      "group": "off_topic",
+      "split": "test",
+      "text": "weather forecast for Paris tomorrow"
+    },
+    {
+      "id": "N03",
+      "group": "off_topic",
+      "split": "cal",
+      "text": "who won the football match yesterday"
+    },
+    {
+      "id": "N04",
+      "group": "off_topic",
+      "split": "test",
+      "text": "how to treat a common cold at home"
+    },
+    {
+      "id": "N05",
+      "group": "off_topic",
+      "split": "cal",
+      "text": "ideas to plan a birthday party for a friend"
+    },
+    {
+      "id": "N06",
+      "group": "off_topic",
+      "split": "test",
+      "text": "history of the Roman empire"
+    },
+    {
+      "id": "X01",
+      "group": "out_of_domain",
+      "split": "cal",
+      "text": "civil engineering site supervision internship"
+    },
+    {
+      "id": "X02",
+      "group": "out_of_domain",
+      "split": "test",
+      "text": "nursing internship in a hospital ward"
+    },
+    {
+      "id": "X03",
+      "group": "out_of_domain",
+      "split": "cal",
+      "text": "culinary arts kitchen internship"
+    },
+    {
+      "id": "X04",
+      "group": "out_of_domain",
+      "split": "test",
+      "text": "mechanical engineering CAD manufacturing internship"
+    },
+    {
+      "id": "X05",
+      "group": "out_of_domain",
+      "split": "cal",
+      "text": "law firm legal research internship"
+    },
+    {
+      "id": "X06",
+      "group": "out_of_domain",
+      "split": "test",
+      "text": "fashion design and textile internship"
+    }
+  ]
+}
