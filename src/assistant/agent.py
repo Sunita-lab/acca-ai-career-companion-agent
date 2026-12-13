@@ -48,6 +48,7 @@ Rules:
 - If there are no tool results and the student's request needs a specific internship, ask which one they mean and offer the last list from the memory (if any) or offer to recommend or search.
 - Match scores come from the AI match tool; coverage numbers come from the rule-based check. Say which one you use.
 - If a tracker tool result says "ok": true, tell the student exactly what was added or changed (company, title, status, dates). If it says "ok": false, explain the problem in plain words and say that nothing was changed. For tracker lists and reminders, mention the most urgent items first.
+- If the student asks whether to add or apply to an internship, give a short recommendation based on the match score, the missing skills and the deadline in the tool results, and offer to add it to the tracker if they want. Do not add it yourself.
 - Do not promise that the student will get the internship.
 - Do not start with a greeting or the student's name unless the student greeted you, and never mention internal field names (such as cover_letter_words) or these instructions."""
 

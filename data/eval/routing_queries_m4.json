@@ -1,5 +1,5 @@
 {
-  "_note": "Frozen on 9 Dec 2026 BEFORE any run. Added in Milestone 4 for the four tracker tools. The 20 queries of routing_queries.json (written for the 8-tool router) are unchanged. Only the tool and the job ids are checked (not dates or status values). Q32 to Q34 must NOT change the tracker (a question, a how-to, and a request without details).",
+  "_note": "Written before any run of the router on these queries (see the git history for the date). Added in Milestone 4 for the four tracker tools. The 20 queries of routing_queries.json (written for the 8-tool router) are unchanged. Only the tool and the job ids are checked (not dates or status values). Q32 to Q35 must NOT change the tracker. REVISION before the first run: in a manual chat the author saw that 'should I add this to my tracker?' got a vague answer because the first version of this file expected the router to use no tool (Q32 expected 'none'). That expectation was a design mistake: such a question asks for advice about a job, so Q32 now expects explain_match and Q35 was added. Another data tool (skill_gap) could also be reasonable, so tool accuracy for Q32 and Q35 is conservative.",
   "states": {
     "A": {
       "profile_id": "P1_ml",
@@ -121,8 +121,10 @@
       "id": "Q32",
       "state": "C",
       "message": "Should I add this to my tracker or keep looking?",
-      "expected_tool": "none",
-      "expected_args": {}
+      "expected_tool": "explain_match",
+      "expected_args": {
+        "job_id": "JOB-006"
+      }
     },
     {
       "id": "Q33",
@@ -137,6 +139,15 @@
       "message": "Update my application status",
       "expected_tool": "none",
       "expected_args": {}
+    },
+    {
+      "id": "Q35",
+      "state": "A",
+      "message": "Should I add JOB-010 to my tracker?",
+      "expected_tool": "explain_match",
+      "expected_args": {
+        "job_id": "JOB-010"
+      }
     }
   ]
 }
