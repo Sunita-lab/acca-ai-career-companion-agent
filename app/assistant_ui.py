@@ -62,6 +62,9 @@ def render_result(result: dict) -> None:
         st.markdown("\n".join(_job_line(r) for r in d["internships"]) or "No internships found.")
         if d.get("how"):
             st.caption(d["how"])
+        if d.get("weak_match"):
+            st.caption("Weak match: the best result is below the search's confidence level, so these are only "
+                       "the closest postings.")
     elif tool == "compare_jobs":
         lines = []
         for r in d["comparison"]:

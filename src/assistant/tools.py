@@ -61,6 +61,10 @@ TRACKER_ARGS = {   # which arguments each tracker tool accepts (others are ignor
     "upcoming_reminders": set(),
 }
 MAX_LIST_ROWS = 10
+# Confidence level of the free-text search: below this top-1 cosine similarity the results are flagged as a weak
+# match. Chosen on 18 calibration queries of the RAG test (scripts/eval_rag_m4.py); on 18 other queries it kept 11 of
+# 12 relevant queries and flagged all 6 off-topic and out-of-domain ones. A small experiment, not a guarantee.
+WEAK_MATCH_SCORE = 0.652
 
 
 def _norm_id(x) -> str:
@@ -283,6 +287,11 @@ def run_tool(name: str, args: dict, session: Session) -> dict:
             rows.append({**_brief(j), "required_skills": j.get("required_skills", [])[:6], "search_score": h.get("score")})
         session.last_job_ids = [r["job_id"] for r in rows]
         data = {"query": args["query"], "internships": rows}
+        if max((h.get("score") or 0 for h in hits), default=0) < WEAK_MATCH_SCORE:
+            data["weak_match"] = True
+            data["note"] = ("Weak match: even the best result is below the confidence level of the search, so the "
+                            "knowledge base probably has no good match for this request. The closest postings are "
+                            "listed only as a suggestion.")
     elif name == "compare_jobs":
         rows = [_coverage_row(session, session.jobs[i]) for i in args["job_ids"]]
         session.last_job_ids = list(args["job_ids"])
