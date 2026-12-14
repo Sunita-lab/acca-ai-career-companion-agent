@@ -1,0 +1,392 @@
+{
+  "Q01": {
+    "status": "ok",
+    "tool": "recommend_internships",
+    "args": {
+      "k": 5
+    },
+    "reason": "The student is asking which internships suit them based on their profile.",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": []
+  },
+  "Q02": {
+    "status": "ok",
+    "tool": "search_internships",
+    "args": {
+      "query": "data analytics",
+      "k": 5
+    },
+    "reason": "The student is searching for internships in data analytics.",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": []
+  },
+  "Q03": {
+    "status": "ok",
+    "tool": "search_internships",
+    "args": {
+      "query": "remote machine learning",
+      "k": 5
+    },
+    "reason": "The student is asking for remote machine learning internships.",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": []
+  },
+  "Q04": {
+    "status": "ok",
+    "tool": "job_details",
+    "args": {
+      "job_id": "JOB-022"
+    },
+    "reason": "The student is asking for the requirements of JOB-022.",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": []
+  },
+  "Q05": {
+    "status": "ok",
+    "tool": "skill_gap",
+    "args": {
+      "job_id": "JOB-010"
+    },
+    "reason": "The student is asking about the missing skills for JOB-010.",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": []
+  },
+  "Q06": {
+    "status": "ok",
+    "tool": "recommend_internships",
+    "args": {
+      "k": 5
+    },
+    "reason": "I will recommend internships that fit the student's skills in Python, PyTorch, and Machine Learning.",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": []
+  },
+  "Q07": {
+    "status": "ok",
+    "tool": "none",
+    "args": {},
+    "reason": "No specific job has been selected in memory or referenced in the message, so I need to ask the student which job they are referring to.",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": []
+  },
+  "Q08": {
+    "status": "ok",
+    "tool": "none",
+    "args": {},
+    "reason": "Please specify which internship you are preparing for so I can provide the appropriate interview preparation plan.",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": []
+  },
+  "Q09": {
+    "status": "ok",
+    "tool": "explain_match",
+    "args": {
+      "job_id": "JOB-006"
+    },
+    "reason": "The student is asking why the second job from the last list is a good match.",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": []
+  },
+  "Q10": {
+    "status": "ok",
+    "tool": "compare_jobs",
+    "args": {
+      "job_ids": [
+        "JOB-022",
+        "JOB-006"
+      ]
+    },
+    "reason": "The student wants to compare the first two jobs from the recent list.",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": []
+  },
+  "Q11": {
+    "status": "ok",
+    "tool": "compare_jobs",
+    "args": {
+      "job_ids": [
+        "JOB-022",
+        "JOB-006",
+        "JOB-010"
+      ]
+    },
+    "reason": "The student wants a side-by-side comparison of all three internships from the last shown list.",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": []
+  },
+  "Q12": {
+    "status": "ok",
+    "tool": "job_details",
+    "args": {
+      "job_id": "JOB-010"
+    },
+    "reason": "The student is asking about the daily responsibilities of the third internship from the last list shown, which is JOB-010.",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": []
+  },
+  "Q13": {
+    "status": "ok",
+    "tool": "tailor_application",
+    "args": {
+      "job_id": "JOB-022"
+    },
+    "reason": "The student wants a cover letter for the first job from the last list shown.",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": []
+  },
+  "Q14": {
+    "status": "ok",
+    "tool": "skill_gap",
+    "args": {
+      "job_id": "JOB-006"
+    },
+    "reason": "The student wants to know what to learn to improve their chances for the currently selected Deep Learning Research Intern position (JOB-006).",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": []
+  },
+  "Q15": {
+    "status": "ok",
+    "tool": "interview_prep",
+    "args": {
+      "job_id": "JOB-006"
+    },
+    "reason": "The student requested interview questions for the currently selected job JOB-006.",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": []
+  },
+  "Q16": {
+    "status": "ok",
+    "tool": "tailor_application",
+    "args": {
+      "job_id": "JOB-006"
+    },
+    "reason": "Tailoring the application for the selected Deep Learning Research Intern position at NeuraPulse AI.",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": []
+  },
+  "Q17": {
+    "status": "ok",
+    "tool": "job_details",
+    "args": {
+      "job_id": "JOB-006"
+    },
+    "reason": "The student is asking for the stipend and location of the currently selected job (JOB-006).",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": []
+  },
+  "Q18": {
+    "status": "ok",
+    "tool": "explain_match",
+    "args": {
+      "job_id": "JOB-006"
+    },
+    "reason": "The student is asking how well they fit the currently selected role, so explain_match is used to provide the match score and reasoning.",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": []
+  },
+  "Q19": {
+    "status": "ok",
+    "tool": "none",
+    "args": {},
+    "reason": "The student is just expressing gratitude, so no tool is needed.",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": []
+  },
+  "Q20": {
+    "status": "ok",
+    "tool": "compare_jobs",
+    "args": {
+      "job_ids": [
+        "JOB-022",
+        "JOB-006"
+      ]
+    },
+    "reason": "The student is comparing the first job in the list (JOB-022) with the selected job (JOB-006).",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": []
+  },
+  "Q21": {
+    "status": "ok",
+    "tool": "track_internship",
+    "args": {
+      "job_id": "JOB-022"
+    },
+    "reason": "The student wants to add JOB-022 to their tracker.",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": []
+  },
+  "Q22": {
+    "status": "ok",
+    "tool": "list_applications",
+    "args": {},
+    "reason": "The student requested to see their applications.",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": []
+  },
+  "Q23": {
+    "status": "ok",
+    "tool": "upcoming_reminders",
+    "args": {},
+    "reason": "The student is asking for their upcoming deadlines.",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": []
+  },
+  "Q24": {
+    "status": "ok",
+    "tool": "list_applications",
+    "args": {
+      "active_only": true
+    },
+    "reason": "The student is asking to see which of their applications are still pending.",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": []
+  },
+  "Q25": {
+    "status": "ok",
+    "tool": "track_internship",
+    "args": {
+      "job_id": "JOB-006",
+      "status": "Saved"
+    },
+    "reason": "The student wants to save the second internship from the last list to their tracker.",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": []
+  },
+  "Q26": {
+    "status": "ok",
+    "tool": "list_applications",
+    "args": {},
+    "reason": "The student is asking about the status of an application in their tracker.",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": []
+  },
+  "Q27": {
+    "status": "ok",
+    "tool": "update_application",
+    "args": {
+      "job_id": "JOB-006",
+      "status": "Applied",
+      "applied_date": "2026-12-13"
+    },
+    "reason": "The student stated they applied to the selected job today, so its application status should be updated to Applied with today's date.",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": []
+  },
+  "Q28": {
+    "status": "ok",
+    "tool": "update_application",
+    "args": {
+      "job_id": "JOB-006",
+      "note": "the recruiter will call next week"
+    },
+    "reason": "Adding a note to the currently selected job in the application tracker.",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": []
+  },
+  "Q29": {
+    "status": "ok",
+    "tool": "update_application",
+    "args": {
+      "job_id": "JOB-006",
+      "status": "Interview scheduled",
+      "interview_status": "Scheduled",
+      "interview_date": "2026-12-15"
+    },
+    "reason": "The student has an interview scheduled for the selected job on December 15, 2026.",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": []
+  },
+  "Q30": {
+    "status": "ok",
+    "tool": "update_application",
+    "args": {
+      "job_id": "JOB-022",
+      "status": "Rejected"
+    },
+    "reason": "The student wants to update the status of JOB-022 to rejected in their tracker.",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": []
+  },
+  "Q31": {
+    "status": "ok",
+    "tool": "track_internship",
+    "args": {
+      "job_id": "JOB-006",
+      "status": "Planning to apply"
+    },
+    "reason": "The student wants to save the currently selected job to their tracker with the status 'Planning to apply'.",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": []
+  },
+  "Q32": {
+    "status": "ok",
+    "tool": "explain_match",
+    "args": {
+      "job_id": "JOB-006"
+    },
+    "reason": "Evaluating how well the selected job fits the student will help them decide whether to add it to their tracker or keep looking.",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": []
+  },
+  "Q33": {
+    "status": "ok",
+    "tool": "none",
+    "args": {},
+    "reason": "The student is asking a general question about how the tracker feature works, which does not require calling any tool.",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": []
+  },
+  "Q34": {
+    "status": "ok",
+    "tool": "none",
+    "args": {},
+    "reason": "The student wants to update their application status, but no specific job is selected and no details about which application or status change are provided.",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": []
+  },
+  "Q35": {
+    "status": "ok",
+    "tool": "explain_match",
+    "args": {
+      "job_id": "JOB-010"
+    },
+    "reason": "Evaluating whether JOB-010 is a good match for the student's skills before they decide to add it to their tracker.",
+    "attempts": 1,
+    "first_attempt_failed": false,
+    "first_attempt_problems": []
+  }
+}

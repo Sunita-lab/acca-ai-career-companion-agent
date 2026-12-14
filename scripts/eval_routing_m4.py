@@ -4,7 +4,7 @@ Run: python -m scripts.eval_routing_m4
 
 Queries (all frozen before any run of this script):
   - the 20 queries of data/eval/routing_queries.json (written in M3 for the 8-tool router, unchanged)
-  - the 14 queries of data/eval/routing_queries_m4.json (written for the 4 tracker tools)
+  - the queries of data/eval/routing_queries_m4.json (written for the 4 tracker tools; 15 of them, Q21 to Q35)
 Metrics, same rules as scripts/eval_routing.py (that script and its M3 results file stay untouched):
   1. tool accuracy: the first tool (or 'none') equals the expected tool (dry run: tools are NOT executed)
   2. full accuracy: tool accuracy AND the expected job id(s) in the arguments
@@ -12,13 +12,13 @@ Metrics, same rules as scripts/eval_routing.py (that script and its M3 results f
   4. keyword baseline (src/assistant/baseline_router.py) scored with the same rules
   5. safety check: among queries whose expected tool does NOT change the tracker, how many times the
      router chose track_internship or update_application anyway
-Scores are shown for the 20 old queries, the 14 new queries and all 34 together. The 20 old numbers
+Scores are shown for the 20 old queries, the 15 new queries and all 35 together. The 20 old numbers
 now refer to the 12-tool router and the changed router prompt; the M3 numbers (20/20) refer to the
-8-tool router. Only 14 new queries, written by the developer, one profile, three memory states:
+8-tool router. Only 15 new queries, written by the developer, one profile, three memory states:
 treat the numbers as a small experiment. Dates and status values in the arguments are not checked.
 
 Results go to data/eval/routing_results_m4.json. Resume-safe: saved after every query; queries that
-failed only because of LLM/infrastructure errors are retried; metrics only when all 34 are complete.
+failed only because of LLM/infrastructure errors are retried; metrics only when all 35 are complete.
 """
 import json
 from pathlib import Path
@@ -60,7 +60,8 @@ def summarise(states, old_q, new_q, profile, jobs, results) -> None:
     base_got = {q["id"]: baseline_route(q["message"], base.build_session(states[q["state"]], profile, jobs))
                 for q in queries}
     print(f"\n=== Routing results with the 12-tool router ({len(queries)} queries) ===")
-    for title, subset in (("20 original queries", old_q), ("14 tracker queries", new_q), ("all 34 queries", queries)):
+    for title, subset in ((f"{len(old_q)} original queries", old_q), (f"{len(new_q)} tracker queries", new_q),
+                          (f"all {len(queries)} queries", queries)):
         n = len(subset)
         base.print_score(f"LLM router, {title}", n, base.score(subset, llm_got))
         base.print_score(f"Keyword baseline, {title}", n, base.score(subset, base_got))
