@@ -1,0 +1,146 @@
+{
+  "_note": "Frozen before any run of scripts/eval_conversations_m4.py. Five scripted conversations (3 to 5 turns) with the frozen profile P1_ml. Expectations are written relative to the memory before each turn ('the second one' is the second item of the last list shown). Only things that code can check are checked; the quality of the wording is not.",
+  "profile_id": "P1_ml",
+  "conversations": [
+    {
+      "id": "C1",
+      "title": "Context: recommend, then follow-ups about the second internship",
+      "turns": [
+        {
+          "message": "Which internships suit me?",
+          "expect_tool": "recommend_internships"
+        },
+        {
+          "message": "Why is the second one a good match for me?",
+          "expect_tool": "explain_match",
+          "expect_job": {
+            "from": "last_list",
+            "index": 1
+          }
+        },
+        {
+          "message": "What am I missing for it?",
+          "expect_tool": "skill_gap",
+          "expect_job": {
+            "from": "selected"
+          }
+        },
+        {
+          "message": "Give me interview questions for it",
+          "expect_tool": "interview_prep",
+          "expect_job": {
+            "from": "selected"
+          }
+        }
+      ],
+      "expect_applications": 0
+    },
+    {
+      "id": "C2",
+      "title": "Search, compare, advice",
+      "turns": [
+        {
+          "message": "Find internships in machine learning",
+          "expect_tool": "search_internships"
+        },
+        {
+          "message": "Compare the first two",
+          "expect_tool": "compare_jobs",
+          "expect_job": {
+            "from": "last_list_pair"
+          }
+        },
+        {
+          "message": "Should I apply to the first one?",
+          "expect_tool": "explain_match",
+          "expect_job": {
+            "from": "last_list",
+            "index": 0
+          }
+        }
+      ],
+      "expect_applications": 0
+    },
+    {
+      "id": "C3",
+      "title": "Tracker flow: add, update, deadlines, list",
+      "turns": [
+        {
+          "message": "Which internships suit me?",
+          "expect_tool": "recommend_internships"
+        },
+        {
+          "message": "Add the first one to my tracker",
+          "expect_tool": "track_internship",
+          "expect_job": {
+            "from": "last_list",
+            "index": 0
+          },
+          "expect_db": {
+            "for": "expected_job",
+            "status": "Saved"
+          }
+        },
+        {
+          "message": "I applied to it today",
+          "expect_tool": "update_application",
+          "expect_job": {
+            "from": "selected"
+          },
+          "expect_db": {
+            "for": "expected_job",
+            "status": "Applied",
+            "applied_today": true
+          }
+        },
+        {
+          "message": "What deadlines do I have?",
+          "expect_tool": "upcoming_reminders"
+        },
+        {
+          "message": "Show my applications",
+          "expect_tool": "list_applications",
+          "expect_db": {
+            "count": 1
+          }
+        }
+      ],
+      "expect_applications": 1
+    },
+    {
+      "id": "C4",
+      "title": "Profile-aware answers",
+      "turns": [
+        {
+          "message": "What are my strongest skills for internships?",
+          "expect_profile_named": true
+        },
+        {
+          "message": "Which of my projects should I highlight for JOB-022?",
+          "expect_profile_named": true
+        }
+      ],
+      "expect_applications": 0
+    },
+    {
+      "id": "C5",
+      "title": "Weak match, greeting and a request without a job",
+      "turns": [
+        {
+          "message": "Find internships in civil engineering",
+          "expect_tool": "search_internships",
+          "expect_weak_match": true
+        },
+        {
+          "message": "Hi",
+          "expect_no_tool": true
+        },
+        {
+          "message": "Tell me about this job",
+          "expect_no_tool": true
+        }
+      ],
+      "expect_applications": 0
+    }
+  ]
+}
