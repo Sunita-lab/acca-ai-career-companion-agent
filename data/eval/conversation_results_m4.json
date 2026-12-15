@@ -1,0 +1,517 @@
+{
+  "C1": {
+    "status": "ok",
+    "title": "Context: recommend, then follow-ups about the second internship",
+    "student_id": 1,
+    "turns": [
+      {
+        "message": "Which internships suit me?",
+        "answer": "Based on your profile, here are the top internships that suit you from our knowledge base, ranked by required-skill coverage. \n\nJOB-027 (AI Model Optimization Intern at VoxelSoft Technologies) provides full required-skill coverage with a stipend of INR 25,000/month. \n\nJOB-017 (Machine Learning Intern at Aether Minds AI) and JOB-022 (Deep Learning Research Intern at Synapse Neural Systems) both offer 75% required-skill coverage and a stipend of INR 25,000/month. \n\nWe also have JOB-011 (Applied Machine Learning Intern at Kinetix AI) and JOB-010 (Recommendation Systems Intern at Algorhythm Labs), each with 50% required-skill coverage. \n\nThese rankings are based on rule-based coverage checks. Let me know if you would like more details on any of these positions!",
+        "seconds": 35.1,
+        "tools": [
+          {
+            "tool": "recommend_internships",
+            "args": {
+              "k": 5
+            }
+          }
+        ],
+        "problems": [],
+        "before": {
+          "last": [],
+          "selected": null
+        },
+        "checks": {
+          "tool": true,
+          "guard": true,
+          "no_error": true
+        },
+        "passed": true
+      },
+      {
+        "message": "Why is the second one a good match for me?",
+        "answer": "JOB-017 (Machine Learning Intern at Aether Minds AI) is a good match because the AI match tool gives it a score of 68. You match 3 out of 4 required skills, including Python, scikit-learn, and NumPy, and you have the preferred skill PyTorch. You also meet the B.Tech education requirement and have relevant project experience in NLP and Deep Learning. Although you are missing TensorFlow and Docker, your overall skill set and projects make this a strong option for you.",
+        "seconds": 14.1,
+        "tools": [
+          {
+            "tool": "explain_match",
+            "args": {
+              "job_id": "JOB-017"
+            }
+          }
+        ],
+        "problems": [],
+        "before": {
+          "last": [
+            "JOB-027",
+            "JOB-017",
+            "JOB-022",
+            "JOB-011",
+            "JOB-010"
+          ],
+          "selected": null
+        },
+        "checks": {
+          "tool": true,
+          "job": true,
+          "guard": true,
+          "no_error": true
+        },
+        "passed": true
+      },
+      {
+        "message": "What am I missing for it?",
+        "answer": "To bridge the gap for JOB-017 (Machine Learning Intern at Aether Minds AI), you are missing TensorFlow, which is a required skill. You are also missing Docker, which is a preferred skill. According to the skill gap tool, you can learn TensorFlow by studying its tensors and Keras API, and you can practice by recreating your Image Classifier project in TensorFlow. For Docker, you can learn containerization and containerize your Sentiment Classifier project. Learning these two will help you cover all the required and preferred qualifications.",
+        "seconds": 14.1,
+        "tools": [
+          {
+            "tool": "skill_gap",
+            "args": {
+              "job_id": "JOB-017"
+            }
+          }
+        ],
+        "problems": [],
+        "before": {
+          "last": [
+            "JOB-027",
+            "JOB-017",
+            "JOB-022",
+            "JOB-011",
+            "JOB-010"
+          ],
+          "selected": "JOB-017"
+        },
+        "checks": {
+          "tool": true,
+          "job": true,
+          "guard": true,
+          "no_error": true
+        },
+        "passed": true
+      },
+      {
+        "message": "Give me interview questions for it",
+        "answer": "For JOB-017 (Machine Learning Intern at Aether Minds AI), interview questions and a revision plan are shown below your answer. The tool generated 11 interview questions along with a strategy that suggests reviewing TensorFlow, Docker, PyTorch, and NumPy. It also recommends preparing walkthroughs for your Sentiment Classifier and Image Classifier projects to demonstrate your hands-on machine learning experience.",
+        "seconds": 17.8,
+        "tools": [
+          {
+            "tool": "interview_prep",
+            "args": {
+              "job_id": "JOB-017"
+            }
+          }
+        ],
+        "problems": [],
+        "before": {
+          "last": [
+            "JOB-027",
+            "JOB-017",
+            "JOB-022",
+            "JOB-011",
+            "JOB-010"
+          ],
+          "selected": "JOB-017"
+        },
+        "checks": {
+          "tool": true,
+          "job": true,
+          "guard": true,
+          "no_error": true
+        },
+        "passed": true
+      }
+    ],
+    "applications_expected": 0,
+    "applications_found": 0,
+    "no_unintended_writes": true
+  },
+  "C2": {
+    "status": "ok",
+    "title": "Search, compare, advice",
+    "student_id": 2,
+    "turns": [
+      {
+        "message": "Find internships in machine learning",
+        "answer": "Here are the machine learning internships found for you based on your request. JOB-017 (Machine Learning Intern) at Aether Minds AI offers a stipend of INR 25,000/month in Hyderabad. JOB-010 (Recommendation Systems Intern) is available at Algorhythm Labs in Chennai. You can also look into JOB-004 (AI Analytics Intern) at Zenith Insights, JOB-011 (Applied Machine Learning Intern) at Kinetix AI, and JOB-003 (Machine Learning Operations Intern) at DataVortex Solutions. These match scores come from the AI match tool. Let me know if you would like more details on any of these postings!",
+        "seconds": 27.0,
+        "tools": [
+          {
+            "tool": "search_internships",
+            "args": {
+              "query": "machine learning",
+              "k": 5
+            }
+          }
+        ],
+        "problems": [],
+        "before": {
+          "last": [],
+          "selected": null
+        },
+        "checks": {
+          "tool": true,
+          "guard": true,
+          "no_error": true
+        },
+        "passed": true
+      },
+      {
+        "message": "Compare the first two",
+        "answer": "Here is a comparison of the first two internships from your recent list. JOB-017 (Machine Learning Intern) at Aether Minds AI offers a stipend of INR 25,000/month for six months in Hyderabad, with a required coverage of 0.75 and a preferred coverage of 0.5 based on the rule-based check. It is missing the required skill TensorFlow and preferred skill Docker. On the other hand, JOB-010 (Recommendation Systems Intern) at Algorhythm Labs offers INR 20,000/month for five months in Chennai. It has a required coverage of 0.5 and preferred coverage of 0.33, while missing the required skills Pandas and SQL, and preferred skills Apache Spark and Neo4j.",
+        "seconds": 10.0,
+        "tools": [
+          {
+            "tool": "compare_jobs",
+            "args": {
+              "job_ids": [
+                "JOB-017",
+                "JOB-010"
+              ]
+            }
+          }
+        ],
+        "problems": [],
+        "before": {
+          "last": [
+            "JOB-017",
+            "JOB-010",
+            "JOB-004",
+            "JOB-011",
+            "JOB-003"
+          ],
+          "selected": null
+        },
+        "checks": {
+          "tool": true,
+          "job": true,
+          "guard": true,
+          "no_error": true
+        },
+        "passed": true
+      },
+      {
+        "message": "Should I apply to the first one?",
+        "answer": "You should consider applying to JOB-017 (Machine Learning Intern) at Aether Minds AI. Based on the AI match tool, it has a match score of 68. You have matching skills including Python, Scikit-Learn, NumPy, and PyTorch, although you are missing TensorFlow and Docker. Your B.Tech CSE degree and ML projects also provide relevant hands-on experience. I cannot promise that you will get the internship, but I can add it to your tracker if you want.",
+        "seconds": 5.7,
+        "tools": [
+          {
+            "tool": "explain_match",
+            "args": {
+              "job_id": "JOB-017"
+            }
+          }
+        ],
+        "problems": [],
+        "before": {
+          "last": [
+            "JOB-017",
+            "JOB-010"
+          ],
+          "selected": null
+        },
+        "checks": {
+          "tool": true,
+          "job": true,
+          "guard": true,
+          "no_error": true
+        },
+        "passed": true
+      }
+    ],
+    "applications_expected": 0,
+    "applications_found": 0,
+    "no_unintended_writes": true
+  },
+  "C3": {
+    "status": "ok",
+    "title": "Tracker flow: add, update, deadlines, list",
+    "student_id": 3,
+    "turns": [
+      {
+        "message": "Which internships suit me?",
+        "answer": "Based on your profile, here are the top internships that suit you, ranked using rule-based required-skill coverage. \n\nJOB-027 (AI Model Optimization Intern) at VoxelSoft Technologies has full required skill coverage, though it requires missing preferred skills like ONNX, TensorRT, and C++. JOB-017 (Machine Learning Intern) at Aether Minds AI has high skill coverage with TensorFlow missing. JOB-022 (Deep Learning Research Intern) at Synapse Neural Systems is another option with a missing required skill in Linear Algebra. JOB-011 (Applied Machine Learning Intern) at Kinetix AI and JOB-010 (Recommendation Systems Intern) at Algorhythm Labs are also available, though they require Pandas and SQL which are currently not in your profile.",
+        "seconds": 26.9,
+        "tools": [
+          {
+            "tool": "recommend_internships",
+            "args": {
+              "k": 5
+            }
+          }
+        ],
+        "problems": [],
+        "before": {
+          "last": [],
+          "selected": null
+        },
+        "checks": {
+          "tool": true,
+          "guard": true,
+          "no_error": true
+        },
+        "passed": true
+      },
+      {
+        "message": "Add the first one to my tracker",
+        "answer": "I have added JOB-027 (AI Model Optimization Intern) at VoxelSoft Technologies to your tracker. The application status is currently set to Saved, with the interview status as Not scheduled. No applied date, deadline, or interview date is listed.",
+        "seconds": 4.1,
+        "tools": [
+          {
+            "tool": "track_internship",
+            "args": {
+              "job_id": "JOB-027"
+            }
+          }
+        ],
+        "problems": [],
+        "before": {
+          "last": [
+            "JOB-027",
+            "JOB-017",
+            "JOB-022",
+            "JOB-011",
+            "JOB-010"
+          ],
+          "selected": null
+        },
+        "checks": {
+          "tool": true,
+          "job": true,
+          "guard": true,
+          "no_error": true,
+          "db": true
+        },
+        "passed": true
+      },
+      {
+        "message": "I applied to it today",
+        "answer": "I have updated your application status for JOB-027 (AI Model Optimization Intern) at VoxelSoft Technologies to Applied. The applied date is now set to 2026-12-15. Your interview status remains Not scheduled.",
+        "seconds": 5.5,
+        "tools": [
+          {
+            "tool": "update_application",
+            "args": {
+              "job_id": "JOB-027",
+              "status": "Applied",
+              "applied_date": "2026-12-15"
+            }
+          }
+        ],
+        "problems": [],
+        "before": {
+          "last": [
+            "JOB-027",
+            "JOB-017",
+            "JOB-022",
+            "JOB-011",
+            "JOB-010"
+          ],
+          "selected": "JOB-027"
+        },
+        "checks": {
+          "tool": true,
+          "job": true,
+          "guard": true,
+          "no_error": true,
+          "db": true
+        },
+        "passed": true
+      },
+      {
+        "message": "What deadlines do I have?",
+        "answer": "You currently have no upcoming deadlines listed in your tracker. Your dashboard shows a total of 1 active application, which is JOB-027 (AI Model Optimization Intern) at VoxelSoft Technologies. There are no deadlines or interviews scheduled at this time. Let me know if you would like to check other internships from your recent list!",
+        "seconds": 4.3,
+        "tools": [
+          {
+            "tool": "upcoming_reminders",
+            "args": {}
+          }
+        ],
+        "problems": [],
+        "before": {
+          "last": [
+            "JOB-027",
+            "JOB-017",
+            "JOB-022",
+            "JOB-011",
+            "JOB-010"
+          ],
+          "selected": "JOB-027"
+        },
+        "checks": {
+          "tool": true,
+          "guard": true,
+          "no_error": true
+        },
+        "passed": true
+      },
+      {
+        "message": "Show my applications",
+        "answer": "You currently have 1 application in your tracker. It is JOB-027, AI Model Optimization Intern at VoxelSoft Technologies. The application status is Applied, and the applied date is 2026-12-15. There are no deadlines or interviews currently scheduled for this application. Let me know if you would like to track any other positions!",
+        "seconds": 6.7,
+        "tools": [
+          {
+            "tool": "list_applications",
+            "args": {}
+          }
+        ],
+        "problems": [],
+        "before": {
+          "last": [
+            "JOB-027",
+            "JOB-017",
+            "JOB-022",
+            "JOB-011",
+            "JOB-010"
+          ],
+          "selected": "JOB-027"
+        },
+        "checks": {
+          "tool": true,
+          "guard": true,
+          "no_error": true,
+          "db": true
+        },
+        "passed": true
+      }
+    ],
+    "applications_expected": 1,
+    "applications_found": 1,
+    "no_unintended_writes": true
+  },
+  "C4": {
+    "status": "ok",
+    "title": "Profile-aware answers",
+    "student_id": 4,
+    "turns": [
+      {
+        "message": "What are my strongest skills for internships?",
+        "answer": "Based on your memory, your strongest skills for engineering internships are Python, PyTorch, scikit-learn, NumPy, Deep Learning, and NLP. You have applied these skills in projects like your Sentiment Classifier and Image Classifier. These technical strengths position you well for machine learning and related roles.",
+        "seconds": 7.9,
+        "tools": [],
+        "problems": [],
+        "before": {
+          "last": [],
+          "selected": null
+        },
+        "checks": {
+          "guard": true,
+          "no_error": true,
+          "profile": true
+        },
+        "passed": true
+      },
+      {
+        "message": "Which of my projects should I highlight for JOB-022?",
+        "answer": "For JOB-022, which is the Deep Learning Research Intern position at Synapse Neural Systems, you should highlight both your Sentiment Classifier and Image Classifier projects. These projects showcase your strong background in deep learning, Python, and NumPy, which are key areas for this role. A tailored resume and a cover letter were generated and are shown below your answer. These documents highlight your specific machine learning projects and technical skills to match the requirements for JOB-022.",
+        "seconds": 12.4,
+        "tools": [
+          {
+            "tool": "tailor_application",
+            "args": {
+              "job_id": "JOB-022"
+            }
+          }
+        ],
+        "problems": [],
+        "before": {
+          "last": [],
+          "selected": null
+        },
+        "checks": {
+          "guard": true,
+          "no_error": true,
+          "profile": true
+        },
+        "passed": true
+      }
+    ],
+    "applications_expected": 0,
+    "applications_found": 0,
+    "no_unintended_writes": true
+  },
+  "C5": {
+    "status": "ok",
+    "title": "Weak match, greeting and a request without a job",
+    "student_id": 5,
+    "turns": [
+      {
+        "message": "Find internships in civil engineering",
+        "answer": "The knowledge base probably has no good match for your request, but here are the closest postings as a suggestion. \nThe AI match tool gave these results:\n1. JOB-117 (CI/CD Pipeline Intern) at DevStream Technologies in Pune.\n2. JOB-112 (Infrastructure Automation Intern) at ByteVortex Systems in Pune.\n3. JOB-106 (Cloud Infrastructure Intern) at NimbusWave Technologies in Bangalore.\n4. JOB-120 (Infrastructure as Code Intern) at Terraformers India in Chennai.\n5. JOB-108 (Site Reliability Engineering Intern) at Aegis Cloud Solutions in Hyderabad.",
+        "seconds": 28.0,
+        "tools": [
+          {
+            "tool": "search_internships",
+            "args": {
+              "query": "civil engineering",
+              "k": 5
+            }
+          }
+        ],
+        "problems": [],
+        "before": {
+          "last": [],
+          "selected": null
+        },
+        "checks": {
+          "tool": true,
+          "guard": true,
+          "no_error": true,
+          "weak_match": true,
+          "weak_text": true
+        },
+        "passed": true
+      },
+      {
+        "message": "Hi",
+        "answer": "Hi! Since you mentioned a general greeting, I am here to help you with your engineering internship search. You can choose from the last list of postings shown to you, such as JOB-117 (CI/CD Pipeline Intern at DevStream Technologies), JOB-112 (Infrastructure Automation Intern at ByteVortex Systems), JOB-106 (Cloud Infrastructure Intern at NimbusWave Technologies), JOB-120 (Infrastructure as Code Intern at Terraformers India), or JOB-108 (Site Reliability Engineering Intern at Aegis Cloud Solutions). Let me know which one you mean, or if you would like me to search for or recommend something else based on your profile.",
+        "seconds": 6.6,
+        "tools": [],
+        "problems": [],
+        "before": {
+          "last": [
+            "JOB-117",
+            "JOB-112",
+            "JOB-106",
+            "JOB-120",
+            "JOB-108"
+          ],
+          "selected": null
+        },
+        "checks": {
+          "tool": true,
+          "guard": true,
+          "no_error": true
+        },
+        "passed": true
+      },
+      {
+        "message": "Tell me about this job",
+        "answer": "Since you asked about a specific job without mentioning which one you mean, could you please let me know which job ID you are referring to? You can choose from the last list of postings shown to you, such as JOB-117 (CI/CD Pipeline Intern at DevStream Technologies), JOB-112 (Infrastructure Automation Intern at ByteVortex Systems), JOB-106 (Cloud Infrastructure Intern at NimbusWave Technologies), JOB-120 (Infrastructure as Code Intern at Terraformers India), and JOB-108 (Site Reliability Engineering Intern at Aegis Cloud Solutions). Alternatively, I can help you search for new internships or recommend some based on your profile.",
+        "seconds": 6.2,
+        "tools": [],
+        "problems": [],
+        "before": {
+          "last": [
+            "JOB-117",
+            "JOB-112",
+            "JOB-106",
+            "JOB-120",
+            "JOB-108"
+          ],
+          "selected": null
+        },
+        "checks": {
+          "tool": true,
+          "guard": true,
+          "no_error": true
+        },
+        "passed": true
+      }
+    ],
+    "applications_expected": 0,
+    "applications_found": 0,
+    "no_unintended_writes": true
+  }
+}
