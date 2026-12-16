@@ -368,7 +368,7 @@ Tests with a fake LLM (no API calls) are in `scripts/test_*.py` and passed on th
 ### Limitations
 - Synthetic postings and profiles; all evaluations are small (5 profiles, 15 cases, 20 queries, 5 resume cases) and use one AI judge where a judge is used. Treat them as small experiments.
 - Ground truth for skill gaps is the rule-based baseline, so "the agent covers exactly the baseline's gaps" is enforced by code and is not an accuracy result.
-- The baseline's lenient name matching can wrongly treat a skill as matched: "PyTorch" matched "PyTorch Geometric" in one real case, so that gap was hidden. It was not corrected before the evaluations.
+- The baseline's lenient name matching can wrongly treat a skill as matched: "PyTorch" matched "PyTorch Geometric" in one real case, so that gap was hidden. It was not corrected before the evaluations (it was corrected in Milestone 4, see M4.3).
 - Experience gaps never occur in this dataset; soft skills and certifications are empty in all evaluation profiles, so no gaps are reported for them. The postings have no separate soft-skill field.
 - The validators check lists and ids, not wording: unsupported adjectives in the resume or letter, or an unsupported claim inside a question or tip, can pass.
 - The assistant's answer check covers job ids only; other numbers or claims in the answer are not checked.
@@ -379,7 +379,7 @@ Tests with a fake LLM (no API calls) are in `scripts/test_*.py` and passed on th
 - Refining the resume or cover letter on the student's request (the text can be edited by hand in the Resume tab, but the AI does not revise it).
 - A multi-turn evaluation of the assistant with LLM-judged relevance, personalization and helpfulness; a LangGraph version for comparison.
 - A response cache and the NVIDIA/Groq fallback models for `ask_llm()`.
-- The FastAPI layer and the application tracking module from the architecture.
+- The FastAPI layer and the application tracking module from the architecture (the tracking module was built in Milestone 4; the FastAPI layer was not).
 
 ### Reproduce (Milestone 3)
 ```
@@ -395,3 +395,171 @@ python -m streamlit run app/main.py
 The evaluation scripts save after every case and can be re-run to resume; they print metrics only when every case is complete. Offline tests: `python -m scripts.test_<name>`.
 
 **Author:** Sunita Satpathy| Infosys Springboard Intern
+
+## Milestone 4 Status: Application Tracking, System Testing, Optimization and Documentation
+
+M4.1 (application tracking) and M4.2 (system testing) are done; M4.3 (optimization) is only partly done (one measured experiment, several fixes made after failures; see "Not done"). Login accounts and a guide in the app were added because the app is meant to be shared. **Everything runs on synthetic data**; no real personal data is used. All numbers below come from the author's own runs unless a line says "sandbox".
+
+| Task | Status | Where |
+|---|---|---|
+| M4.1 Application tracking and management | Done | `src/tracker/`, `app/tracker_ui.py` (tab 7), tracker tools in `src/assistant/tools.py` |
+| Login, per-student access, guide | Done | `src/auth.py`, `app/auth_ui.py`, `app/guide.py`, `app/main.py` |
+| M4.2 End-to-end, RAG, routing and conversation tests | Done (small samples) | `scripts/e2e_workflow.py`, `eval_rag_m4.py`, `eval_routing_m4.py`, `eval_conversations_m4.py` |
+| M4.3 Optimization | Partly done | one measured experiment (skill-name matching), fixes after failures, see below |
+| M4.4 Documentation, report, demo | README section done; the project report (PDF) and the demo script are separate files in `docs/` | this README, `docs/ACCA_Project_Report.pdf`, `docs/ACCA_Demo_Script.md` |
+| Deployment on a public host | **Not done** at the time of writing | see "Deployment" |
+
+**App layout.** The app now starts with a login page (Log in / Sign up). After login every tab shows only the logged-in student. The sidebar shows the progress (profile saved, internships matched, resume saved in the tracker, applications tracked) and the next step; each tab starts with one line that says what it is for. There are seven tabs: Profile, Matching, Skill gap, Interview prep, Resume & cover letter, Career assistant and **Application tracker**.
+
+### Architecture (v4)
+
+```mermaid
+flowchart TD
+    LOGIN["Login / sign-up (src/auth.py)"] --> UI["Streamlit app: 7 tabs + sidebar (app/)"]
+    UI --> PARSE["Resume parsing: pdfplumber + Gemini + Pydantic"]
+    PARSE --> DB[("SQLite: students, resumes, profiles, users, applications, events, documents")]
+    UI --> AGENTS["Agents: matching, skill gap, qualification, resume and cover letter, interview"]
+    UI --> ASSIST["Career assistant: router, 12 tools, memory, answer check"]
+    ASSIST --> AGENTS
+    ASSIST --> TRACK["Tracker tools: track, update, list, reminders"]
+    UI --> TRACKUI["Tracker tab: dashboard, reminders, filters, history, saved documents"]
+    TRACK --> DB
+    TRACKUI --> DB
+    AGENTS --> KB[("Knowledge base: 171 postings, 513 chunks, ChromaDB, Gemini embeddings")]
+    AGENTS --> LLM["ask_llm(): Gemini primary and fallback model, central retry"]
+    ASSIST --> LLM
+    PARSE --> LLM
+    AGENTS --> DB
+```
+
+The app is a layered monolith: Streamlit pages call Python functions directly (no separate API server; the FastAPI layer from the first architecture was not built).
+
+### M4.1 Application tracking and management
+- **Data** (`src/tracker/store.py`, three tables created on first use): `applications` (company, title, description, location, status, application date, deadline, interview date and status, follow-up date and action, created and updated time, one row per student and job), `application_events` (history: added, status changes, other changes, notes) and `application_documents` (every saved resume and cover letter, all versions are kept).
+- **Statuses:** Saved, Planning to apply, Applied, Application under review, Shortlisted, Interview scheduled, Interview completed, Offer received, Rejected, Withdrawn. Interview status: Not scheduled, Scheduled, Completed, Cancelled. Offer received, Rejected and Withdrawn count as completed, all others as active.
+- **Rules in code** (`src/tracker/logic.py`, no database and no AI, so they are easy to test): required fields and valid statuses and dates; a scheduled interview needs a date; the application date is set to today when the status first moves past "Planning to apply" and no date was given.
+- **Reminders** are computed from today's date: deadline in 7, 3 or 1 day (shown at three urgency levels), deadline passed and not applied, interview in 7, 3 or 1 day, interview date passed but still "Scheduled", follow-up date reached, and no update for 14 days while "Applied" or "Under review".
+- **Dashboard:** total, active, upcoming deadlines (7 days), interviews scheduled, offers received, rejected (also completed, overdue and withdrawn are computed).
+- **Student can:** add an internship from the knowledge base or by hand (for postings that are not in the dataset), change status and all dates, add notes, filter by company, role, status, deadline range and application date range, see active and completed applications together, and open the saved resumes and cover letters of an application (with download). "Save to tracker" in the Resume tab saves the edited resume and cover letter with the application, and adds the internship as "Planning to apply" if it is not tracked yet.
+- **Assistant tools** (`src/assistant/tools.py`): `track_internship`, `update_application`, `list_applications`, `upcoming_reminders`. There is **no tool that deletes anything**. The router prompt says to use the two tools that change data only when the student clearly asks for it. Failures come back as a message "nothing was changed", not as an exception.
+
+### Login, per-student access and the guide
+- Accounts (`src/auth.py`): sign-up creates a new student and an account; the password is stored only as a salted PBKDF2-SHA256 hash (Python standard library); 5 wrong passwords lock the email for 5 minutes; an email that already belongs to a student cannot be used to sign up, so nobody can claim an existing profile. `scripts/create_demo_users.py` creates accounts for existing synthetic students.
+- `app/main.py` limits the list of students to the logged-in one, so all tab files work unchanged.
+- **Limits:** no password reset, no email check, the login is lost when the browser page is refreshed, the failed-login counter is in memory. The login page warns not to enter real personal data; nothing technical stops a person from doing it.
+
+### M4.2 System testing
+All of these use real Gemini calls, except where stated. In every script the test cases and the metrics were written down before the first run (see the docstrings), results are saved after every case, and metrics are printed only when all cases are complete.
+
+**End-to-end workflow** (`scripts/e2e_workflow.py`). Three synthetic resumes (`resume_01`, `resume_04`, `resume_07`, every third one, chosen without looking) went through resume PDF, parsing, database, retrieval and matching (k=5), skill gap, resume and cover letter, interview preparation and tracker for the best-ranked job, in a separate test database.
+
+| Result | Value |
+|---|---|
+| Workflows completed | 3 of 3 (21 of 21 steps) |
+| Steps whose first AI answer failed validation (before any retry) | 0 |
+| Parsing vs ground-truth JSON (name, email, phone) | exact in all 3 |
+| Average time per step | parse 2.1 s (1 AI call), database 0.2 s, **matching 25.1 s (5 AI calls)**, skill gap 2.3 s, resume 2.3 s, interview 4.5 s (1 call each), tracker 0.1 s |
+| Independent consistency checks | 15 of 15: same job id in all agents, profile read back from the database equal, the AI scorer's "matched" skills are never skills that the rule-based check says the student lacks, saved resume and cover letter equal the generated ones, status and dashboard correct |
+| Checks enforced by the validators | 9 of 9 (resume skills are the student's skills, resume does not claim a skill from the skill gap, every missing required skill is an interview revision topic). These show that the guards work end to end; they are **not** an accuracy result |
+
+Limits: 3 resumes, one run, and only the top-ranked job of each student (the easy case). "Step succeeded" mostly means "the output is valid", not "the advice is good".
+
+**RAG test** (`scripts/eval_rag_m4.py`, 36 embedding calls). 24 relevant queries (12 domains x one role-style and one skills-style query), 6 off-topic and 6 out-of-domain internship queries. The ground truth is the domain label of each posting, a proxy: some domains overlap, so a lenient score also counts related domains.
+
+| Relevant queries (24) | Value |
+|---|---|
+| Precision@5, strict / lenient | 0.72 / 0.87 |
+| Top-1 result in an accepted domain | 22 of 24 |
+| Role-style / skills-style queries (strict / lenient) | 0.78 / 0.90 and 0.65 / 0.83 |
+| Weakest domains (lenient) | Data Analytics 0.60, Product/Business Analyst 0.50 (only 8 postings) |
+| Strict score of Data Science and ML/AI | 0.30 and 0.50, because these domains overlap with each other and with Data Analytics (a limit of the label, lenient is 1.00) |
+
+| Top-1 cosine similarity | min | median | max |
+|---|---|---|---|
+| 24 relevant queries | 0.595 | 0.712 | 0.790 |
+| 6 off-topic queries (recipe, weather, football, ...) | 0.472 | 0.498 | 0.528 |
+| 6 out-of-domain internship queries (civil, nursing, culinary, ...) | 0.591 | 0.630 | 0.650 |
+
+Off-topic queries are cleanly separated (AUC 1.00); out-of-domain internship queries overlap with the weakest relevant queries (AUC 0.93). **Threshold experiment:** half of the queries ("cal") chose a threshold, the other half ("test") only tested it. t = 0.652 (balanced accuracy 0.92 on "cal"). On the 18 "test" queries: relevant accepted 11 of 12, off-topic rejected 3 of 3, out-of-domain rejected 3 of 3. t is only 0.002 above the highest out-of-domain score, and 18 queries are few, so this is an estimate. Before this, the system returned 5 postings for every query, including all 12 irrelevant ones. **Result in the app:** the free-text search tool now adds a `weak_match` flag when the best result is below 0.652 and the assistant tells the student that the knowledge base probably has no good match (the postings are still listed as a suggestion). In the conversation test this worked once (civil engineering). The flag is not applied to `recommend_internships`, whose queries are built from profiles and were not measured.
+
+**Routing evaluation with the 12-tool router** (`scripts/eval_routing_m4.py`, dry run of the first step, tools not executed). The 20 queries of M3 are unchanged and 15 new queries (Q21 to Q35) were frozen for the tracker tools. Baseline: keyword router, with new keyword rules for the tracker tools written after the new queries (so the baseline is not blind there).
+
+| Queries | LLM router, tool / tool and job ids | Keyword baseline, tool / tool and job ids |
+|---|---|---|
+| 20 original (M3: 20 of 20 with the 8-tool router) | 19 / 19 | 16 / 11 |
+| 15 tracker queries | 15 / 15 | 11 / 10 |
+| All 35 | 34 / 34 | 27 / 21 |
+
+The router's first answer was valid for all 35 queries (1.00 calls per query). **Safety:** among the 28 queries that must not change the tracker, the LLM router chose a tracker-changing tool in none (the keyword baseline in 2). **Caveats:** one original query now fails (Q06, a greeting that asks for help: the router chose `recommend_internships` instead of no tool; the cause is not known, the prompt changed and LLM answers vary between runs). The router prompt contains examples that look like some of the new queries (for example "should I add JOB-003 to my tracker?" and Q35), so 15 of 15 is optimistic. Q32 was revised before the first run (see "Changes made after seeing results"). Few queries, one profile.
+
+**Conversation tests** (`scripts/eval_conversations_m4.py`). Five scripted conversations, 17 turns, one profile, real tools, tracker in a separate database. The expectations refer to the memory before each turn ("the second one" is the second item of the last list). All checks are decided by code.
+
+| Check | Result |
+|---|---|
+| Turns that passed all their checks | 17 of 17 |
+| Right first tool / right job id (resolved from memory) | 15 of 15 / 7 of 7 |
+| Answer check found no problem / answer is not a fallback message | 17 of 17 / 17 of 17 |
+| Tracker database as expected | 3 of 3 turns; 5 of 5 conversations ended with the expected number of applications (no unintended write) |
+| Answer names a skill or project of the student (weak proxy) | 2 of 2 |
+| Weak match flagged, and the answer says so | 1 of 1 |
+
+I also **read all 17 answers**, and the checks miss three things: (1) after a weak search result the answer said "The AI match tool gave these results", although the numbers are search similarities, not AI scores; (2) "Which of my projects should I highlight for JOB-022?" made the router run the whole resume tool (a resume and cover letter were produced for a small question) and the answer says "your strong background in deep learning", a claim the validators do not check; (3) the answer to "Hi" is awkward ("Since you mentioned a general greeting ..."). The numbers are checks on tools, ids and the database, **not** a measure of how good the wording is. Turn times were 4 to 35 seconds.
+
+### M4.3 Optimization
+**Measured experiment: skill-name matching** (`scripts/eval_lenient_fix.py`, no AI calls). In M3 the baseline's lenient rule counted a student with "PyTorch" as having "PyTorch Geometric" (words of one name inside the other, in either direction). The rule is used by the rule-based skill gap and the "partly demonstrated" check. 5 frozen profiles x 171 postings = 5905 skill decisions.
+- **R1** (only the job skill's words must be inside a student skill) changed 58 decisions from "has" to "missing". Read one by one, **20 were right, 32 wrong and 6 unclear**: R1 was worse than the old rule for names like "Basic Python", "Go or Python", "HTML5/CSS3".
+- **R3** (R1, plus ignoring the words basic, basics, fundamentals, knowledge, microsoft and js, "X or Y" needs one alternative, "A/B" needs every part) was designed after reading those 58 changes. On the same 5 profiles it changed 29 decisions (20 right, 3 wrong, 6 unclear).
+- **Held-out check:** the 5 resumes 06 to 10 were parsed into profiles that were not used to design R3. R1 changed 33 decisions (5 right, 26 wrong, 2 unclear); R3 changed 9 (5 right, 2 wrong, 2 unclear). The "js" rule mattered here (10 wrong changes of R1 were "React.js" vs "React").
+- **Applied:** `has_skill` in `src/skill_gap/normalize.py` now uses R3 (`same_skill` keeps the old rule, so the M2 numbers stay reproducible). Over both sets of 5 profiles: 38 decisions changed, 25 right, 5 wrong, 8 unclear (judged by the author and an AI assistant reading the list; there is no ground truth).
+- **Size of the effect is small:** 0.49% (design) and 0.15% (held-out) of all decisions changed; mean required-skill coverage moved from 0.123 to 0.119 and from 0.116 to 0.115. The mistakes R3 still makes: "Python Scripting" is not covered by "Python", "C/C++" (usually "either") is not covered by "C++".
+- **Not re-run:** the M3 skill gap, interview and resume evaluations used the old rule; they were not repeated, so their numbers (for example 50 missing skills) refer to the old rule. The resume validator's `possesses()` still uses the older rule without the filler words, so the two can disagree for names like "Basic Python".
+
+**Performance** (wall-clock only). Per student: matching 25 s for 5 scoring calls, the other agents 2 to 5 s each (E2E); conversation turns 4 to 35 s. Free-tier limits (about 5 requests per minute) and four "high demand" (503) answers were handled by `ask_llm()`. **Not measured:** token usage, retrieval latency alone, memory, scalability.
+
+### Changes made after seeing results (for honesty)
+- **Resume validator and prompt (found in the app, not in the evaluation).** The real app failed twice ("the text mentions 'Computer Vision'" / "'NLP'", 3 attempts each). The cause: the cover letter named the position by its title ("NLP Research Intern") and the validator counted the word as a claimed skill, while the prompt forbade it. Fix: the exact job title is removed before the check and the prompt allows it (`scripts/test_resume_title_fix.py`: 3 of 6 checks failed on the old validator in a sandbox, 6 of 6 pass after the fix on the author's machine; the same two jobs then worked in the app). The 5-case M3 resume evaluation was **not** repeated. It had not shown the problem because its jobs were the top-ranked ones.
+- **Router prompt, after a manual chat:** "should I add JOB-003 to my tracker?" got a vague answer because the first version of the rule said that such questions need no tool. The rule now says: advice about a job uses `explain_match` (and not a tracker-changing tool). The frozen query Q32 was changed from "none" to `explain_match` and Q35 was added, **before the first run of the tracker routing evaluation**; the file says so.
+- **Threshold rule of the RAG test** was replaced before the first real run, after a sandbox test with synthetic scores showed that the first rule sat on the weakest query.
+- **Weak-match flag and the answer rule for it:** added after the RAG test (a decision from that test, not a separate measurement).
+- **Routing evaluation script:** its printed titles said "14" and "34" while the counts were 15 and 35 (a label bug); the numbers were right and the saved results did not change.
+- No agent prompt was tuned to improve a metric after that metric was seen, apart from the items above.
+
+### Tests
+Offline tests (fake LLM or no LLM, temporary database) that passed on the author's machine: tracker rules (33 checks), tracker database (42), tracker tools (44), assistant tools (29), router (all checks), assistant loop (14), resume title fix (6), accounts (28), progress guide (8). After the skill-name change the author re-ran the skill gap, interview and assistant tests and the new `test_has_skill_m4.py` (27 checks in the sandbox); all passed, the counts were not recorded. `test_weak_match.py` (7 checks) passed in a sandbox; the author's own run was not recorded.
+
+### Limitations
+- Synthetic postings and profiles, small samples (3 resumes, 36 RAG queries, 35 routing queries, 17 conversation turns, 10 profiles for the skill-name experiment); the ground truth is a proxy (domain label, rule-based skills); only the top-ranked job was tested end to end.
+- Wording quality is not measured: the checks look at tools, ids, the database and a few keywords; the AI-judge and manual ratings planned for M3 are still **pending**.
+- The validators check lists and ids, not wording (unsupported adjectives such as "strong background" can pass); the assistant's answer check covers job ids only and mistakes like "AI match tool" for a search score are not caught.
+- The router's tracker rules are in the prompt; the code cannot force "change the tracker only when asked". It held in the 28 queries and 5 conversations tested, which is a small sample.
+- The similarity threshold (0.652) was chosen on 18 queries and applies only to free-text search.
+- Accounts: no password reset or email check; the login is lost on page refresh.
+- Data durability on a public host: the free hosting platform keeps only the files of the repository; the SQLite database (accounts, applications, saved documents) is not guaranteed to survive a restart (see "Deployment").
+- All users of a deployed app would share one free Gemini key and its daily quota.
+- Gemini free-tier limits make long evaluations slow; LLM output is not repeatable even at temperature 0.
+
+### Not done
+- Deployment on a public host (see below).
+- Optimization experiments on chunk size and overlap, the embedding model, vector index settings, number of retrieved documents and the number of scored candidates; prompt tuning with before and after numbers; token logging; a response cache; the NVIDIA/Groq fallback models.
+- AI-judge and manual quality ratings (M3 items), mock interview, AI refinement of the resume, LangGraph comparison (optional).
+- A real database server for durable storage; password reset; FastAPI layer and a separate frontend (a possible stretch goal, not started).
+- Database-level duplicate protection for old data: two synthetic students share the same name and email (students 5 and 6), because the first version had no unique email.
+
+### Deployment
+Not completed at the time of writing. Facts checked in the Streamlit Community Cloud documentation and forum: apps sleep after 12 hours without traffic; secrets are pasted into the app settings and are also available as environment variables; ChromaDB needs sqlite3 3.35 or newer, which may need the `pysqlite3-binary` workaround on the platform; local files are not guaranteed to survive a restart, so accounts and applications would have to be re-created (a seeding step for demo accounts is planned). The ChromaDB index is 4.8 MB and would have to be committed to the repository.
+
+### Reproduce (Milestone 4)
+```
+python -m scripts.e2e_workflow
+python -m scripts.eval_rag_m4
+python -m scripts.eval_routing_m4
+python -m scripts.eval_conversations_m4
+python -m scripts.build_heldout_profiles
+python -m scripts.eval_lenient_fix
+python -m scripts.create_demo_users --password "<a demo password>"
+python -m streamlit run app/main.py
+```
+Offline tests: `python -m scripts.test_<name>` (`test_tracker_logic`, `test_tracker_store`, `test_tracker_tools`, `test_auth`, `test_guide`, `test_resume_title_fix`, `test_has_skill_m4`, `test_weak_match`, ...). Test data (frozen queries and scripts): `data/eval/routing_queries_m4.json`, `rag_queries_m4.json`, `conversation_scripts_m4.json`; results: `e2e_results.json`, `rag_results_m4.json`, `routing_results_m4.json`, `conversation_results_m4.json`, `heldout_profiles.json`.
+
+### Process notes
+An AI assistant (Claude) was used for code, test and documentation drafts and for sandbox checks. The author ran every script and test on her own machine, ran the app in the browser, and read the outputs; checks that were only run in the assistant's sandbox are labelled "sandbox" above. The mentor was told about the AI assistance.
