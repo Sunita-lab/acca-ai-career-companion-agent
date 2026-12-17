@@ -41,7 +41,7 @@ def render_skill_gap_extras():
     profile = CandidateProfile.model_validate_json(saved["profile_json"])
     job = jobs[job_id]
 
-    st.markdown("**More checks for this internship**")
+    st.markdown("**Experience & qualification checks**")
 
     # instant checks, computed in code (no AI)
     partial = partially_demonstrated(profile, job)
@@ -56,8 +56,8 @@ def render_skill_gap_extras():
 
     # education and qualifications: AI check on request
     key = (student_id, job_id)
-    if st.button("Check education and qualifications (AI)", key="sq_run"):
-        with st.spinner("Checking education and qualifications (this may take a minute)..."):
+    if st.button("Review education & qualifications", key="sq_run"):
+        with st.spinner("Reviewing education and qualifications..."):
             try:
                 st.session_state["sq_result"] = (key, check_qualifications(profile, job))
             except LLMError as e:

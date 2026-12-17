@@ -1,5 +1,6 @@
-"""Tab 7: application tracker (dashboard, reminders, add, filter, update, notes, documents)."""
+"""Application Tracker: a compact dashboard for applications and follow-ups."""
 from datetime import date
+import html
 
 import streamlit as st
 
@@ -20,7 +21,6 @@ STATUS_FILTERS = ["All", "Active only", "Completed only", *STATUSES]
 
 
 def _flash(message: str) -> None:
-    """Keep a success message across st.rerun()."""
     st.session_state[FLASH_KEY] = message
 
 
@@ -29,41 +29,64 @@ def _show_problems(problems: list[str]) -> None:
 
 
 def _students(rows) -> dict:
-    # list_students() has one row per resume; keep one entry per student
     return {r["id"]: r["name"] for r in rows}
 
 
 def _render_dashboard(apps: list[dict], today: date) -> None:
+    """Show four color-coded essentials; detailed breakdown lives below."""
     d = dashboard(apps, today)
-    c1, c2, c3 = st.columns(3)
-    c1.metric("Total applications", d["total"])
-    c2.metric("Active applications", d["active"])
-    c3.metric("Upcoming deadlines (7 days)", d["upcoming_deadlines"])
-    c4, c5, c6 = st.columns(3)
-    c4.metric("Interviews scheduled", d["interviews_scheduled"])
-    c5.metric("Offers received", d["offers"])
-    c6.metric("Rejected", d["rejected"])
+    metrics = [
+        ("Applications", d["total"], "#6547D9", "#F0EBFF", "↗"),
+        ("In progress", d["active"], "#16865F", "#E7F6F0", "◷"),
+        ("Interviews", d["interviews_scheduled"], "#B77B19", "#FFF4DF", "▣"),
+        ("Offers", d["offers"], "#C34E6B", "#FCEBF0", "✦"),
+    ]
+    cols = st.columns(4, gap="medium")
+    for col, (label, value, color, bg, symbol) in zip(cols, metrics):
+        col.markdown(
+            f'<div class="cmc-tracker-metric cmc-animate-in" style="--metric-color:{color};--metric-bg:{bg}">'
+            f'<div class="cmc-tracker-metric-top"><span>{symbol}</span><small>{label}</small></div>'
+            f'<div class="cmc-tracker-metric-value">{int(value or 0)}</div></div>',
+            unsafe_allow_html=True,
+        )
+
+
+def _render_pipeline(apps: list[dict]) -> None:
+    groups = [
+        ("Planning", {"Saved", "Planning to apply"}),
+        ("In progress", {"Applied", "Application under review", "Shortlisted"}),
+        ("Interviews", {"Interview scheduled", "Interview completed"}),
+        ("Closed", {"Offer received", "Rejected", "Withdrawn"}),
+    ]
+    counts = {name: sum(a["status"] in statuses for a in apps) for name, statuses in groups}
+    st.markdown("#### Application pipeline")
+    cols = st.columns(4, gap="small")
+    for col, (name, _) in zip(cols, groups):
+        with col:
+            with st.container(border=True):
+                st.caption(name)
+                st.markdown(f"<div style='font-size:1.65rem;font-weight:800;color:#29263C'>{counts[name]}</div>",
+                            unsafe_allow_html=True)
 
 
 def _render_reminders(apps: list[dict], today: date) -> None:
     rems = reminders(apps, today)
-    st.markdown("#### Reminders")
+    st.markdown("#### Upcoming reminders")
     if not rems:
-        st.caption("Nothing due in the next 7 days.")
+        st.success("You're all caught up. Nothing due in the next 7 days.")
         return
-    lines = []
-    for r in rems:
-        icon = LEVEL_ICONS.get(r.level) or REMINDER_ICONS.get(r.kind, "•")
-        lines.append(f"- {icon} {r.message}")
-    st.markdown("\n".join(lines))
-    st.caption("🔴 today or tomorrow · 🟠 within 3 days · 🟡 within 7 days · "
-               "⚠️ overdue · 📌 follow-up due · ⏳ no update for 14+ days")
+    for reminder in rems[:6]:
+        icon = LEVEL_ICONS.get(reminder.level) or REMINDER_ICONS.get(reminder.kind, "•")
+        st.markdown(f"{icon} {reminder.message}")
+    if len(rems) > 6:
+        st.caption(f"And {len(rems) - 6} more reminders.")
+    st.caption("🔴 today/tomorrow · 🟠 within 3 days · 🟡 within 7 days · ⚠️ overdue")
 
 
 def _render_add(student_id: int, today: date) -> None:
-    with st.expander("➕ Add an internship to the tracker"):
-        source = st.selectbox("Source", ["From the internship dataset", "Manual entry"],
-                              key="trk_add_source")
+    with st.expander("＋ Add an opportunity", expanded=False):
+        source = st.radio("Add from", ["From the internship dataset", "Manual entry"], horizontal=True,
+                          key="trk_add_source")
         jobs = load_jobs() if source.startswith("From") else {}
         matched = {}
         mstate = st.session_state.get("match_results")
@@ -74,23 +97,25 @@ def _render_add(student_id: int, today: date) -> None:
         with st.form("trk_add_form", clear_on_submit=True):
             if jobs:
                 job_id = st.selectbox(
-                    "Internship", options=order,
-                    format_func=lambda j: (f"[match {matched[j]}/100] " if j in matched else "")
-                    + f"{j} | {jobs[j]['title']} | {jobs[j]['company']}",
+                    "Choose internship", options=order,
+                    format_func=lambda j: (f"{matched[j]}/100 match · " if j in matched else "")
+                    + f"{jobs[j]['title']} · {jobs[j]['company']}",
                     key="trk_add_job",
                 )
                 company = title = location = description = ""
             else:
                 job_id = None
-                company = st.text_input("Company name", key="trk_add_company")
-                title = st.text_input("Internship title", key="trk_add_title")
+                c1, c2 = st.columns(2)
+                company = c1.text_input("Company name", key="trk_add_company")
+                title = c2.text_input("Internship title", key="trk_add_title")
                 location = st.text_input("Location (optional)", key="trk_add_location")
                 description = st.text_area("Description (optional)", key="trk_add_description")
-            status = st.selectbox("Status", STATUSES, key="trk_add_status")
-            deadline = st.date_input("Application deadline (optional)", value=None,
+            c1, c2 = st.columns(2)
+            status = c1.selectbox("Initial status", STATUSES, key="trk_add_status")
+            deadline = c2.date_input("Application deadline (optional)", value=None,
                                      format="DD/MM/YYYY", key="trk_add_deadline")
             note = st.text_input("Note (optional)", key="trk_add_note")
-            submitted = st.form_submit_button("Add to tracker")
+            submitted = st.form_submit_button("Add to tracker", type="primary", use_container_width=True)
 
         if submitted:
             try:
@@ -101,17 +126,17 @@ def _render_add(student_id: int, today: date) -> None:
                     store.add_application(student_id, company, title, status=status, note=note,
                                           location=location, description=description,
                                           deadline=deadline)
-                _flash("Internship added to the tracker.")
+                _flash("Opportunity added to your tracker.")
                 st.rerun()
             except TrackerError as e:
                 _show_problems(e.problems)
 
 
 def _render_filters(apps: list[dict]) -> list[dict]:
-    with st.expander("🔎 Search and filter"):
+    with st.expander("Filter applications", expanded=False):
         c1, c2, c3 = st.columns(3)
-        company = c1.text_input("Company contains", key="trk_f_company")
-        role = c2.text_input("Role contains", key="trk_f_role")
+        company = c1.text_input("Company", key="trk_f_company")
+        role = c2.text_input("Role", key="trk_f_role")
         status_choice = c3.selectbox("Status", STATUS_FILTERS, key="trk_f_status")
         c4, c5, c6, c7 = st.columns(4)
         dl_from = c4.date_input("Deadline from", value=None, format="DD/MM/YYYY", key="trk_f_dl_from")
@@ -127,17 +152,17 @@ def _render_filters(apps: list[dict]) -> list[dict]:
 
 def _render_table(apps: list[dict]) -> None:
     rows = [{
-        "ID": a["id"], "Company": a["company"], "Role": a["title"], "Status": a["status"],
-        "Deadline": a["deadline"] or "", "Applied": a["applied_date"] or "",
-        "Interview": (f"{a['interview_status']} {a['interview_date'] or ''}").strip()
-        if a["interview_status"] != "Not scheduled" else "",
+        "Company": a["company"], "Role": a["title"], "Status": a["status"],
+        "Deadline": a["deadline"] or "—", "Applied": a["applied_date"] or "—",
+        "Interview": (f"{a['interview_status']} · {a['interview_date'] or ''}").strip()
+        if a["interview_status"] != "Not scheduled" else "—",
         "Updated": (a["updated_at"] or "")[:10],
     } for a in apps]
     st.dataframe(rows, hide_index=True, width="stretch")
 
 
 def _render_documents(app_id: int) -> None:
-    st.markdown("#### Resume and cover letter")
+    st.markdown("#### Saved documents")
     found = False
     for kind, label in (("resume", "Tailored resume"), ("cover_letter", "Cover letter")):
         docs = store.list_documents(app_id, kind)
@@ -145,136 +170,162 @@ def _render_documents(app_id: int) -> None:
             continue
         found = True
         latest = docs[0]
-        with st.expander(f"{label} (saved {latest['created_at'][:16].replace('T', ' ')}, "
-                         f"{len(docs)} version(s))"):
+        with st.expander(f"{label} · {len(docs)} version(s)"):
+            st.caption(f"Latest saved: {latest['created_at'][:16].replace('T', ' ')}")
             st.text(latest["content"])
             st.download_button(f"Download {label.lower()}", data=latest["content"],
                                file_name=f"application_{app_id}_{kind}.txt", mime="text/plain",
-                               key=f"trk_dl_{kind}_{app_id}")
+                               key=f"trk_dl_{kind}_{app_id}", use_container_width=True)
     if not found:
-        st.caption("No resume or cover letter saved yet. Generate one in tab 5 and use "
-                   "“Save to tracker”.")
+        st.caption("No documents saved yet. Create them in Resume Crafter and save them here.")
 
 
 def _render_detail(app: dict, today: date) -> None:
     app_id = app["id"]
-    st.markdown(f"### {app['title']} at {app['company']}")
-    st.caption(" · ".join(x for x in (app["job_id"] or "manual entry", app["location"] or "",
-                                      f"added {app['created_at'][:10]}") if x))
-    if app["description"]:
-        with st.expander("Description"):
-            st.markdown(app["description"])
+    st.markdown(f"### {app['title']} · {app['company']}")
+    st.caption(" · ".join(x for x in (app["job_id"] or "Manual entry", app["location"] or "",
+                                      f"Added {app['created_at'][:10]}") if x))
 
-    with st.form(f"trk_update_{app_id}"):
-        c1, c2 = st.columns(2)
-        status = c1.selectbox("Status", STATUSES, index=STATUSES.index(app["status"]), key=f"trk_u_status_{app_id}")
-        interview_status = c2.selectbox("Interview status", INTERVIEW_STATUSES,
-                                        index=INTERVIEW_STATUSES.index(app["interview_status"]),
-                                        key=f"trk_u_istatus_{app_id}")
-        c3, c4, c5 = st.columns(3)
-        applied = c3.date_input("Application date", value=parse_date(app["applied_date"]),
-                                format="DD/MM/YYYY", key=f"trk_u_applied_{app_id}")
-        deadline = c4.date_input("Deadline", value=parse_date(app["deadline"]), format="DD/MM/YYYY",
-                                key=f"trk_u_deadline_{app_id}")
-        interview_date = c5.date_input("Interview date", value=parse_date(app["interview_date"]),
-                                       format="DD/MM/YYYY", key=f"trk_u_idate_{app_id}")
-        c6, c7 = st.columns([1, 2])
-        follow_up = c6.date_input("Follow-up date", value=parse_date(app["follow_up_date"]),
-                                  format="DD/MM/YYYY", key=f"trk_u_fdate_{app_id}")
-        follow_up_note = c7.text_input("Follow-up action", value=app["follow_up_note"] or "",
-                                    key=f"trk_u_fnote_{app_id}")
-        if st.form_submit_button("Save changes"):
-            try:
-                store.update_application(
-                    app_id, today=today, status=status, interview_status=interview_status,
-                    applied_date=applied, deadline=deadline, interview_date=interview_date,
-                    follow_up_date=follow_up, follow_up_note=follow_up_note,
-                )
-                _flash("Changes saved.")
+    left, right = st.columns([1.15, 1], gap="large")
+    with left:
+        if app["description"]:
+            with st.expander("Opportunity description"):
+                st.markdown(app["description"])
+        st.markdown("#### Update application")
+        with st.form(f"trk_update_{app_id}"):
+            c1, c2 = st.columns(2)
+            status = c1.selectbox("Application status", STATUSES,
+                                  index=STATUSES.index(app["status"]), key=f"trk_u_status_{app_id}")
+            interview_status = c2.selectbox("Interview status", INTERVIEW_STATUSES,
+                                            index=INTERVIEW_STATUSES.index(app["interview_status"]),
+                                            key=f"trk_u_istatus_{app_id}")
+            c3, c4 = st.columns(2)
+            applied = c3.date_input("Application date", value=parse_date(app["applied_date"]),
+                                    format="DD/MM/YYYY", key=f"trk_u_applied_{app_id}")
+            deadline = c4.date_input("Deadline", value=parse_date(app["deadline"]),
+                                     format="DD/MM/YYYY", key=f"trk_u_deadline_{app_id}")
+            c5, c6 = st.columns(2)
+            interview_date = c5.date_input("Interview date", value=parse_date(app["interview_date"]),
+                                           format="DD/MM/YYYY", key=f"trk_u_idate_{app_id}")
+            follow_up = c6.date_input("Follow-up date", value=parse_date(app["follow_up_date"]),
+                                      format="DD/MM/YYYY", key=f"trk_u_fdate_{app_id}")
+            follow_up_note = st.text_input("Follow-up action", value=app["follow_up_note"] or "",
+                                           key=f"trk_u_fnote_{app_id}")
+            if st.form_submit_button("Save changes", type="primary", use_container_width=True):
+                try:
+                    store.update_application(
+                        app_id, today=today, status=status, interview_status=interview_status,
+                        applied_date=applied, deadline=deadline, interview_date=interview_date,
+                        follow_up_date=follow_up, follow_up_note=follow_up_note,
+                    )
+                    _flash("Application updated.")
+                    st.rerun()
+                except TrackerError as e:
+                    _show_problems(e.problems)
+
+        confirm_key = f"trk_confirm_delete_{app_id}"
+        if not st.session_state.get(confirm_key):
+            if st.button("Delete application", key=f"trk_delete_{app_id}"):
+                st.session_state[confirm_key] = True
                 st.rerun()
-            except TrackerError as e:
-                _show_problems(e.problems)
-
-    with st.form(f"trk_note_{app_id}", clear_on_submit=True):
-        note = st.text_area("Add a note", label_visibility="collapsed",
-                            placeholder="Add a note (e.g. what the recruiter said)",
-                            key=f"trk_note_text_{app_id}")
-        if st.form_submit_button("Add note"):
-            try:
-                store.add_note(app_id, note)
-                _flash("Note added.")
-                st.rerun()
-            except TrackerError as e:
-                _show_problems(e.problems)
-
-    _render_documents(app_id)
-
-    st.markdown("#### History and notes")
-    lines = []
-    for e in reversed(store.list_events(app_id)):
-        when = e["created_at"][:16].replace("T", " ")
-        if e["kind"] == "status_change":
-            text = f"Status: {e['old_status']} → {e['new_status']}"
-        elif e["kind"] == "created":
-            text = f"Added to tracker ({e['new_status']})"
-        elif e["kind"] == "note":
-            text = f"📝 {e['text']}"
         else:
-            text = e["text"] or e["kind"]
-        lines.append(f"- `{when}` {text}")
-    st.markdown("\n".join(lines) or "No history yet.")
+            st.warning("This also deletes the application's notes, history and saved documents.")
+            c1, c2 = st.columns(2)
+            if c1.button("Yes, delete", key=f"trk_delete_yes_{app_id}", type="primary"):
+                store.delete_application(app_id)
+                st.session_state.pop(confirm_key, None)
+                _flash("Application deleted.")
+                st.rerun()
+            if c2.button("Cancel", key=f"trk_delete_no_{app_id}"):
+                st.session_state.pop(confirm_key, None)
+                st.rerun()
 
-    confirm_key = f"trk_confirm_delete_{app_id}"
-    if not st.session_state.get(confirm_key):
-        if st.button("Delete this application", key=f"trk_delete_{app_id}"):
-            st.session_state[confirm_key] = True
-            st.rerun()
-    else:
-        st.warning("This deletes the application with its notes, history and saved documents.")
-        c1, c2 = st.columns(2)
-        if c1.button("Yes, delete", key=f"trk_delete_yes_{app_id}"):
-            store.delete_application(app_id)
-            st.session_state.pop(confirm_key, None)
-            _flash("Application deleted.")
-            st.rerun()
-        if c2.button("Cancel", key=f"trk_delete_no_{app_id}"):
-            st.session_state.pop(confirm_key, None)
-            st.rerun()
+    with right:
+        st.markdown("#### Notes")
+        with st.form(f"trk_note_{app_id}", clear_on_submit=True):
+            note = st.text_area("Add a note", placeholder="Recruiter update, next step, or anything to remember",
+                                key=f"trk_note_text_{app_id}", height=105)
+            if st.form_submit_button("Add note", use_container_width=True):
+                try:
+                    store.add_note(app_id, note)
+                    _flash("Note added.")
+                    st.rerun()
+                except TrackerError as e:
+                    _show_problems(e.problems)
+        _render_documents(app_id)
+        st.markdown("#### Activity history")
+        events = list(reversed(store.list_events(app_id)))
+        if not events:
+            st.caption("No activity yet.")
+        else:
+            for event in events[:10]:
+                when = event["created_at"][:16].replace("T", " ")
+                if event["kind"] == "status_change":
+                    detail = f"{event['old_status']} → {event['new_status']}"
+                elif event["kind"] == "created":
+                    detail = f"Added · {event['new_status']}"
+                elif event["kind"] == "note":
+                    detail = event["text"]
+                else:
+                    detail = event["text"] or event["kind"]
+                st.markdown(f"**{when}**  \n{detail}")
 
 
 def render_tracker(rows) -> None:
-    st.subheader("Application tracker")
     message = st.session_state.pop(FLASH_KEY, None)
     if message:
         st.success(message)
 
     students = _students(rows)
     if not students:
-        st.info("Save a profile first.")
+        st.info("Save a profile in Profile Crafter before tracking opportunities.")
         return
-    student_id = st.selectbox("Student", options=list(students),
-                              format_func=lambda i: f"{i} - {students[i]}", key="trk_student")
+
+    student_id = st.selectbox("Profile", options=list(students),
+                              format_func=lambda i: students[i], key="trk_student")
     today = date.today()
     apps = store.list_applications(student_id)
 
     _render_dashboard(apps, today)
-    _render_reminders(apps, today)
-    st.divider()
-    _render_add(student_id, today)
 
-    if not apps:
-        st.info("No applications tracked yet. Add one above.")
-        return
+    # Keep the first screen focused on action and urgency, not the entire history.
+    left, right = st.columns([1.05, 1], gap="large")
+    with left:
+        with st.container(border=True):
+            _render_reminders(apps, today)
+    with right:
+        with st.container(border=True):
+            st.markdown("#### Quick actions")
+            st.caption("Add an internship to your personal pipeline.")
+            _render_add(student_id, today)
 
-    shown = _render_filters(apps)
-    st.markdown(f"#### Applications ({len(shown)} of {len(apps)})")
-    if not shown:
-        st.caption("No application matches the filters.")
-        return
-    _render_table(shown)
+    if apps:
+        st.markdown("#### Recent applications")
+        recent = sorted(apps, key=lambda a: (a.get("updated_at") or a.get("created_at") or ""), reverse=True)[:3]
+        for app in recent:
+            c1, c2 = st.columns([3, 1], vertical_alignment="center")
+            c1.markdown(f"**{app['title']}**  \n*{app['company']}*")
+            c2.markdown(f'<span class="cmc-status-pill">{html.escape(str(app["status"]))}</span>', unsafe_allow_html=True)
 
-    labels = {a["id"]: f"{a['id']} | {a['title']} | {a['company']} | {a['status']}" for a in shown}
-    app_id = st.selectbox("Open application", options=list(labels),
-                          format_func=lambda i: labels[i], key="trk_open")
-    st.divider()
-    _render_detail(store.get_application(app_id), today)
+    with st.expander("▤  View all applications, filters & history", expanded=False):
+        _render_pipeline(apps)
+        st.markdown("#### All applications")
+        if not apps:
+            st.info("Your tracker is empty. Add your first opportunity using Quick actions.")
+            return
+
+        shown = _render_filters(apps)
+        st.caption(f"Showing {len(shown)} of {len(apps)} applications")
+        if not shown:
+            st.info("No applications match these filters. Try clearing a filter.")
+            return
+
+        with st.container(border=True):
+            _render_table(shown)
+            labels = {a["id"]: f"{a['title']} · {a['company']} · {a['status']}" for a in shown}
+            app_id = st.selectbox("Open application details", options=list(labels),
+                                  format_func=lambda i: labels[i], key="trk_open")
+
+        st.markdown("### Application workspace")
+        with st.container(border=True):
+            _render_detail(store.get_application(app_id), today)
