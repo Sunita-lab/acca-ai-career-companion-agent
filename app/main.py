@@ -2,6 +2,13 @@
 import sys
 from pathlib import Path
 
+# Hosting on Linux may ship an old sqlite3; ChromaDB needs a newer one (see requirements.txt).
+try:
+    import pysqlite3
+    sys.modules["sqlite3"] = sys.modules.pop("pysqlite3")
+except ImportError:
+    pass
+
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import streamlit as st
@@ -11,6 +18,7 @@ from src.resume_parser.parse_resume import parse_resume
 from src.resume_parser.extract_text import extract_text_from_pdf
 from src.profile.schema import CandidateProfile
 from src.matching.agent import match_profile
+from src.seed import seed_demo_users
 from app.styles import inject_custom_css, render_hero
 from app.skill_gap_ui import render_skill_gap
 from app.skill_gap_extras_ui import render_skill_gap_extras
@@ -34,6 +42,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 UPLOAD_DIR = PROJECT_ROOT / "data" / "uploads"
 
 init_db()
+seed_demo_users()
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
 user = render_auth_gate()
