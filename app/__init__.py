@@ -1,0 +1,1 @@
+"""CraftMyCareer Streamlit UI package."""

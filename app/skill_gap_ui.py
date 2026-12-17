@@ -1,6 +1,7 @@
-"""Skill Gap section of the Streamlit app."""
+"""Skill Gap section of the Streamlit app — Split Studio Layout."""
 import streamlit as st
 
+from app.styles import render_crafty_tip, render_pills
 from src.db import get_profile
 from src.llm import LLMError
 from src.matching.retrieve import load_jobs
@@ -17,72 +18,93 @@ LLM_MESSAGES = {
 }
 
 
-def _pct(x):
-    return "-" if x is None else f"{round(x * 100)}%"
-
-
 def render_skill_gap(rows):
-    st.subheader("Skill gap analysis")
+    render_crafty_tip(
+        "Pick any internship below to see your instant skill coverage on the left, "
+        "and generate a step-by-step project & learning roadmap on the right!"
+    )
     names = {r["id"]: r["name"] for r in rows}
     ready = [i for i in names if get_profile(i) is not None]
     if not ready:
-        st.info("Save a profile with a parsed resume first.")
+        st.info("Start with Profile Crafter and upload a synthetic resume first.")
         return
 
-    student_id = st.selectbox(
-        "Student", options=ready, format_func=lambda i: f"{i} - {names[i]}", key="sg_student"
-    )
+    with st.container(border=True):
+        c1, c2 = st.columns([1, 2.2])
+        with c1:
+            student_id = st.selectbox(
+                "Student profile", options=ready, format_func=lambda i: f"{names[i]} (ID: {i})", key="sg_student"
+            )
+        jobs = load_jobs()
+        matched = {}
+        mstate = st.session_state.get("match_results")
+        if mstate and mstate[0] == student_id:
+            matched = {it["job"]["job_id"]: it["match"].score for it in mstate[1]}
+        order = list(matched) + sorted(j for j in jobs if j not in matched)
 
-    # jobs from this student's matching results come first (if the matching ran)
-    jobs = load_jobs()
-    matched = {}
-    mstate = st.session_state.get("match_results")
-    if mstate and mstate[0] == student_id:
-        matched = {it["job"]["job_id"]: it["match"].score for it in mstate[1]}
-    order = list(matched) + sorted(j for j in jobs if j not in matched)
+        def job_label(jid):
+            prefix = f"★ {matched[jid]}% Match · " if jid in matched else ""
+            return f"{prefix}{jid} — {jobs[jid]['title']} ({jobs[jid]['company']})"
 
-    def job_label(jid):
-        prefix = f"[match {matched[jid]}/100] " if jid in matched else ""
-        return f"{prefix}{jid} | {jobs[jid]['title']} | {jobs[jid]['company']}"
-
-    job_id = st.selectbox("Target internship", options=order, format_func=job_label, key="sg_job")
+        with c2:
+            job_id = st.selectbox("Target internship", options=order, format_func=job_label, key="sg_job")
 
     profile = CandidateProfile.model_validate_json(get_profile(student_id)["profile_json"])
     job = jobs[job_id]
-
-    # rule-based check: instant, no AI call
     base = baseline_gap(profile, job)
-    st.markdown("**Quick check (rule-based, no AI)**")
-    st.markdown(
-        f"- Required skills covered: {_pct(base.required_coverage)}\n"
-        f"- Preferred skills covered: {_pct(base.preferred_coverage)}\n"
-        f"- Missing required: {', '.join(base.missing_required) or '-'}\n"
-        f"- Missing preferred: {', '.join(base.missing_preferred) or '-'}"
-    )
 
-    key = (student_id, job_id)
-    if st.button("Get AI learning plan", key="sg_run"):
-        with st.spinner("Writing your learning plan (this may take a minute)..."):
-            try:
-                st.session_state["sg_result"] = (key, analyze_gap(profile, job))
-            except LLMError as e:
-                st.error(LLM_MESSAGES.get(e.category, f"AI request failed: {e}"))
-            except GapAnalysisError as e:
-                st.error(f"The AI answer failed validation after 3 tries: {e.problems}")
-            except Exception as e:  # noqa: BLE001
-                st.error(f"Unexpected error: {e}")
+    col_left, col_right = st.columns([1, 1.35], gap="large")
 
-    # results stay in session state so they survive reruns
-    state = st.session_state.get("sg_result")
-    if state and state[0] == key:
-        run = state[1]
-        st.markdown(f"**Summary:** {run.analysis.summary}")
-        if not run.analysis.gaps:
-            st.success("No skill gaps for this job, so the AI was not called.")
-        for g in sorted(run.analysis.gaps, key=lambda x: x.priority):
-            with st.expander(f"{g.priority}. {g.skill} ({g.importance})"):
-                st.markdown(f"**Why it matters:** {g.why_it_matters}")
-                st.markdown("**How to learn it:**")
-                st.markdown("\n".join(f"{n}. {s}" for n, s in enumerate(g.learning_steps, 1)))
-                st.markdown(f"**Project idea:** {g.project_idea}")
-        st.caption(f"AI calls used: {run.attempts}")
+    # Left Panel: Instant Rule-Based Radar
+    with col_left:
+        with st.container(border=True):
+            st.subheader("📊 Your skill snapshot")
+            req_pct = round((base.required_coverage or 0) * 100)
+            pref_pct = round((base.preferred_coverage or 0) * 100)
+
+            st.markdown(f"**Required Skills Coverage:** `{req_pct}%`")
+            st.progress(req_pct / 100)
+            st.markdown(f"**Preferred Skills Coverage:** `{pref_pct}%`")
+            st.progress(pref_pct / 100)
+
+            st.divider()
+            st.markdown("🚨 **Missing Required Skills**")
+            render_pills(base.missing_required, variant="red", empty_text="None — all required skills covered! 🎉")
+
+            st.markdown("🟡 **Missing Preferred Skills**")
+            render_pills(base.missing_preferred, variant="amber", empty_text="None — all preferred skills covered!")
+
+    # Right Panel: Crafty's learning roadmap
+    with col_right:
+        with st.container(border=True):
+            h1, h2 = st.columns([1.6, 1], vertical_alignment="center")
+            h1.subheader("🧭 Crafty's learning roadmap")
+            run_clicked = h2.button("✨ Generate Roadmap", type="primary", key="sg_run", use_container_width=True)
+
+            key = (student_id, job_id)
+            if run_clicked:
+                with st.spinner("Crafty is building your personalized learning plan..."):
+                    try:
+                        st.session_state["sg_result"] = (key, analyze_gap(profile, job))
+                    except LLMError as e:
+                        st.error(LLM_MESSAGES.get(e.category, f"AI request failed: {e}"))
+                    except GapAnalysisError as e:
+                        st.error(f"Validation failed after 3 tries: {e.problems}")
+                    except Exception as e:  # noqa: BLE001
+                        st.error(f"Unexpected error: {e}")
+
+            state = st.session_state.get("sg_result")
+            if state and state[0] == key:
+                run = state[1]
+                st.info(run.analysis.summary)
+                if not run.analysis.gaps:
+                    st.success("Zero skill gaps found — you're ready to apply right away!")
+                for g in sorted(run.analysis.gaps, key=lambda x: x.priority):
+                    with st.expander(f"Priority #{g.priority}: {g.skill} ({g.importance})", expanded=(g.priority == 1)):
+                        st.markdown(f"**Why it matters:** {g.why_it_matters}")
+                        st.markdown("**Actionable Steps:**")
+                        st.markdown("\n".join(f"{n}. {s}" for n, s in enumerate(g.learning_steps, 1)))
+                        st.success(f"💡 **Mini-Project Idea:** {g.project_idea}")
+                st.caption(f"AI calls used: {run.attempts}")
+            else:
+                st.caption("Click **Generate Roadmap** to get prioritized learning steps and mini-project ideas for every missing skill.")
