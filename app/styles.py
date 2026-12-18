@@ -325,6 +325,14 @@ def inject_custom_css() -> None:
             div[data-testid="stChatMessage"] { scroll-behavior:auto; }
         }
 
+
+        /* Skill pills (Profile Crafter, Skill Crafter) */
+        .pill-wrap { display:flex; flex-wrap:wrap; gap:.4rem; margin:.2rem 0 .9rem; }
+        .pill-green, .pill-red, .pill-amber { display:inline-block; padding:.24rem .68rem; border-radius:999px;
+            font-size:.8rem; font-weight:650; line-height:1.35; border:1px solid transparent; }
+        .pill-green { background:#E6F5EF; color:#1F6B57; border-color:#C7E8DC; }
+        .pill-red { background:#FDEAEA; color:#A33A3A; border-color:#F6CACA; }
+        .pill-amber { background:#FFF3E0; color:#9A6420; border-color:#F5DDB5; }
         </style>
         """,
         unsafe_allow_html=True,
@@ -360,5 +368,5 @@ def render_pills(items: list[str], variant: str = "green", empty_text: str = "No
         return
     safe_items = [html.escape(str(item)) for item in items]
     cls = {"green": "pill-green", "red": "pill-red", "amber": "pill-amber"}.get(variant, "pill-green")
-    html_pills = '<div class="pill-wrap">' + "".join(f'<span class="{cls}">{x}</span>' for x in safe_items) + "</div>"
+    html_pills = '<div class="pill-wrap">' + " ".join(f'<span class="{cls}">{x}</span>' for x in safe_items) + "</div>"
     st.markdown(html_pills, unsafe_allow_html=True)
