@@ -11,12 +11,15 @@ except ImportError:
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+from datetime import datetime
+
 import streamlit as st
 
 from src.db import init_db, save_resume, list_students, save_profile, resume_exists, get_profile
 from src.resume_parser.parse_resume import parse_resume
 from src.resume_parser.extract_text import extract_text_from_pdf
 from src.profile.schema import CandidateProfile
+from src.matching import store as match_store
 from src.matching.agent import match_profile
 from src.seed import seed_demo_users
 from app.styles import inject_custom_css, render_hero
@@ -57,6 +60,21 @@ def my_rows():
 
 
 rows = my_rows()
+
+
+def restore_saved_matches():
+    """Load the latest saved matching run into the session when this session has none for the student."""
+    state = st.session_state.get("match_results")
+    if state and state[0] == student_id:
+        return
+    saved = match_store.load_latest(student_id)
+    if saved:
+        st.session_state["match_results"] = (student_id, saved["results"])
+        st.session_state["match_meta"] = {"student_id": student_id, "created_at": saved["created_at"],
+                                          "fingerprint": saved["fingerprint"]}
+
+
+restore_saved_matches()
 
 # ---------------- Workspace navigation ----------------
 NAV = {
@@ -306,7 +324,10 @@ elif page == "opportunity":
                     format_func=lambda i: f"{student_names[i]} · Profile {i}",
                 )
             with col_btn:
-                run_match = st.button("✨ Find my opportunities", type="primary", use_container_width=True)
+                _has_saved = bool(st.session_state.get("match_results")
+                                  and st.session_state["match_results"][0] == chosen_id)
+                run_match = st.button("🔄 Refresh scores" if _has_saved else "✨ Find my opportunities",
+                                      type="primary", use_container_width=True)
 
         if run_match:
             saved = get_profile(chosen_id)
@@ -316,13 +337,31 @@ elif page == "opportunity":
                 profile = CandidateProfile.model_validate_json(saved["profile_json"])
                 with st.spinner("Crafty is comparing your profile with internship requirements..."):
                     try:
-                        st.session_state["match_results"] = (chosen_id, match_profile(profile, k=10))
+                        _results = match_profile(profile, k=10)
+                        st.session_state["match_results"] = (chosen_id, _results)
+                        try:
+                            _created = match_store.save_run(chosen_id, saved["profile_json"], _results)
+                            st.session_state["match_meta"] = {
+                                "student_id": chosen_id, "created_at": _created,
+                                "fingerprint": match_store.fingerprint(saved["profile_json"])}
+                        except Exception as save_error:
+                            st.session_state.pop("match_meta", None)
+                            st.warning(f"The results are shown but could not be saved: {save_error}")
                     except Exception as e:
                         st.error(f"Matching failed: {e}")
 
         state = st.session_state.get("match_results")
         if state and state[0] == chosen_id:
             st.markdown(f"#### Your top {len(state[1])} opportunities")
+            _meta = st.session_state.get("match_meta")
+            if _meta and _meta["student_id"] == chosen_id:
+                _when = datetime.fromisoformat(_meta["created_at"]).strftime("%d %b %Y, %H:%M UTC")
+                st.caption(f"Scored on {_when}. Refreshing scores asks the AI again, so the numbers "
+                           "and the order can change a little.")
+                _current = get_profile(chosen_id)
+                if _current and match_store.fingerprint(_current["profile_json"]) != _meta["fingerprint"]:
+                    st.warning("Your profile changed after these scores were made. "
+                               "Press Refresh scores to score the new profile.")
             for rank, item in enumerate(state[1], 1):
                 job, match = item["job"], item["match"]
                 score_icon = "🟢" if match.score >= 75 else ("🟡" if match.score >= 50 else "🟠")
