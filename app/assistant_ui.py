@@ -2,11 +2,30 @@
 import streamlit as st
 import html
 
+from app.common import TARGET_KEY
 from src.assistant.agent import respond
 from src.assistant.session import Session
 from src.db import get_profile
 from src.matching.retrieve import load_jobs
 from src.profile.schema import CandidateProfile
+
+def sync_context(chat: dict, student_id: int) -> None:
+    """Tell Crafty what the student already sees in the other pages.
+
+    The internship list from Opportunity Crafter becomes "the last list shown", and the target
+    internship chosen in Skill, Resume or Interview Crafter becomes the selected job. Each is copied
+    only when it changed, so what Crafty itself shows or selects later is not overwritten.
+    """
+    session = chat["session"]
+    state = st.session_state.get("match_results")
+    if state and state[0] == student_id and chat.get("synced_matches") != id(state[1]):
+        session.last_job_ids = [item["job"]["job_id"] for item in state[1]]
+        chat["synced_matches"] = id(state[1])
+    target = st.session_state.get(TARGET_KEY)
+    if target in session.jobs and chat.get("synced_target") != target:
+        session.selected_job_id = target
+        chat["synced_target"] = target
+
 
 QUESTION_TYPES = [
     ("technical", "Technical"),
@@ -202,6 +221,7 @@ def render_assistant(rows):
             "turns": [],
         }
         st.session_state["as_chat"] = chat
+    sync_context(chat, student_id)
 
     with st.container(border=True):
         greeting = f"Hi {names[student_id]}! I'm Crafty."
