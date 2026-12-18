@@ -11,18 +11,20 @@ except ImportError:
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+from datetime import datetime
+
 import streamlit as st
 
-from src.db import init_db, save_resume, list_students, save_profile, resume_exists, get_profile
-from src.resume_parser.parse_resume import parse_resume
-from src.resume_parser.extract_text import extract_text_from_pdf
+from src.db import init_db, list_students, get_profile
 from src.profile.schema import CandidateProfile
+from src.matching import store as match_store
 from src.matching.agent import match_profile
 from src.seed import seed_demo_users
 from app.styles import inject_custom_css, render_hero
 from app.skill_gap_ui import render_skill_gap
 from app.skill_gap_extras_ui import render_skill_gap_extras
 from app.interview_ui import render_interview
+from app.profile_ui import render_profile
 from app.resume_ui import render_resume
 from app.assistant_ui import render_assistant
 from app.tracker_ui import render_tracker
@@ -57,6 +59,21 @@ def my_rows():
 
 
 rows = my_rows()
+
+
+def restore_saved_matches():
+    """Load the latest saved matching run into the session when this session has none for the student."""
+    state = st.session_state.get("match_results")
+    if state and state[0] == student_id:
+        return
+    saved = match_store.load_latest(student_id)
+    if saved:
+        st.session_state["match_results"] = (student_id, saved["results"])
+        st.session_state["match_meta"] = {"student_id": student_id, "created_at": saved["created_at"],
+                                          "fingerprint": saved["fingerprint"]}
+
+
+restore_saved_matches()
 
 # ---------------- Workspace navigation ----------------
 NAV = {
@@ -240,55 +257,7 @@ if page == "home":
 # ---------------- Profile Crafter ----------------
 elif page == "profile":
     render_hero("Profile Crafter", TAB_GUIDES["profile"], badge="02 · YOUR FOUNDATION", accent="profile")
-    col_left, col_right = st.columns([1.35, 1], gap="large")
-
-    with col_left:
-        with st.container(border=True):
-            st.subheader("Build your profile")
-            st.caption("Upload a synthetic PDF resume. CraftMyCareer will organize the information into a structured profile.")
-            with st.form("profile_form"):
-                resume = st.file_uploader("Choose PDF resume", type=["pdf"])
-                submitted = st.form_submit_button("Upload & build profile", type="primary", use_container_width=True)
-
-            if submitted:
-                if resume is None:
-                    st.error("Please upload your resume as a PDF.")
-                else:
-                    text = extract_text_from_pdf(resume)
-                    if not text:
-                        st.warning("No text found in this PDF. It may be a scanned image.")
-                    if resume_exists(student_id, text):
-                        st.info("This resume is already saved in your profile.")
-                    else:
-                        saved_path = UPLOAD_DIR / f"{student_id}_{resume.name}"
-                        saved_path.write_bytes(resume.getvalue())
-                        resume_id = save_resume(student_id, resume.name, str(saved_path), text)
-                        st.success("Resume uploaded successfully.")
-                        if text:
-                            with st.spinner("Crafty is organizing your profile..."):
-                                try:
-                                    profile = parse_resume(text)
-                                    save_profile(student_id, resume_id, profile.model_dump_json())
-                                    st.success("Your structured profile is ready.")
-                                    with st.expander("View structured profile"):
-                                        st.json(profile.model_dump())
-                                except Exception as e:
-                                    st.error(f"Resume parsing failed: {e}")
-                    with st.expander("Preview extracted text"):
-                        st.text(text[:3000])
-
-    with col_right:
-        with st.container(border=True):
-            st.subheader("Your account & resumes")
-            st.markdown(f"**Name:** {user['name']}  \n**Email:** {user['email']}")
-            st.divider()
-            saved_rows = my_rows()
-            if any(row["file_name"] for row in saved_rows):
-                for row in saved_rows:
-                    if row["file_name"]:
-                        st.markdown(f"📄 **{row['file_name']}**  \n*Uploaded: {row['uploaded_at'][:16]}*")
-            else:
-                st.info("Your resume collection is empty. Upload a sample resume to get started.")
+    render_profile(student_id, user, UPLOAD_DIR, my_rows())
 
 # ---------------- Opportunity Crafter ----------------
 elif page == "opportunity":
@@ -306,7 +275,10 @@ elif page == "opportunity":
                     format_func=lambda i: f"{student_names[i]} · Profile {i}",
                 )
             with col_btn:
-                run_match = st.button("✨ Find my opportunities", type="primary", use_container_width=True)
+                _has_saved = bool(st.session_state.get("match_results")
+                                  and st.session_state["match_results"][0] == chosen_id)
+                run_match = st.button("🔄 Refresh scores" if _has_saved else "✨ Find my opportunities",
+                                      type="primary", use_container_width=True)
 
         if run_match:
             saved = get_profile(chosen_id)
@@ -316,13 +288,31 @@ elif page == "opportunity":
                 profile = CandidateProfile.model_validate_json(saved["profile_json"])
                 with st.spinner("Crafty is comparing your profile with internship requirements..."):
                     try:
-                        st.session_state["match_results"] = (chosen_id, match_profile(profile, k=10))
+                        _results = match_profile(profile, k=10)
+                        st.session_state["match_results"] = (chosen_id, _results)
+                        try:
+                            _created = match_store.save_run(chosen_id, saved["profile_json"], _results)
+                            st.session_state["match_meta"] = {
+                                "student_id": chosen_id, "created_at": _created,
+                                "fingerprint": match_store.fingerprint(saved["profile_json"])}
+                        except Exception as save_error:
+                            st.session_state.pop("match_meta", None)
+                            st.warning(f"The results are shown but could not be saved: {save_error}")
                     except Exception as e:
                         st.error(f"Matching failed: {e}")
 
         state = st.session_state.get("match_results")
         if state and state[0] == chosen_id:
             st.markdown(f"#### Your top {len(state[1])} opportunities")
+            _meta = st.session_state.get("match_meta")
+            if _meta and _meta["student_id"] == chosen_id:
+                _when = datetime.fromisoformat(_meta["created_at"]).strftime("%d %b %Y, %H:%M UTC")
+                st.caption(f"Scored on {_when}. Refreshing scores asks the AI again, so the numbers "
+                           "and the order can change a little.")
+                _current = get_profile(chosen_id)
+                if _current and match_store.fingerprint(_current["profile_json"]) != _meta["fingerprint"]:
+                    st.warning("Your profile changed after these scores were made. "
+                               "Press Refresh scores to score the new profile.")
             for rank, item in enumerate(state[1], 1):
                 job, match = item["job"], item["match"]
                 score_icon = "🟢" if match.score >= 75 else ("🟡" if match.score >= 50 else "🟠")

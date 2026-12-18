@@ -6,6 +6,28 @@ from src.matching.retrieve import load_jobs
 from src.profile.schema import CandidateProfile
 
 
+TARGET_KEY = "target_job_id"
+
+
+def target_job_selectbox(label, options, format_func, key):
+    """A selectbox for the target internship whose choice is shared by all pages.
+
+    Streamlit forgets a widget's value when its page is not shown, so the chosen job is
+    kept in session_state[TARGET_KEY] (a normal key, not a widget key) and restored before
+    the widget is drawn. A callback stores a new choice before the page is rerun.
+    """
+    target = st.session_state.get(TARGET_KEY)
+    if target in options:
+        st.session_state[key] = target
+
+    def remember():
+        st.session_state[TARGET_KEY] = st.session_state[key]
+
+    choice = st.selectbox(label, options=options, format_func=format_func, key=key, on_change=remember)
+    st.session_state[TARGET_KEY] = choice
+    return choice
+
+
 def pick_student_and_job(rows, prefix: str):
     """Returns (student_id, job_id, profile, job) or None when no student has a parsed profile.
 
@@ -30,7 +52,7 @@ def pick_student_and_job(rows, prefix: str):
         prefix_text = f"[match {matched[jid]}/100] " if jid in matched else ""
         return f"{prefix_text}{jid} | {jobs[jid]['title']} | {jobs[jid]['company']}"
 
-    job_id = st.selectbox("Target internship", options=order, format_func=job_label, key=f"{prefix}_job")
+    job_id = target_job_selectbox("Target internship", order, job_label, key=f"{prefix}_job")
     profile = CandidateProfile.model_validate_json(get_profile(student_id)["profile_json"])
     return student_id, job_id, profile, jobs[job_id]
 

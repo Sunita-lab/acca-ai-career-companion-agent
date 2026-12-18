@@ -1,6 +1,7 @@
 """Skill Gap section of the Streamlit app — Split Studio Layout."""
 import streamlit as st
 
+from app.common import target_job_selectbox
 from app.styles import render_crafty_tip, render_pills
 from src.db import get_profile
 from src.llm import LLMError
@@ -47,7 +48,7 @@ def render_skill_gap(rows):
             return f"{prefix}{jid} — {jobs[jid]['title']} ({jobs[jid]['company']})"
 
         with c2:
-            job_id = st.selectbox("Target internship", options=order, format_func=job_label, key="sg_job")
+            job_id = target_job_selectbox("Target internship", order, job_label, key="sg_job")
 
     profile = CandidateProfile.model_validate_json(get_profile(student_id)["profile_json"])
     job = jobs[job_id]
