@@ -1,6 +1,12 @@
+import os
+
 from google.genai import errors
 
 import src.llm as llm
+
+# This test checks the two Gemini models only: switch the backup providers off, even when .env has their keys.
+for _key in ("GROQ_API_KEY", "NVIDIA_API_KEY"):
+    os.environ.pop(_key, None)
 
 P, F = llm.PRIMARY_MODEL, llm.FALLBACK_MODEL
 
